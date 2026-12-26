@@ -432,7 +432,8 @@ function loadCourse(id){
   } catch (e) {}
   if (!ns.scope || typeof ns.scope !== 'object') ns.scope = {type:'all', ch:-1, cat:-1};
   if (typeof ns.scope.cat !== 'number') ns.scope.cat = -1;
-  if (CATS.length && (ns.scope.cat < -1 || ns.scope.cat >= CATS.length)) ns.scope.cat = -1;
+  if (!CATS.length) ns.scope.cat = -1;
+  else if (ns.scope.cat < -1 || ns.scope.cat >= CATS.length) ns.scope.cat = -1;
   if (!TYPE_LABEL[ns.scope.type]) ns.scope.type = 'all';
   if (typeof ns.scope.ch !== 'number' || ns.scope.ch < -1 || ns.scope.ch >= CH.length) ns.scope.ch = -1;
   // 老版本没有 bans：把当前这组题已有的作答结果映射进 bans，升级后当前这组的显示保持不变
@@ -654,7 +655,7 @@ function rcard(r){
       + '<span class="arr">→</span><b class="pword pick">就选带「' + esc(fd) + '」的那个选项</b>' + rate + '</div>';
   }
   if (r.not) html += '<div class="rnot">带「' + esc(r.not) + '」的选项先划掉，别选它。</div>';
-  if (r.ex) {
+  if (r.ex && !r.plain) {
     html += '<div class="rex"><div class="rex-h">没对上的 ' + r.exN + ' 题怎么办：</div>'
       + '<div class="rex-b">题干里出现「' + esc(r.ex.td || r.ex.t) + '」的时候，上面这条先别用，<b>改选带「' + esc(r.ex.fd || r.ex.f) + '」的那个选项</b>（' + r.exN + '/' + r.exN + '，也是准的）</div></div>';
   }
@@ -704,9 +705,9 @@ function renderSujiRules(){
         h += '</div>';
       }
       if (nq) {
-        h += '<div class="rqhint">题目速记（题号 · 题干 → 答案）：</div><div class="suji-qs">';
+        h += '<div class="rqhint">题目速记（题干 → 答案）：</div><div class="suji-qs">';
         sec.questions.forEach(function(q){
-          h += '<div class="suji-q"><span class="rqn">' + esc(q.id) + '</span><span class="sqt">' + esc(q.q) + '</span>' + (q.a ? '<span class="sqa">' + esc(q.a) + '</span>' : '') + '</div>';
+          h += '<div class="suji-q"><span class="sqt">' + esc(q.q) + '</span>' + (q.a ? '<span class="sqa">' + esc(q.a) + '</span>' : '') + '</div>';
         });
         h += '</div>';
       }
