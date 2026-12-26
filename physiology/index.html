@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{if(localStorage.getItem('shuati_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+<title>生理学刷题</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%234c5fd7%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2736%27 text-anchor=%27middle%27 fill=%27%23fff%27 font-family=%27Arial%27 font-weight=%27bold%27%3EQ%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f3f5fa; --bg-glow:#e8ecff;
+  --card:#ffffff; --ink:#1b2333; --sub:#5f6a7e; --sub2:#667085; --muted:#6b7486;
+  --line:#e6e9f2;
+  --brand:#4c5fd7; --brand-hover:#4052c6; --brand-ink:#3b49b8; --brand-text:#4c5fd7; --brand-bg:#f1f3ff;
+  --primary-ink:#ffffff;
+  --ok:#0a7a4b; --ok-bg:#ecf8f1; --ok-line:#27a56f;
+  --bad:#c2304b; --bad-bg:#fdeef0; --bad-line:#da5a70;
+  --warn:#9a5a00; --warn-bg:#fff8ec; --warn-line:#f0c36d;
+  --tabs-bg:#e6eaf4; --tab-on-bg:#ffffff; --tab-ink:#5b6579; --tab-on-shadow:0 1px 3px rgba(25,35,70,.13);
+  --bdg-bg:#d6dcef; --bdg-ink:#3f4a6b;
+  --ti-bg:#e4e8f4; --ti-ink:#6b7690; --tip-bg:#1e2536; --tip-ink:#ffffff;
+  --btn-bg:#ffffff; --btn-ink:#232c40; --btn-line:#dfe3ef; --btn-hover-line:#97a5e9;
+  --ghost-ink:#5f6980; --ghost-hover:#e9ecf5;
+  --fav-bg:#fff7e1; --fav-line:#efc369; --fav-ink:#8a5d00;
+  --chip-bg:#eef1fa; --chip-ink:#4a5678; --chip-tp-bg:#f2f0ff; --chip-tp-ink:#5b4bb0;
+  --tchip-bg:#ffffff; --tchip-ink:#3c4660; --tchip-n:#5f6a7e;
+  --tchip-on-bg:#eef1ff; --tchip-on-line:#a9b4f0; --tchip-on-ink:#2b3a9e;
+  --sel-bg:#ffffff; --sel-ink:#232c40; --sel-line:#dde2ef;
+  --pool-b:#3c4660; --veri-bg:#e7f7ee; --veri-ink:#0a7a4b;
+  --qcard-shadow:0 3px 14px rgba(25,35,70,.05);
+  --opt-bg:#ffffff; --opt-line:#e2e6f0; --opt-hover-bg:#f8f9ff; --opt-hover-line:#9aa8ea;
+  --v-idle:#667085;
+  --hint-ink:#2f3eb0; --hint-b:#1f2c96;
+  --empty-line:#d6ddf0;
+  --rcard-shadow:0 1px 3px rgba(25,35,70,.03);
+  --rcard-hover-line:#c3cdf2; --rcard-open-line:#a9b4f0; --rcard-open-shadow:0 4px 16px rgba(60,80,190,.10);
+  --pick:#24307a; --arr:#667085;
+  --rate-ok-bg:#e7f7ee; --rate-ok-ink:#0a7a4b; --rate-warn-bg:#fff2dd; --rate-warn-ink:#9a5a00;
+  --rnot-ink:#5e6880;
+  --rex-bg:#fff8ec; --rex-line:#f0c36d; --rex-ink:#3d3f5c; --rex-h:#9a5a00;
+  --drawer-line:#e3e7f1;
+  --rq-bg:#f7f8fd; --rq-line:#e4e8f5; --rq-hover-bg:#f1f4ff; --rq-on-bg:#eef1ff;
+  --rq-ink:#2b3348; --rq-txt:#4a5678; --rqn-bg:#ffffff; --rqb-bg:#fff0d4; --rqb-ink:#9a5a00;
+  --qd-bg:#fafbff; --qd-line:#e4e8f5; --dopt-bg:#ffffff; --dopt-line:#e6e9f2;
+  --seg-bg:#e6eaf4; --seg-on-bg:#ffffff; --seg-ink:#5b6579;
+  --toast-bg:rgba(27,35,51,.93); --toast-ink:#ffffff;
+  --danger-bg:#c2304b; --danger-hover:#a9263f;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0e1320; --bg-glow:#1a2342;
+  --card:#161d2d; --ink:#e8ecf7; --sub:#8f9bb6; --sub2:#8792ab; --muted:#8591ab;
+  --line:#283047;
+  --brand:#4f62e0; --brand-hover:#4a5bd8; --brand-ink:#a7b3ff; --brand-text:#8f9dff; --brand-bg:#1c2548;
+  --primary-ink:#ffffff;
+  --ok:#46d18f; --ok-bg:#103023; --ok-line:#2e9e6d;
+  --bad:#f27890; --bad-bg:#391c26; --bad-line:#c25570;
+  --warn:#e9b85e; --warn-bg:#30260f; --warn-line:#8a6a26;
+  --tabs-bg:#1a2132; --tab-on-bg:#2b3549; --tab-ink:#95a1bc; --tab-on-shadow:0 1px 3px rgba(0,0,0,.45);
+  --bdg-bg:#33405e; --bdg-ink:#ccd6f0;
+  --ti-bg:#28314a; --ti-ink:#aeb9d3; --tip-bg:#eef1fb; --tip-ink:#18202f;
+  --btn-bg:#1d2539; --btn-ink:#e4e9f6; --btn-line:#343f5c; --btn-hover-line:#7d8dfa;
+  --ghost-ink:#93a0bc; --ghost-hover:#222b42;
+  --fav-bg:#332a12; --fav-line:#8a6a26; --fav-ink:#e9b85e;
+  --chip-bg:#222a3f; --chip-ink:#aab5cf; --chip-tp-bg:#2a2352; --chip-tp-ink:#c6b9ff;
+  --tchip-bg:#1b2235; --tchip-ink:#c3cce2; --tchip-n:#8b97b2;
+  --tchip-on-bg:#252e58; --tchip-on-line:#5a6bd0; --tchip-on-ink:#b9c4ff;
+  --sel-bg:#1b2235; --sel-ink:#e4e9f6; --sel-line:#333e5a;
+  --pool-b:#ccd5ec; --veri-bg:#103023; --veri-ink:#46d18f;
+  --qcard-shadow:0 3px 16px rgba(0,0,0,.35);
+  --opt-bg:#1a2134; --opt-line:#303a54; --opt-hover-bg:#212b45; --opt-hover-line:#6b7be6;
+  --v-idle:#8792ab;
+  --hint-ink:#c3ccff; --hint-b:#e0e6ff;
+  --empty-line:#34405e;
+  --rcard-shadow:0 1px 3px rgba(0,0,0,.3);
+  --rcard-hover-line:#4c5ab0; --rcard-open-line:#6b7be6; --rcard-open-shadow:0 4px 18px rgba(0,0,0,.4);
+  --pick:#b9c4ff; --arr:#7f8aa5;
+  --rate-ok-bg:#103023; --rate-ok-ink:#46d18f; --rate-warn-bg:#30260f; --rate-warn-ink:#e9b85e;
+  --rnot-ink:#a7b2cb;
+  --rex-bg:#2c2410; --rex-line:#8a6a26; --rex-ink:#e3d6b8; --rex-h:#e9b85e;
+  --drawer-line:#2b344b;
+  --rq-bg:#1b2336; --rq-line:#303a54; --rq-hover-bg:#242f4a; --rq-on-bg:#262f57;
+  --rq-ink:#d6dcec; --rq-txt:#a9b4cc; --rqn-bg:#232c44; --rqb-bg:#3a2c12; --rqb-ink:#e9b85e;
+  --qd-bg:#1a2133; --qd-line:#2d3750; --dopt-bg:#1c2437; --dopt-line:#303a54;
+  --seg-bg:#1a2132; --seg-on-bg:#2b3549; --seg-ink:#95a1bc;
+  --toast-bg:rgba(238,241,251,.96); --toast-ink:#18202f;
+  --danger-bg:#c93a54; --danger-hover:#b02a43;
+}
+*{box-sizing:border-box}
+html.no-trans,html.no-trans *{transition:none!important}
+html,body{margin:0}
+body{
+  background:radial-gradient(1200px 400px at 50% -120px,var(--bg-glow) 0,rgba(255,255,255,0) 70%),var(--bg);
+  color:var(--ink);line-height:1.65;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.wrap{max-width:780px;margin:0 auto;padding:18px 16px 70px}
+.hide{display:none !important}
+
+/* header */
+.hd{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:800;letter-spacing:.3px;color:var(--ink)}
+.logo .dot{width:9px;height:9px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(76,95,215,.16)}
+.courses{display:inline-flex;gap:2px;background:var(--tabs-bg);padding:3px;border-radius:11px;transition:background-color .2s}
+.cbtn{border:0;background:transparent;padding:5px 11px;border-radius:8px;font:inherit;font-size:13px;font-weight:700;color:var(--tab-ink);cursor:pointer;transition:.15s;white-space:nowrap;line-height:1.35}
+.cbtn:hover{color:var(--brand-text)}
+.cbtn.on{background:var(--card);color:var(--brand-text);box-shadow:0 1px 4px rgba(10,15,35,.08)}
+.themebtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--btn-line);background:var(--btn-bg);color:var(--btn-ink);border-radius:10px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;margin-left:auto;transition:border-color .15s,background-color .2s,color .2s;line-height:1.35}
+.themebtn:hover{border-color:var(--btn-hover-line)}
+.themebtn .ticon{font-size:13px;line-height:1}
+.tabs{display:flex;gap:4px;background:var(--tabs-bg);padding:4px;border-radius:13px;transition:background-color .2s}
+.tab{border:0;background:transparent;padding:7px 15px;border-radius:10px;font:inherit;font-size:14px;color:var(--tab-ink);cursor:pointer;display:flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab.on{background:var(--tab-on-bg);color:var(--ink);font-weight:700;box-shadow:var(--tab-on-shadow)}
+.tab .bdg{font-size:11px;background:var(--bdg-bg);color:var(--bdg-ink);border-radius:8px;padding:0 6px;line-height:17px;font-weight:700;min-width:18px;text-align:center}
+
+/* tooltip dot + bubble */
+.ti{position:relative;display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:var(--ti-bg);color:var(--ti-ink);font-size:11px;font-weight:800;cursor:help;flex:none;line-height:1;user-select:none;outline:none;transition:.15s}
+.ti:hover,.ti:focus,.ti.open{background:var(--brand);color:var(--primary-ink)}
+.ti::after{
+  content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 9px);transform:translateX(-50%) translateY(-3px);
+  width:max-content;max-width:250px;background:var(--tip-bg);color:var(--tip-ink);font-size:12.5px;font-weight:400;line-height:1.65;
+  padding:9px 12px;border-radius:10px;z-index:90;white-space:normal;text-align:left;box-shadow:0 10px 26px rgba(10,14,30,.3);
+  opacity:0;visibility:hidden;transition:opacity .14s,transform .14s;pointer-events:none
+}
+.ti:hover::after,.ti:focus::after,.ti.open::after{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.ti.rt::after{left:auto;right:0;transform:translateY(-3px)}
+.ti.rt:hover::after,.ti.rt:focus::after,.ti.rt.open::after{transform:translateY(0)}
+.ti.lt::after{left:0;transform:translateY(-3px)}
+.ti.lt:hover::after,.ti.lt:focus::after,.ti.lt.open::after{transform:translateY(0)}
+
+/* buttons */
+.btn{font:inherit;font-size:14px;border:1px solid var(--btn-line);background:var(--btn-bg);color:var(--btn-ink);padding:8px 15px;border-radius:11px;cursor:pointer;transition:.15s;line-height:1.25;white-space:nowrap}
+.btn:hover:not(:disabled){border-color:var(--btn-hover-line);color:var(--brand-ink)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.42;cursor:default}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--primary-ink);font-weight:700;box-shadow:0 3px 10px rgba(76,95,215,.28)}
+.btn.primary:hover{background:var(--brand-hover);color:var(--primary-ink);border-color:var(--brand-hover)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--ghost-ink)}
+.btn.ghost:hover:not(:disabled){background:var(--ghost-hover);color:var(--brand-ink);border-color:transparent}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:9px}
+.btn.fav{background:var(--fav-bg);border-color:var(--fav-line);color:var(--fav-ink);font-weight:700}
+.btn.fav:hover{border-color:var(--fav-line);color:var(--fav-ink)}
+
+/* type chips + select */
+.tchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;-webkit-overflow-scrolling:touch}
+.tchips::-webkit-scrollbar{display:none}
+.tchip{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--btn-line);background:var(--tchip-bg);border-radius:20px;padding:6px 13px;font:inherit;font-size:13.5px;color:var(--tchip-ink);cursor:pointer;transition:.14s;white-space:nowrap}
+.tchip b{font-weight:700;font-size:12px;color:var(--tchip-n)}
+.tchip:hover{border-color:var(--tchip-on-line)}
+.tchip.on{background:var(--tchip-on-bg);border-color:var(--tchip-on-line);color:var(--tchip-on-ink);font-weight:700}
+.tchip.on b{color:var(--tchip-on-ink)}
+.sel{font:inherit;font-size:13.5px;border:1px solid var(--sel-line);border-radius:10px;padding:7px 10px;background:var(--sel-bg);color:var(--sel-ink);max-width:180px}
+
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.bar .grow{flex:1 1 auto}
+.pool{display:flex;align-items:center;gap:8px;flex-wrap:wrap;row-gap:2px;font-size:13px;color:var(--sub);margin:0 4px 12px}
+.pool b{color:var(--pool-b);font-weight:700}
+.veri{font-size:12px;font-weight:700;color:var(--veri-ink);background:var(--veri-bg);border-radius:8px;padding:1px 8px;margin-left:4px}
+
+/* question card */
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px 16px;box-shadow:var(--qcard-shadow);transition:background-color .25s ease,border-color .25s ease}
+.qmeta{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--sub);margin-bottom:10px;flex-wrap:wrap}
+.qmeta .qidx b{color:var(--brand-ink);font-size:13.5px}
+.qmeta .chip{background:var(--chip-bg);color:var(--chip-ink);border-radius:7px;padding:1px 8px;font-size:12px}
+.qmeta .chip.tp{background:var(--chip-tp-bg);color:var(--chip-tp-ink)}
+.qmeta .spacer{flex:1}
+.qmeta .qno{color:var(--muted)}
+.stem{font-size:17px;font-weight:600;line-height:1.78;margin:0 0 14px;white-space:pre-wrap;word-break:break-word}
+.opt{display:flex;gap:8px;width:100%;text-align:left;background:var(--opt-bg);border:1px solid var(--opt-line);border-radius:12px;padding:11px 14px;margin:8px 0;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;transition:background-color .15s,border-color .15s;line-height:1.6}
+.opt:hover{border-color:var(--opt-hover-line);background:var(--opt-hover-bg)}
+.opt .k{font-weight:800;color:var(--brand-text);flex:none;width:20px}
+.opt .ot{flex:1;word-break:break-word}
+.opt.right{border-color:var(--ok-line);background:var(--ok-bg)}
+.opt.right .k{color:var(--ok)}
+.opt.wrong{border-color:var(--bad-line);background:var(--bad-bg)}
+.opt.wrong .k{color:var(--bad)}
+.qfoot{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.verdict{font-size:14px;font-weight:700;margin-right:auto}
+.v-ok{color:var(--ok)}
+.v-bad{color:var(--bad)}
+.v-idle{color:var(--v-idle);font-weight:400;font-size:13px}
+.qacts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hintline{margin-top:11px;font-size:14px;color:var(--hint-ink);font-weight:600;background:var(--brand-bg);border-radius:11px;padding:9px 13px;line-height:1.6}
+.hintline b{color:var(--hint-b)}
+
+/* pager */
+.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.pg-mid{font-size:13px;color:var(--sub);white-space:nowrap}
+
+/* empty */
+.empty{background:var(--card);border:1px dashed var(--empty-line);border-radius:18px;padding:40px 22px;text-align:center}
+.empty-t{font-size:16px;font-weight:800;color:var(--ink)}
+.empty-s{font-size:13.5px;color:var(--sub2);margin-top:6px;line-height:1.7}
+
+/* rules */
+.rg-h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:var(--ink);margin:18px 4px 9px}
+.rg-h:first-child{margin-top:2px}
+.rg-n{font-size:12px;font-weight:700;color:var(--sub);background:var(--tabs-bg);border-radius:8px;padding:0 7px}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;box-shadow:var(--rcard-shadow);cursor:pointer;transition:border-color .15s,background-color .25s;overflow:hidden}
+.rcard:hover{border-color:var(--rcard-hover-line)}
+.rcard.open{border-color:var(--rcard-open-line);box-shadow:var(--rcard-open-shadow)}
+.rcard .rin{padding:13px 16px}
+.rplain{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:14.5px;line-height:1.6}
+.ptag{color:var(--sub);font-size:13px}
+.pword{font-weight:800;color:var(--ink)}
+.pword.pick{color:var(--pick)}
+.arr{color:var(--arr);margin:0 1px}
+.rate{margin-left:auto;font-size:12px;font-weight:800;border-radius:8px;padding:2px 9px;white-space:nowrap}
+.rate.ok{background:var(--rate-ok-bg);color:var(--rate-ok-ink)}
+.rate.warn{background:var(--rate-warn-bg);color:var(--rate-warn-ink)}
+.rnot{font-size:13.5px;color:var(--rnot-ink);margin-top:7px}
+.rex{margin-top:8px;font-size:13.5px;color:var(--rex-ink);background:var(--rex-bg);border-left:3px solid var(--rex-line);border-radius:0 9px 9px 0;padding:8px 11px;line-height:1.7}
+.rex-h{font-weight:800;color:var(--rex-h);font-size:13px;margin-bottom:2px}
+.rex-b b{color:var(--ink)}
+.rfoot{display:flex;justify-content:flex-end;margin-top:7px}
+.rq-tip{font-size:12.5px;color:var(--sub2)}
+.rcard.open .rq-tip{color:var(--brand-ink);font-weight:700}
+.rdrawer{border-top:1px dashed var(--drawer-line);margin-top:10px;padding-top:11px;cursor:default;animation:drop .18s ease}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.rqhint{font-size:12.5px;color:var(--sub2);margin-bottom:6px}
+.rqhint2{font-size:12.5px;color:var(--muted);margin-top:8px}
+.rqlist{display:flex;flex-direction:column;gap:6px}
+.rq{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:var(--rq-bg);border:1px solid var(--rq-line);border-radius:10px;padding:8px 11px;font:inherit;font-size:13.5px;color:var(--rq-ink);cursor:pointer;transition:.14s}
+.rq:hover{border-color:var(--rcard-open-line);background:var(--rq-hover-bg)}
+.rq.on{background:var(--rq-on-bg);border-color:var(--rcard-open-line)}
+.rqn{flex:none;font-weight:800;color:var(--brand-ink);font-size:12.5px;background:var(--rqn-bg);border-radius:6px;padding:0 6px;line-height:20px}
+.rqt{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--rq-txt)}
+.rqb{flex:none;font-size:11px;font-weight:700;color:var(--rqb-ink);background:var(--rqb-bg);border-radius:6px;padding:0 6px;line-height:18px}
+.qd{margin-top:12px;background:var(--qd-bg);border:1px solid var(--qd-line);border-radius:12px;padding:12px 13px}
+.qd-h{font-size:13px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.qd-ans{font-weight:800;color:var(--ok);background:var(--ok-bg);border-radius:7px;padding:1px 8px;font-size:12.5px}
+.qd-stem{font-size:14.5px;font-weight:600;line-height:1.75;white-space:pre-wrap}
+.qd-opts{margin-top:8px}
+.dopt{display:flex;gap:8px;font-size:13.5px;padding:6px 10px;border:1px solid var(--dopt-line);border-radius:9px;margin:6px 0;background:var(--dopt-bg);line-height:1.6}
+.dopt .k{font-weight:800;color:var(--brand-text);flex:none}
+.dopt.right{border-color:var(--ok-line);background:var(--ok-bg)}
+.dopt.right .k{color:var(--ok)}
+.qd-branch{margin-top:8px;font-size:12.5px;color:var(--rq-txt);background:var(--brand-bg);border-radius:8px;padding:6px 9px;line-height:1.6}
+
+/* segmented */
+.seg{display:inline-flex;background:var(--seg-bg);padding:4px;border-radius:13px;gap:4px;align-items:center}
+.seg-btn{border:0;background:transparent;font:inherit;font-size:14px;color:var(--seg-ink);padding:6px 16px;border-radius:10px;cursor:pointer;font-weight:600;transition:.15s}
+.seg-btn.on{background:var(--seg-on-bg);color:var(--ink);box-shadow:var(--tab-on-shadow)}
+.seg-btn b{font-weight:800;color:var(--brand-ink);margin-left:5px}
+
+/* 确认弹框 */
+.mask{position:fixed;inset:0;background:rgba(8,12,24,.56);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.mask.show{display:flex}
+.dialog{width:100%;max-width:392px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px 18px;box-shadow:0 18px 50px rgba(5,10,25,.42);animation:pop .16s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.dg-ic{font-size:22px;line-height:1;margin-bottom:8px}
+.dg-title{font-size:17px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.dg-msg{font-size:14px;color:var(--sub);line-height:1.78;white-space:pre-wrap;word-break:break-word}
+.dg-btns{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.dg-btns .btn{min-height:40px}
+.btn.danger{background:var(--danger-bg);border-color:var(--danger-bg);color:#ffffff;font-weight:700}
+.btn.danger:hover{background:var(--danger-hover);border-color:var(--danger-hover);color:#ffffff}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:var(--toast-bg);color:var(--toast-ink);font-size:13.5px;padding:9px 17px;border-radius:11px;opacity:0;pointer-events:none;transition:opacity .2s,transform .22s;z-index:120;max-width:82vw;text-align:center;box-shadow:0 8px 24px rgba(10,15,35,.28)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:600px){
+  .wrap{padding:14px 12px 60px}
+  .hd{gap:10px}
+  .tabs{margin-left:0;width:100%;order:3}
+  .tab{flex:1;justify-content:center;padding:7px 6px}
+  .qcard{padding:15px 14px 13px;border-radius:15px}
+  .stem{font-size:16px}
+  .opt{font-size:14.5px;padding:10px 12px}
+  .sel{max-width:130px}
+  .rcard .rin{padding:12px 13px}
+  .rqlist{gap:5px}
+  /* 手机上提示气泡改成底部浮条，避免超出屏幕 */
+  .ti::after,.ti.rt::after,.ti.lt::after{position:fixed;left:12px;right:12px;top:auto;bottom:74px;width:auto;max-width:none;transform:translateY(8px);text-align:left;font-size:13px;padding:10px 13px;z-index:150}
+  .ti:hover::after,.ti:focus::after,.ti.open::after,.ti.rt:hover::after,.ti.rt:focus::after,.ti.rt.open::after,.ti.lt:hover::after,.ti.lt:focus::after,.ti.lt.open::after{transform:none}
+}
+
+/* 返回刷题总站按钮 */
+.backlink{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--btn-line);background:var(--btn-bg);color:var(--btn-ink);border-radius:10px;padding:6px 11px;font:inherit;font-size:13px;line-height:1.35;text-decoration:none;white-space:nowrap;transition:border-color .15s,background-color .2s,color .2s}
+.backlink:hover{border-color:var(--btn-hover-line);color:var(--brand-text)}
+/* 规律速记（规则页） */
+.suji-pats{margin:6px 12px 12px;border:1px solid var(--rex-line);background:var(--rex-bg);border-radius:10px;padding:6px 10px}
+.suji-pat{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:13px;line-height:1.55;border-bottom:1px dashed var(--line)}
+.suji-pat:last-child{border-bottom:0}
+.suji-pat .sp-q{flex:1;color:var(--ink)}
+.suji-pat .sp-a{flex:none;max-width:46%;font-weight:700;color:var(--rex-h);background:var(--card);border-radius:6px;padding:1px 8px}
+.suji-qs{margin:4px 12px 12px}
+.suji-q{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:13px;line-height:1.5;border-bottom:1px solid var(--line)}
+.suji-q:last-child{border-bottom:0}
+.suji-q .rqn{flex:none;font-size:11px;background:var(--bdg-bg);color:var(--bdg-ink);border-radius:8px;padding:0 6px;line-height:18px}
+.suji-q .sqt{flex:1;color:var(--ink)}
+.suji-q .sqa{flex:none;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:6px;padding:0 7px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hd">
+    <a class="backlink" href="../index.html">← 更多科目</a>
+    <div class="logo"><span class="dot"></span>生理学刷题</div>
+    <button class="themebtn" id="themeBtn" type="button" aria-label="切换到黑夜模式"><span class="ticon">🌙</span><span class="ttxt">夜间</span></button>
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-tab="quiz">刷题</button>
+      <button class="tab" data-tab="book">错题集<span class="bdg" id="bookCount" style="display:none">0</span></button>
+    </nav>
+  </header>
+
+  <!-- 刷题 -->
+  <section id="p-quiz">
+    <div class="tchips" id="typeChips"></div>
+    <div class="bar">
+      <select id="catSel" class="sel" aria-label="分类选择"></select>
+      <select id="chSel" class="sel"></select>
+      <button class="btn primary" data-draw="10">抽 10 题</button>
+      <button class="btn" data-draw="50">抽 50 题</button>
+      <button class="btn" data-draw="100">抽 100 题</button>
+      <span class="ti" data-tip="从当前选的题型/章节里，随机抽还没抽过的题。抽的时候会把章节、知识点、同一段病例的连问、重复题都尽量打散，一批里不扎堆；抽过的题不会再被抽到，点「重置抽题记录」才能再抽。" tabindex="0">?</span>
+    </div>
+    <div class="pool">
+      <span id="poolInfo"></span>
+      <span class="ti" data-tip="题型是按“怎么问”分的：病例题带病人信息；否定题问“错误的是、不包括”这类；最值题问“最常见、最严重、最可能”；首选题问“首选、首先”；剩下的是概念记忆题。" tabindex="0">?</span>
+      <span class="grow"></span>
+      <button class="btn ghost sm" id="redoBatch">重做本组</button>
+      <button class="btn ghost sm" id="resetDraw">重置抽题记录</button>
+      <span class="ti rt" data-tip="「重做本组」把刚抽出来的这组题清回没做过，重新再做一遍；「重置抽题记录」清空“抽过哪些题”的记录，抽过的题就能再次被抽到。这两个都不动错题集和收藏。" tabindex="0">?</span>
+    </div>
+    <div id="quizArea"></div>
+  </section>
+
+  <!-- 规则 -->
+  <section id="p-rules" class="hide">
+    <div class="bar" style="margin-bottom:2px">
+      <span class="pool" style="margin:0">共 <b id="ruleN"></b> 条规则 <span class="veri" id="veriBadge"></span></span>
+      <span class="ti" data-tip="每条规则都写了两件事：题干里出现什么词、答案在选项里带哪个词。不是 100% 准的那几条，还把“没对上的那几题怎么办”写死了；照着走，每条规则都能定出答案。点开任意一条，还能看它对上的是哪几道题。" tabindex="0">?</span>
+    </div>
+    <div id="ruleList"></div>
+  </section>
+
+  <!-- 错题集 -->
+  <section id="p-book" class="hide">
+    <div class="bar">
+      <div class="seg">
+        <button class="seg-btn on" data-sub="wrong">错题<b id="cWrong">0</b></button>
+        <button class="seg-btn" data-sub="fav">收藏<b id="cFav">0</b></button>
+      </div>
+      <span class="ti" data-tip="答错的题会自动进「错题」，之后答对一次就自动移出；「收藏」是刷题时点「☆ 收藏」手动加进来的。" tabindex="0">?</span>
+    </div>
+    <div class="bar">
+      <button class="btn sm" id="bShuffle">打乱顺序</button>
+      <button class="btn ghost sm" id="bClear">清空本组</button>
+      <span class="grow"></span>
+      <span class="pool" style="margin:0"><span id="bookInfo"></span></span>
+    </div>
+    <div id="bookArea"></div>
+  </section>
+</div>
+<div id="modal" class="mask" role="alertdialog" aria-modal="true" aria-labelledby="mTitle" aria-describedby="mMsg">
+  <div class="dialog" role="document">
+    <div class="dg-ic" id="mIcon">⚠️</div>
+    <div class="dg-title" id="mTitle"></div>
+    <div class="dg-msg" id="mMsg"></div>
+    <div class="dg-btns">
+      <button class="btn" id="mCancel" type="button">取消</button>
+      <button class="btn danger" id="mOk" type="button">确认</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+const ALL = {"courses":{"physiology":{"chapters":["绪论","细胞","血液","循环","呼吸","消化","代谢","肾脏","神经","内分泌","感觉","生殖","总论"],"questions":[{"no":1,"ch":0,"kp":0,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"机体内环境是指","opts":{"A":"细胞内液","B":"细胞外液","C":"血液","D":"组织液","E":"淋巴液"},"ans":"B"},{"no":2,"ch":0,"kp":0,"tp":"最值题","du":0,"mu":0,"cat":0,"stem":"维持内环境稳态最重要的调节方式是","opts":{"A":"神经调节","B":"体液调节","C":"负反馈调节","D":"正反馈调节","E":"自身调节"},"ans":"C"},{"no":3,"ch":1,"kp":1,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"静息电位形成的主要离子基础是","opts":{"A":"Na+内流","B":"K+外流","C":"Ca2+内流","D":"Cl-内流","E":"Na+-K+泵活动"},"ans":"B"},{"no":4,"ch":1,"kp":1,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"动作电位上升支的产生是由于","opts":{"A":"K+外流","B":"Na+内流","C":"Ca2+内流","D":"Cl-内流","E":"Mg2+外流"},"ans":"B"},{"no":5,"ch":1,"kp":1,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"钠-钾泵每分解1分子ATP可","opts":{"A":"泵出3个Na+、泵入2个K+","B":"泵出2个Na+、泵入3个K+","C":"泵出3个Na+、泵入3个K+","D":"泵出2个Na+、泵入2个K+","E":"泵出1个Na+、泵入1个K+"},"ans":"A"},{"no":6,"ch":1,"kp":1,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"骨骼肌兴奋-收缩耦联的关键离子是","opts":{"A":"Na+","B":"K+","C":"Ca2+","D":"Mg2+","E":"Cl-"},"ans":"C"},{"no":7,"ch":2,"kp":2,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"正常成人血量约占体重的","opts":{"A":"4%~5%","B":"7%~8%","C":"10%~12%","D":"15%~20%","E":"20%~25%"},"ans":"B"},{"no":8,"ch":2,"kp":2,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"红细胞悬浮稳定性降低的表现是","opts":{"A":"血沉加快","B":"血沉减慢","C":"血液凝固加快","D":"溶血","E":"血栓形成"},"ans":"A"},{"no":9,"ch":2,"kp":2,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"ABO血型系统中，A型血红细胞膜上含有的抗原是","opts":{"A":"A抗原","B":"B抗原","C":"A和B抗原","D":"无A和B抗原","E":"Rh抗原"},"ans":"A"},{"no":10,"ch":2,"kp":2,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"临床常用的等渗溶液是","opts":{"A":"0.9%NaCl溶液","B":"5%NaCl溶液","C":"10%NaCl溶液","D":"0.45%NaCl溶液","E":"5%葡萄糖溶液"},"ans":"A"},{"no":11,"ch":3,"kp":3,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"窦房结成为心脏正常起搏点的原因是","opts":{"A":"0期去极化速度快","B":"4期自动去极化速度快","C":"动作电位幅值大","D":"对Na+通透性高","E":"无平台期"},"ans":"B"},{"no":12,"ch":3,"kp":3,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"心室肌动作电位平台期的主要离子流是","opts":{"A":"Na+内流、Ca2+外流","B":"Ca2+内流、K+外流","C":"K+内流、Na+外流","D":"Ca2+外流、Na+内流","E":"Cl-内流、K+外流"},"ans":"B"},{"no":13,"ch":3,"kp":3,"tp":"最值题","du":0,"mu":0,"cat":0,"stem":"兴奋在心脏内传导速度最慢的部位是","opts":{"A":"窦房结","B":"房室交界","C":"浦肯野纤维","D":"心房肌","E":"心室肌"},"ans":"B"},{"no":14,"ch":3,"kp":3,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"心室肌的前负荷是指","opts":{"A":"大动脉血压","B":"心室舒张末期容积","C":"心率","D":"心肌收缩能力","E":"外周阻力"},"ans":"B"},{"no":15,"ch":3,"kp":3,"tp":"最值题","du":0,"mu":0,"cat":0,"stem":"影响外周阻力最重要的因素是","opts":{"A":"血液黏滞度","B":"小动脉口径","C":"大动脉弹性","D":"心率","E":"循环血量"},"ans":"B"},{"no":16,"ch":3,"kp":3,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"当颈动脉窦压力感受器传入冲动增多时，动脉血压","opts":{"A":"升高","B":"降低","C":"不变","D":"先升后降","E":"先降后升"},"ans":"B"},{"no":17,"ch":3,"kp":3,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"中心静脉压的正常值是","opts":{"A":"2~4cmH₂O","B":"4~12cmH₂O","C":"12~20cmH₂O","D":"20~30cmH₂O","E":"30~40cmH₂O"},"ans":"B"},{"no":18,"ch":3,"kp":3,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"心输出量等于","opts":{"A":"每搏输出量×心率","B":"每搏输出量×体表面积","C":"每分输出量×心率","D":"射血分数×心率","E":"心指数×体表面积"},"ans":"A"},{"no":19,"ch":4,"kp":4,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"肺通气的原动力是","opts":{"A":"呼吸肌的舒缩活动","B":"胸膜腔内压变化","C":"肺弹性回缩","D":"大气与肺泡间的气压差","E":"肺的扩张"},"ans":"A"},{"no":20,"ch":4,"kp":4,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"胸膜腔内负压形成的主要原因是","opts":{"A":"肺回缩力","B":"胸廓扩张","C":"呼吸肌收缩","D":"肺泡表面张力","E":"气道阻力"},"ans":"A"},{"no":21,"ch":4,"kp":4,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"评价肺通气功能较好的指标是","opts":{"A":"肺活量","B":"时间肺活量","C":"潮气量","D":"每分通气量","E":"余气量"},"ans":"B"},{"no":22,"ch":4,"kp":4,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"血液中CO₂运输的主要形式是","opts":{"A":"物理溶解","B":"碳酸氢盐","C":"氨基甲酸血红蛋白","D":"氧合血红蛋白","E":"还原血红蛋白"},"ans":"B"},{"no":23,"ch":4,"kp":4,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"正常通气血流比值（V/Q）约为","opts":{"A":"0.64","B":"0.84","C":"1.00","D":"1.20","E":"1.50"},"ans":"B"},{"no":24,"ch":5,"kp":5,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"胃蛋白酶原的激活物是","opts":{"A":"盐酸","B":"内因子","C":"黏液","D":"胃蛋白酶","E":"肠激酶"},"ans":"A"},{"no":25,"ch":5,"kp":5,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"消化力最强的消化液是","opts":{"A":"胃液","B":"胰液","C":"胆汁","D":"小肠液","E":"唾液"},"ans":"B"},{"no":26,"ch":5,"kp":5,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"内因子由何种细胞分泌","opts":{"A":"主细胞","B":"壁细胞","C":"G细胞","D":"黏液细胞","E":"肥大细胞"},"ans":"B"},{"no":27,"ch":6,"kp":6,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"产热作用最强的激素是","opts":{"A":"肾上腺素","B":"甲状腺激素","C":"糖皮质激素","D":"生长激素","E":"胰岛素"},"ans":"B"},{"no":28,"ch":6,"kp":6,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"基础代谢率与下列哪项成正比","opts":{"A":"体重","B":"身高","C":"体表面积","D":"年龄","E":"性别"},"ans":"C"},{"no":29,"ch":7,"kp":7,"tp":"病例题","du":0,"mu":0,"cat":0,"stem":"正常成人男性肾小球滤过率约为","opts":{"A":"80ml/min","B":"100ml/min","C":"125ml/min","D":"150ml/min","E":"180ml/min"},"ans":"C"},{"no":30,"ch":7,"kp":7,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"肾小球有效滤过压等于","opts":{"A":"毛细血管血压-(血浆胶体渗透压+囊内压)","B":"毛细血管血压+血浆胶体渗透压-囊内压","C":"血浆胶体渗透压-(毛细血管血压+囊内压)","D":"毛细血管血压-血浆胶体渗透压+囊内压","E":"毛细血管血压+血浆胶体渗透压+囊内压"},"ans":"A"},{"no":31,"ch":7,"kp":7,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"促进远曲小管和集合管保Na⁺排K⁺的激素是","opts":{"A":"抗利尿激素","B":"醛固酮","C":"肾素","D":"血管紧张素Ⅱ","E":"心钠素"},"ans":"B"},{"no":32,"ch":7,"kp":7,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"大量出汗后尿量减少的主要原因是","opts":{"A":"醛固酮分泌增多","B":"ADH分泌增多","C":"血浆晶体渗透压降低","D":"肾小球滤过率下降","E":"肾血流量减少"},"ans":"B"},{"no":33,"ch":8,"kp":8,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"突触的组成结构包括","opts":{"A":"突触前膜、突触间隙、突触后膜","B":"突触小体、突触前膜、突触后膜","C":"突触前膜、突触小泡、突触后膜","D":"轴突、树突、胞体","E":"突触前膜、突触后膜、受体"},"ans":"A"},{"no":34,"ch":8,"kp":8,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"非特异性投射系统的功能是","opts":{"A":"引起特定感觉","B":"维持大脑皮层兴奋状态","C":"协调骨骼肌运动","D":"调节内脏活动","E":"控制体温"},"ans":"B"},{"no":35,"ch":8,"kp":8,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"交感神经兴奋时不会出现","opts":{"A":"心率加快","B":"瞳孔扩大","C":"胃肠蠕动增强","D":"支气管扩张","E":"血糖升高"},"ans":"C"},{"no":36,"ch":9,"kp":9,"tp":"最值题","du":0,"mu":0,"cat":0,"stem":"刺激胰岛素分泌最主要的因素是","opts":{"A":"血糖浓度升高","B":"血糖浓度降低","C":"氨基酸增多","D":"脂肪酸增多","E":"胃肠激素"},"ans":"A"},{"no":37,"ch":9,"kp":9,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"糖皮质激素对物质代谢的主要作用是","opts":{"A":"升高血糖","B":"降低血糖","C":"促进脂肪合成","D":"促进蛋白质合成","E":"抑制糖异生"},"ans":"A"},{"no":38,"ch":9,"kp":9,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"幼年时生长激素分泌不足可导致","opts":{"A":"巨人症","B":"侏儒症","C":"呆小症","D":"黏液性水肿","E":"肢端肥大症"},"ans":"B"},{"no":39,"ch":10,"kp":10,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"视锥细胞的主要功能是","opts":{"A":"感受弱光刺激","B":"感受强光和色觉","C":"感受明暗变化","D":"感受物体运动","E":"感受压力"},"ans":"B"},{"no":40,"ch":3,"kp":3,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"正常成人窦性心律时心率为","opts":{"A":"40~60次/分","B":"60~100次/分","C":"100~120次/分","D":"120~140次/分","E":"140~160次/分"},"ans":"B"},{"no":41,"ch":0,"kp":0,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"神经调节的基本方式是反射，反射的结构基础是反射弧。","opts":{"A":"正确","B":"错误"},"ans":"A"},{"no":42,"ch":1,"kp":1,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"动作电位是可兴奋细胞受到刺激后产生的一种快速、可逆的电位变化。","opts":{"A":"正确","B":"错误"},"ans":"A"},{"no":43,"ch":2,"kp":2,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"血浆晶体渗透压的主要生理作用是维持血细胞的正常形态和功能。","opts":{"A":"正确","B":"错误"},"ans":"A"},{"no":44,"ch":3,"kp":3,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"第一心音标志着心室收缩的开始，第二心音标志着心室舒张的开始。","opts":{"A":"正确","B":"错误"},"ans":"A"},{"no":45,"ch":4,"kp":4,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"肺泡表面活性物质由肺泡Ⅰ型上皮细胞分泌，作用是增加肺泡表面张力。","opts":{"A":"正确","B":"错误"},"ans":"B"},{"no":46,"ch":5,"kp":5,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"胆盐的主要作用是分解脂肪为甘油和脂肪酸。","opts":{"A":"正确","B":"错误"},"ans":"B"},{"no":47,"ch":6,"kp":6,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"环境温度高于皮肤温度时，机体主要通过蒸发散热。","opts":{"A":"正确","B":"错误"},"ans":"A"},{"no":48,"ch":7,"kp":7,"tp":"病例题","du":0,"mu":0,"cat":0,"stem":"糖尿病人尿量增多的原因是发生了渗透性利尿。","opts":{"A":"正确","B":"错误"},"ans":"A"},{"no":49,"ch":8,"kp":8,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"特异投射系统的功能是引起特定感觉并维持大脑皮层的兴奋状态。","opts":{"A":"正确","B":"错误"},"ans":"B"},{"no":50,"ch":9,"kp":9,"tp":"概念题","du":0,"mu":0,"cat":0,"stem":"甲状腺激素可提高机体绝大多数组织的耗氧量和产热量。","opts":{"A":"正确","B":"错误"},"ans":"A"},{"no":51,"ch":0,"kp":0,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"人体生理功能调节中，正反馈的典型例子是","opts":{"A":"血压调节","B":"体温调节","C":"分娩过程","D":"血糖调节","E":"酸碱平衡调节"},"ans":"C"},{"no":52,"ch":0,"kp":0,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"反射弧中，感受器的作用是","opts":{"A":"接受刺激产生神经冲动","B":"传导神经冲动","C":"分析综合信息","D":"发出反应指令","E":"执行应答反应"},"ans":"A"},{"no":53,"ch":1,"kp":1,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"细胞膜转运物质中，钠-钾泵属于","opts":{"A":"单纯扩散","B":"易化扩散","C":"主动转运","D":"入胞","E":"出胞"},"ans":"C"},{"no":54,"ch":1,"kp":1,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"下列哪项属于出胞作用","opts":{"A":"神经递质释放","B":"葡萄糖进入红细胞","C":"Na+进入细胞","D":"O2进入细胞","E":"CO2排出细胞"},"ans":"A"},{"no":55,"ch":1,"kp":1,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"当细胞受到阈刺激时，会产生","opts":{"A":"动作电位","B":"局部电位","C":"静息电位","D":"突触后电位","E":"终极电位"},"ans":"A"},{"no":56,"ch":1,"kp":1,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"神经细胞兴奋性的高低取决于","opts":{"A":"阈强度的大小","B":"静息电位大小","C":"动作电位幅度","D":"刺激频率高低","E":"刺激持续时间"},"ans":"A"},{"no":57,"ch":2,"kp":2,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"血浆白蛋白的主要功能是","opts":{"A":"维持血浆胶体渗透压","B":"参与凝血","C":"运输氧气","D":"免疫功能","E":"缓冲pH"},"ans":"A"},{"no":58,"ch":2,"kp":2,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"红细胞生成的主要原料是","opts":{"A":"铁和蛋白质","B":"钙和维生素D","C":"碘和甲状腺素","D":"钠和氯","E":"钾和镁"},"ans":"A"},{"no":59,"ch":2,"kp":2,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"凝血过程中，内源性凝血和外源性凝血的主要区别在于","opts":{"A":"凝血酶原激活物的形成途径不同","B":"凝血因子不同","C":"凝血时间不同","D":"是否需要Ca2+参与","E":"纤维蛋白形成不同"},"ans":"A"},{"no":60,"ch":2,"kp":2,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"输血前进行交叉配血试验的目的是","opts":{"A":"检测受血者血清中有无供血者红细胞的抗体","B":"检测供血者血清中有无受血者红细胞的抗体","C":"检测血型","D":"检测凝血功能","E":"检测白细胞抗原"},"ans":"A"},{"no":61,"ch":3,"kp":3,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"期前收缩之后出现代偿间歇的原因是","opts":{"A":"窦房结的节律性兴奋延迟发放","B":"心室肌细胞的有效不应期很长","C":"房室传导延缓","D":"心肌细胞的自律性降低","E":"心肌收缩力减弱"},"ans":"B"},{"no":62,"ch":3,"kp":3,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"射血分数是指","opts":{"A":"每搏输出量/心室舒张末期容积×100%","B":"每搏输出量/心室收缩末期容积×100%","C":"心输出量/体表面积×100%","D":"每搏输出量/心率×100%","E":"心输出量/每搏输出量×100%"},"ans":"A"},{"no":63,"ch":3,"kp":3,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"心指数是指","opts":{"A":"每搏输出量/体表面积","B":"心输出量/体表面积","C":"每搏输出量×心率/体表面积","D":"每搏输出量×心率","E":"心输出量×体表面积"},"ans":"B"},{"no":64,"ch":3,"kp":3,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"在微循环中，进行物质交换的主要血管是","opts":{"A":"微动脉","B":"真毛细血管","C":"后微动脉","D":"通血毛细血管","E":"动-静脉吻合支"},"ans":"B"},{"no":65,"ch":3,"kp":3,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"组织液的生成主要取决于","opts":{"A":"有效滤过压","B":"毛细血管血压","C":"血浆晶体渗透压","D":"组织液胶体渗透压","E":"毛细血管壁通透性"},"ans":"A"},{"no":66,"ch":3,"kp":3,"tp":"最值题","du":0,"mu":0,"cat":1,"stem":"交感缩血管纤维分布最多的血管是","opts":{"A":"小动脉和微动脉","B":"毛细血管","C":"静脉","D":"大动脉","E":"淋巴管"},"ans":"A"},{"no":67,"ch":3,"kp":3,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"颈动脉体化学感受器对下列哪项最敏感","opts":{"A":"动脉血PO2降低","B":"动脉血PCO2升高","C":"动脉血pH降低","D":"动脉血K+升高","E":"动脉血Na+降低"},"ans":"A"},{"no":68,"ch":3,"kp":3,"tp":"最值题","du":0,"mu":0,"cat":1,"stem":"调节冠脉血流量的最重要因素是","opts":{"A":"心肌代谢水平","B":"主动脉血压","C":"心率","D":"心输出量","E":"外周阻力"},"ans":"A"},{"no":69,"ch":4,"kp":4,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"肺泡通气量是指","opts":{"A":"每分钟吸入肺泡的新鲜空气量","B":"每分钟通气量","C":"最大通气量","D":"肺泡气量","E":"功能余气量"},"ans":"A"},{"no":70,"ch":4,"kp":4,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"正常成人解剖无效腔约为","opts":{"A":"50ml","B":"100ml","C":"150ml","D":"200ml","E":"250ml"},"ans":"C"},{"no":71,"ch":4,"kp":4,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"氧解离曲线右移可见于","opts":{"A":"血液PCO2升高","B":"血液pH升高","C":"温度降低","D":"2,3-DPG减少","E":"PO2升高"},"ans":"A"},{"no":72,"ch":4,"kp":4,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"肺牵张反射的生理意义是","opts":{"A":"避免肺过度扩张","B":"增加呼吸频率","C":"加深呼吸幅度","D":"调节气道口径","E":"促进气体交换"},"ans":"A"},{"no":73,"ch":5,"kp":5,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"胃黏膜壁细胞分泌的物质是","opts":{"A":"盐酸","B":"胃蛋白酶原","C":"黏液","D":"内因子","E":"胃泌素"},"ans":"A"},{"no":74,"ch":5,"kp":5,"tp":"最值题","du":0,"mu":0,"cat":1,"stem":"下列哪项是胰液中最重要的消化酶","opts":{"A":"胰蛋白酶","B":"胰脂肪酶","C":"胰淀粉酶","D":"糜蛋白酶","E":"羧基肽酶"},"ans":"A"},{"no":75,"ch":5,"kp":5,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"小肠吸收葡萄糖的主要方式是","opts":{"A":"原发性主动转运","B":"继发性主动转运","C":"单纯扩散","D":"易化扩散","E":"入胞"},"ans":"B"},{"no":76,"ch":6,"kp":6,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"体温调节中枢位于","opts":{"A":"下丘脑","B":"大脑皮层","C":"延髓","D":"脑桥","E":"中脑"},"ans":"A"},{"no":77,"ch":6,"kp":6,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"当环境温度低于皮肤温度时，机体散热的主要方式是","opts":{"A":"辐射","B":"传导","C":"对流","D":"蒸发","E":"不感蒸发"},"ans":"A"},{"no":78,"ch":7,"kp":7,"tp":"否定题","du":0,"mu":0,"cat":1,"stem":"肾小球滤过率与下列哪项无关","opts":{"A":"肾血浆流量","B":"滤过膜面积","C":"滤过膜通透性","D":"血浆晶体渗透压","E":"有效滤过压"},"ans":"D"},{"no":79,"ch":7,"kp":7,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"肾糖阈是指","opts":{"A":"尿中开始出现葡萄糖时的血糖浓度","B":"肾小管重吸收葡萄糖的最大能力","C":"肾小球滤过葡萄糖的浓度","D":"血液中葡萄糖正常浓度","E":"肾小管液中葡萄糖的浓度"},"ans":"A"},{"no":80,"ch":7,"kp":7,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"肾小管对葡萄糖重吸收的部位是","opts":{"A":"近端小管","B":"髓袢降支","C":"髓袢升支","D":"远曲小管","E":"集合管"},"ans":"A"},{"no":81,"ch":7,"kp":7,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"肾脏分泌H+的主要生理意义是","opts":{"A":"维持酸碱平衡","B":"促进Na+重吸收","C":"排泄代谢废物","D":"调节血容量","E":"调节血钾浓度"},"ans":"A"},{"no":82,"ch":8,"kp":8,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"抑制性突触后电位（IPSP）的形成机制是","opts":{"A":"突触后膜对Cl-通透性增加","B":"突触后膜对K+通透性增加","C":"突触后膜对Na+通透性增加","D":"突触后膜对Ca2+通透性增加","E":"突触前膜对Ca2+通透性增加"},"ans":"A"},{"no":83,"ch":8,"kp":8,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"脊休克的主要表现是","opts":{"A":"断面以下骨骼肌紧张性减弱","B":"断面以上骨骼肌紧张性减弱","C":"断面以下感觉功能增强","D":"断面以上感觉功能增强","E":"脊髓反射活动增强"},"ans":"A"},{"no":84,"ch":8,"kp":8,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"自主神经系统的神经递质包括","opts":{"A":"乙酰胆碱和去甲肾上腺素","B":"乙酰胆碱和肾上腺素","C":"多巴胺和去甲肾上腺素","D":"5-羟色胺和乙酰胆碱","E":"谷氨酸和甘氨酸"},"ans":"A"},{"no":85,"ch":9,"kp":9,"tp":"否定题","du":0,"mu":0,"cat":1,"stem":"腺垂体分泌的激素不包括","opts":{"A":"甲状腺激素","B":"生长激素","C":"促甲状腺激素","D":"促肾上腺皮质激素","E":"促性腺激素"},"ans":"A"},{"no":86,"ch":9,"kp":9,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"甲状腺激素分泌的调节主要依靠","opts":{"A":"下丘脑-腺垂体-甲状腺轴负反馈","B":"交感神经调节","C":"副交感神经调节","D":"自身调节","E":"钙离子浓度调节"},"ans":"A"},{"no":87,"ch":9,"kp":9,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"应激反应中分泌明显增多的激素是","opts":{"A":"糖皮质激素","B":"胰岛素","C":"甲状旁腺素","D":"降钙素","E":"雌激素"},"ans":"A"},{"no":88,"ch":10,"kp":10,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"视杆细胞的功能是","opts":{"A":"感受暗光和黑白视觉","B":"感受强光和色觉","C":"感受物体形态","D":"感受物体运动","E":"感受压力"},"ans":"A"},{"no":89,"ch":11,"kp":11,"tp":"否定题","du":0,"mu":0,"cat":1,"stem":"雄激素的生理作用不包括","opts":{"A":"促进卵泡发育","B":"促进精子生成","C":"维持男性第二性征","D":"促进蛋白质合成","E":"促进骨骼生长"},"ans":"A"},{"no":90,"ch":12,"kp":12,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"兴奋性是指","opts":{"A":"细胞对刺激产生反应的能力","B":"细胞传导冲动的能力","C":"细胞收缩的能力","D":"细胞分泌的能力","E":"细胞分裂的能力"},"ans":"A"},{"no":91,"ch":6,"kp":6,"tp":"最值题","du":0,"mu":0,"cat":1,"stem":"正常成人体温在一昼夜间，清晨2~6时最低，午后1~6时最高，波动幅度不超过1℃。","opts":{"A":"正确","B":"错误"},"ans":"A"},{"no":92,"ch":8,"kp":8,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"内脏痛的主要特点是定位准确，能明确指出疼痛部位。","opts":{"A":"正确","B":"错误"},"ans":"B"},{"no":93,"ch":2,"kp":2,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"血小板的主要功能是参与止血和凝血过程。","opts":{"A":"正确","B":"错误"},"ans":"A"},{"no":94,"ch":7,"kp":7,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"大量出汗后尿量减少的主要原因是血浆晶体渗透压升高，ADH分泌增多。","opts":{"A":"正确","B":"错误"},"ans":"A"},{"no":95,"ch":4,"kp":4,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"肺通气是指肺泡与血液之间的气体交换过程。","opts":{"A":"正确","B":"错误"},"ans":"B"},{"no":96,"ch":5,"kp":5,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"胆汁中含有消化酶，能分解脂肪。","opts":{"A":"正确","B":"错误"},"ans":"B"},{"no":97,"ch":3,"kp":3,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"正常成人每搏输出量约为60~80ml。","opts":{"A":"正确","B":"错误"},"ans":"A"},{"no":98,"ch":9,"kp":9,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"甲状腺激素可提高机体耗氧量和产热量，使基础代谢率升高。","opts":{"A":"正确","B":"错误"},"ans":"A"},{"no":99,"ch":8,"kp":8,"tp":"概念题","du":0,"mu":0,"cat":1,"stem":"神经调节的基本方式是反射，反射的结构基础是反射弧。","opts":{"A":"正确","B":"错误"},"ans":"A"},{"no":100,"ch":11,"kp":11,"tp":"病例题","du":0,"mu":0,"cat":1,"stem":"雄性激素由睾丸间质细胞分泌，主要作用是促进精子生成和维持男性第二性征。","opts":{"A":"正确","B":"错误"},"ans":"A"},{"no":101,"ch":0,"kp":0,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"机体内环境是指","opts":{"A":"细胞内液","B":"细胞外液","C":"血液","D":"组织液","E":"淋巴液"},"ans":"B"},{"no":102,"ch":0,"kp":0,"tp":"否定题","du":0,"mu":0,"cat":2,"stem":"关于稳态的叙述，错误的是","opts":{"A":"内环境相对稳定的状态","B":"是维持生命活动的前提","C":"负反馈调节是维持稳态的重要方式","D":"稳态是固定不变的","E":"涉及理化性质和物质浓度的相对稳定"},"ans":"D"},{"no":103,"ch":1,"kp":1,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"细胞膜脂质双分子层中，脂质分子的排列方式为","opts":{"A":"亲水头朝向膜内外两侧","B":"疏水头朝向膜内外两侧","C":"亲水头朝向膜中央","D":"亲水头朝向外侧，疏水头朝向内侧","E":"随机排列"},"ans":"A"},{"no":104,"ch":1,"kp":1,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"葡萄糖进入红细胞的过程属于","opts":{"A":"单纯扩散","B":"经载体易化扩散","C":"经通道易化扩散","D":"主动转运","E":"入胞"},"ans":"B"},{"no":105,"ch":1,"kp":1,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"静息电位的形成主要依赖于","opts":{"A":"K+外流","B":"Na+内流","C":"Ca2+内流","D":"Cl-内流","E":"Na+-K+泵活动"},"ans":"A"},{"no":106,"ch":1,"kp":1,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"动作电位上升支的形成机制是","opts":{"A":"K+外流","B":"Na+内流","C":"Ca2+内流","D":"Cl-内流","E":"Mg2+外流"},"ans":"B"},{"no":107,"ch":1,"kp":1,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"在骨骼肌神经-肌接头处，传递兴奋的化学物质是","opts":{"A":"去甲肾上腺素","B":"乙酰胆碱","C":"多巴胺","D":"5-羟色胺","E":"肾上腺素"},"ans":"B"},{"no":108,"ch":1,"kp":1,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"以下关于骨骼肌收缩的说法，正确的是","opts":{"A":"等长收缩时肌肉长度明显缩短","B":"等张收缩时肌肉张力明显增加","C":"前负荷影响肌肉的初长度","D":"后负荷越大收缩速度越快","E":"单收缩不会发生强直收缩"},"ans":"C"},{"no":109,"ch":2,"kp":2,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"血细胞比容是指","opts":{"A":"红细胞在血液中所占的容积百分比","B":"白细胞在血液中所占的百分比","C":"血小板在血液中所占的百分比","D":"血细胞在血液中所占的重量百分比","E":"红细胞与血浆的比值"},"ans":"A"},{"no":110,"ch":2,"kp":2,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"某人的红细胞与B型血清凝集，而其血清与B型红细胞不凝集，此人血型为","opts":{"A":"A型","B":"B型","C":"O型","D":"AB型","E":"Rh阳性"},"ans":"D"},{"no":111,"ch":2,"kp":2,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"内源性凝血与外源性凝血的主要区别是","opts":{"A":"凝血酶原激活物形成途径不同","B":"凝血因子不同","C":"凝血时间不同","D":"是否需要Ca2+参与","E":"纤维蛋白形成不同"},"ans":"A"},{"no":112,"ch":2,"kp":2,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"肝素抗凝的主要机制是","opts":{"A":"抑制凝血酶原激活","B":"增强抗凝血酶Ⅲ活性","C":"抑制纤维蛋白形成","D":"络合Ca2+","E":"抑制血小板聚集"},"ans":"B"},{"no":113,"ch":3,"kp":3,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"心动周期中，心室血液充盈的主要原因是","opts":{"A":"心房收缩的挤压作用","B":"心室舒张的抽吸作用","C":"骨骼肌的挤压作用","D":"胸腔负压的吸引","E":"重力作用"},"ans":"B"},{"no":114,"ch":3,"kp":3,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"第一心音的产生主要是由于","opts":{"A":"房室瓣关闭","B":"主动脉瓣关闭","C":"肺动脉瓣关闭","D":"心房收缩","E":"心室快速充盈"},"ans":"A"},{"no":115,"ch":3,"kp":3,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"正常成人安静状态下，心室每搏输出量约为","opts":{"A":"30~40ml","B":"50~60ml","C":"60~80ml","D":"90~100ml","E":"110~120ml"},"ans":"C"},{"no":116,"ch":3,"kp":3,"tp":"最值题","du":0,"mu":0,"cat":2,"stem":"影响动脉血压的最主要因素是","opts":{"A":"心率","B":"外周阻力","C":"每搏输出量","D":"大动脉弹性","E":"循环血量"},"ans":"C"},{"no":117,"ch":3,"kp":3,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"在微循环中，进行物质交换的主要部位是","opts":{"A":"微动脉","B":"后微动脉","C":"真毛细血管","D":"通血毛细血管","E":"动-静脉吻合支"},"ans":"C"},{"no":118,"ch":3,"kp":3,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"心交感神经兴奋时，其末梢释放的递质是","opts":{"A":"乙酰胆碱","B":"去甲肾上腺素","C":"肾上腺素","D":"多巴胺","E":"5-羟色胺"},"ans":"B"},{"no":119,"ch":4,"kp":4,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"肺通气的原动力是","opts":{"A":"呼吸肌的舒缩活动","B":"胸膜腔内压的变化","C":"肺的弹性回缩","D":"大气与肺泡间的气压差","E":"肺的扩张"},"ans":"A"},{"no":120,"ch":4,"kp":4,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"正常成人安静状态下呼吸频率约为","opts":{"A":"8~12次/分","B":"12~18次/分","C":"18~24次/分","D":"24~30次/分","E":"30~36次/分"},"ans":"B"},{"no":121,"ch":4,"kp":4,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"肺泡表面活性物质的生理作用是","opts":{"A":"增加肺泡表面张力","B":"降低肺泡表面张力","C":"促进肺扩张","D":"减少肺顺应性","E":"增加肺弹性阻力"},"ans":"B"},{"no":122,"ch":4,"kp":4,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"血液运输氧的主要形式是","opts":{"A":"物理溶解","B":"氧合血红蛋白","C":"碳酸氢盐","D":"氨基甲酸血红蛋白","E":"还原血红蛋白"},"ans":"B"},{"no":123,"ch":4,"kp":4,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"Hb氧饱和度的大小主要取决于","opts":{"A":"PCO2","B":"PO2","C":"pH","D":"温度","E":"2,3-DPG浓度"},"ans":"B"},{"no":124,"ch":5,"kp":5,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"胃蛋白酶原的激活物质是","opts":{"A":"盐酸","B":"内因子","C":"黏液","D":"胃蛋白酶","E":"肠激酶"},"ans":"A"},{"no":125,"ch":5,"kp":5,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"促进胃排空的主要因素是","opts":{"A":"胃内食物量的增加","B":"十二指肠内酸性食糜","C":"十二指肠内高渗溶液","D":"十二指肠内脂肪","E":"促胰液素"},"ans":"A"},{"no":126,"ch":5,"kp":5,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"胆汁中参与脂肪消化吸收的主要成分是","opts":{"A":"胆盐","B":"胆固醇","C":"胆色素","D":"脂肪酸","E":"卵磷脂"},"ans":"A"},{"no":127,"ch":5,"kp":5,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"吸收营养物质的主要部位是","opts":{"A":"口腔","B":"胃","C":"小肠","D":"大肠","E":"食管"},"ans":"C"},{"no":128,"ch":5,"kp":5,"tp":"否定题","du":0,"mu":0,"cat":2,"stem":"下列哪项不是小肠的运动形式","opts":{"A":"紧张性收缩","B":"分节运动","C":"蠕动","D":"袋状往返运动","E":"移行性复合运动"},"ans":"D"},{"no":129,"ch":6,"kp":6,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"基础代谢率与下列哪项成正比","opts":{"A":"体重","B":"身高","C":"体表面积","D":"年龄","E":"性别"},"ans":"C"},{"no":130,"ch":6,"kp":6,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"安静状态下机体主要产热器官是","opts":{"A":"心脏","B":"肝脏","C":"大脑","D":"肾脏","E":"皮肤"},"ans":"B"},{"no":131,"ch":6,"kp":6,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"当环境温度高于皮肤温度时，机体散热的主要方式是","opts":{"A":"辐射","B":"传导","C":"对流","D":"蒸发","E":"不感蒸发"},"ans":"D"},{"no":132,"ch":7,"kp":7,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"肾小球滤过率是指","opts":{"A":"每分钟经肾小球滤过的血浆量","B":"每分钟经肾小球滤过的原尿量","C":"每分钟经肾脏滤过的血液量","D":"每分钟两侧肾脏生成的原尿量","E":"每分钟两侧肾脏生成的终尿量"},"ans":"D"},{"no":133,"ch":7,"kp":7,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"促进肾小球滤过的力量是","opts":{"A":"血浆胶体渗透压","B":"肾小球毛细血管血压","C":"囊内压","D":"血浆晶体渗透压","E":"组织液胶体渗透压"},"ans":"B"},{"no":134,"ch":7,"kp":7,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"下列关于肾小管重吸收的叙述，正确的是","opts":{"A":"葡萄糖在近端小管被全部重吸收","B":"水的重吸收全部在近端小管","C":"Na+的重吸收全部在髓袢","D":"尿素不被重吸收","E":"蛋白质在肾小管被重吸收"},"ans":"A"},{"no":135,"ch":7,"kp":7,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"抗利尿激素的主要作用是","opts":{"A":"增加肾小球滤过率","B":"促进Na+重吸收","C":"促进水的重吸收","D":"促进K+分泌","E":"抑制H+分泌"},"ans":"C"},{"no":136,"ch":8,"kp":8,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"中枢神经系统中，最基本的突触类型是","opts":{"A":"轴-轴突触","B":"轴-树突触","C":"轴-体突触","D":"化学性突触","E":"电突触"},"ans":"D"},{"no":137,"ch":8,"kp":8,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"兴奋性突触后电位（EPSP）的形成机制是","opts":{"A":"突触后膜对Cl-通透性增加","B":"突触后膜对K+通透性增加","C":"突触后膜对Na+通透性增加","D":"突触后膜对Ca2+通透性增加","E":"突触前膜Ca2+内流减少"},"ans":"C"},{"no":138,"ch":8,"kp":8,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"交感神经兴奋时不会出现","opts":{"A":"心率加快","B":"胃肠蠕动增强","C":"瞳孔扩大","D":"支气管扩张","E":"血糖升高"},"ans":"B"},{"no":139,"ch":9,"kp":9,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"生长激素分泌过多可导致","opts":{"A":"侏儒症","B":"巨人症","C":"呆小症","D":"黏液性水肿","E":"阿狄森病"},"ans":"B"},{"no":140,"ch":9,"kp":9,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"降血糖的激素是","opts":{"A":"胰岛素","B":"胰高血糖素","C":"糖皮质激素","D":"肾上腺素","E":"生长激素"},"ans":"A"},{"no":141,"ch":0,"kp":0,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"细胞外液是机体的内环境，包括血浆、组织液和淋巴液等。","opts":{"A":"正确","B":"错误"},"ans":"A"},{"no":142,"ch":1,"kp":1,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"静息状态下细胞膜对Na+的通透性大于对K+的通透性。","opts":{"A":"正确","B":"错误"},"ans":"B"},{"no":143,"ch":2,"kp":2,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"血型是指红细胞膜上特异性抗原的类型。","opts":{"A":"正确","B":"错误"},"ans":"A"},{"no":144,"ch":3,"kp":3,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"心动周期中心室收缩期长于舒张期。","opts":{"A":"正确","B":"错误"},"ans":"B"},{"no":145,"ch":4,"kp":4,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"胸膜腔内压通常低于大气压，称为负压。","opts":{"A":"正确","B":"错误"},"ans":"A"},{"no":146,"ch":5,"kp":5,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"胆汁中含有消化酶，可分解脂肪。","opts":{"A":"正确","B":"错误"},"ans":"B"},{"no":147,"ch":6,"kp":6,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"体温调节中枢位于下丘脑。","opts":{"A":"正确","B":"错误"},"ans":"A"},{"no":148,"ch":7,"kp":7,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"肾小球滤过膜由毛细血管内皮细胞、基膜和肾小囊脏层上皮细胞三层组成。","opts":{"A":"正确","B":"错误"},"ans":"A"},{"no":149,"ch":8,"kp":8,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"条件反射是非条件反射基础上建立起来的，具有更大的适应意义。","opts":{"A":"正确","B":"错误"},"ans":"A"},{"no":150,"ch":9,"kp":9,"tp":"概念题","du":0,"mu":0,"cat":2,"stem":"甲状腺激素分泌不足时，幼年可导致呆小症。","opts":{"A":"正确","B":"错误"},"ans":"A"}],"rules":[],"types":[{"k":"all","n":150},{"k":"病例题","n":3},{"k":"否定题","n":5},{"k":"最值题","n":9},{"k":"概念题","n":133}],"categories":["期末模拟·第一卷","期末模拟·第二卷","模拟试卷"],"courseName":"生理学","courseShort":"生理学","kpCount":13}}}.courses;
+const COURSE_ID = 'physiology';
+const KEY = 'shuati_physiology_v1';
+const TKEY = 'shuati_theme';
+let courseId = COURSE_ID;
+let DATA, QS, RULES, CH, TYPES, QMAP, CATS, HAS_RULES, HAS_SUJI;
+const LET = ['A','B','C','D','E'];
+const TYPE_LABEL = {all:'全部', '病例题':'病例题', '否定题':'否定题', '最值题':'最值题', '首选题':'首选题', '概念题':'概念记忆题'};
+function $(s){ return document.querySelector(s); }
+function esc(s){ return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+
+/* ---------- 白天/黑夜 ---------- */
+function curTheme(){ return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+let noTransTimer = null;
+function applyTheme(t, persist){
+  const root = document.documentElement;
+  root.classList.add('no-trans');
+  clearTimeout(noTransTimer);
+  noTransTimer = setTimeout(function(){ root.classList.remove('no-trans'); }, 350);
+  if (t === 'dark') root.setAttribute('data-theme', 'dark');
+  else root.removeAttribute('data-theme');
+  const dark = (t === 'dark');
+  const b = $('#themeBtn');
+  if (b) {
+    const ic = b.querySelector('.ticon'), tx = b.querySelector('.ttxt');
+    if (ic) ic.textContent = dark ? '☀️' : '🌙';
+    if (tx) tx.textContent = dark ? '白天' : '夜间';
+    b.setAttribute('aria-label', dark ? '切换到白天模式' : '切换到黑夜模式');
+    b.setAttribute('title', dark ? '现在是黑夜模式，点一下切回白天' : '现在是白天模式，点一下切到黑夜');
+  }
+  if (persist !== false) { try { localStorage.setItem(TKEY, t); } catch (e) {} }
+}
+
+/* ---------- 状态（按课程分开保存，对象引用保持不变） ---------- */
+let st = {};
+const S = { tab:'quiz', sub:'wrong', bi:0, bList:[], hint:0, rOpen:0, rq:0, rTab:'rules' };
+function loadCourse(id){
+  courseId = id;
+  DATA = ALL[COURSE_ID];
+  QS = DATA.questions; RULES = DATA.rules || []; CH = DATA.chapters || []; TYPES = DATA.types || [];
+  CATS = DATA.categories || []; HAS_SUJI = !!(DATA.suji && DATA.suji.length); HAS_RULES = RULES.length > 0 || HAS_SUJI;
+  QMAP = {}; QS.forEach(function(q){ QMAP[q.no] = q; });
+  const ns = {done:{}, wrong:{}, fav:{}, drawn:{}, bans:{}, batch:[], qi:0, mode:'seq', scope:{type:'all', ch:-1, cat:-1}, pos:0};
+  let hadBans = false;
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (raw && typeof raw === 'object') {
+      ['done','wrong','fav','drawn'].forEach(function(k){ if (raw[k] && typeof raw[k] === 'object') ns[k] = raw[k]; });
+      if (raw.bans && typeof raw.bans === 'object') { ns.bans = raw.bans; hadBans = true; }
+      if (Array.isArray(raw.batch)) ns.batch = raw.batch.filter(function(n){ return QMAP[n]; });
+      if (typeof raw.qi === 'number') ns.qi = raw.qi;
+      if (raw.mode === 'batch') ns.mode = 'batch';
+      if (raw.scope && typeof raw.scope === 'object') ns.scope = raw.scope;
+      if (typeof raw.pos === 'number') ns.pos = raw.pos;
+    }
+  } catch (e) {}
+  if (!ns.scope || typeof ns.scope !== 'object') ns.scope = {type:'all', ch:-1, cat:-1};
+  if (typeof ns.scope.cat !== 'number') ns.scope.cat = -1;
+  if (CATS.length && (ns.scope.cat < -1 || ns.scope.cat >= CATS.length)) ns.scope.cat = -1;
+  if (!TYPE_LABEL[ns.scope.type]) ns.scope.type = 'all';
+  if (typeof ns.scope.ch !== 'number' || ns.scope.ch < -1 || ns.scope.ch >= CH.length) ns.scope.ch = -1;
+  // 老版本没有 bans：把当前这组题已有的作答结果映射进 bans，升级后当前这组的显示保持不变
+  if (ns.mode === 'batch' && !hadBans) {
+    ns.batch.forEach(function(n){ if (ns.done[n] !== undefined) ns.bans[n] = ns.done[n]; });
+  }
+  Object.keys(st).forEach(function(k){ delete st[k]; });
+  Object.assign(st, ns);
+  S.tab = 'quiz'; S.sub = 'wrong'; S.bi = 0; S.bList = []; S.hint = 0; S.rOpen = 0; S.rq = 0; S.rTab = 'rules';
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+
+/* ---------- 小工具 ---------- */
+let toastTimer = null;
+function toast(msg){
+  const el = $('#toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2300);
+}
+function shuffle(a){
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function short(s, n){
+  s = String(s || '').replace(/\s+/g, ' ').trim();
+  return s.length > n ? s.slice(0, n) + '…' : s;
+}
+
+/* ---------- 范围与列表 ---------- */
+function inScope(q){
+  return (st.scope.type === 'all' || q.tp === st.scope.type) && (st.scope.ch < 0 || q.ch === st.scope.ch) && (st.scope.cat === undefined || st.scope.cat < 0 || q.cat === st.scope.cat);
+}
+function scopeQs(){ return QS.filter(inScope); }
+function viewList(){
+  if (st.mode === 'batch') {
+    const arr = st.batch.map(function(n){ return QMAP[n]; }).filter(Boolean);
+    if (arr.length) return arr;
+    st.mode = 'seq';
+  }
+  return scopeQs();
+}
+function curIdx(){ return st.mode === 'batch' ? st.qi : st.pos; }
+function setIdx(v){ if (st.mode === 'batch') st.qi = v; else st.pos = v; }
+
+/* ---------- 规则判定 ---------- */
+function optsWith(q, w){
+  const out = [];
+  for (const k of LET) { if (q.opts[k] !== undefined && q.opts[k].indexOf(w) >= 0) out.push(k); }
+  return out;
+}
+function hasT(stem, t){
+  if (!t) return false;
+  return String(t).split('\u0001').every(function(x){ return stem.indexOf(x) >= 0; });
+}
+function predict(q){
+  for (const r of RULES) {
+    if (!hasT(q.stem, r.t)) continue;
+    let ks;
+    if (r.ex && hasT(q.stem, r.ex.t)) {
+      ks = optsWith(q, r.ex.f);
+    } else {
+      ks = optsWith(q, r.f);
+      if (r.not) ks = ks.filter(function(k){ return q.opts[k].indexOf(r.not) < 0; });
+    }
+    if (ks.length === 1) return {k: ks[0], r: r};
+  }
+  return null;
+}
+function isEx(r, q){ return !!(r.ex && hasT(q.stem, r.ex.t)); }
+function ruleText(r, q){
+  if (isEx(r, q)) return '题干里有「' + (r.ex.td || r.ex.t) + '」→ 改选带「' + (r.ex.fd || r.ex.f) + '」的那个选项';
+  return '题干里有「' + (r.td || r.t) + '」→ 选带「' + (r.fd || r.f) + '」的那个选项' + (r.not ? '（带「' + r.not + '」的先划掉）' : '');
+}
+
+/* ---------- 题目卡 ---------- */
+function pagerHTML(i, len, list){
+  let ans = 0;
+  const useBans = (S.tab === 'quiz' && st.mode === 'batch');
+  list.forEach(function(q){ const pk = useBans ? st.bans[q.no] : st.done[q.no]; if (pk !== undefined && pk !== null) ans++; });
+  return '<div class="pager">'
+    + '<button class="btn" data-act="prev"' + (i === 0 ? ' disabled' : '') + '>← 上一题</button>'
+    + '<span class="pg-mid">已答 ' + ans + ' / ' + len + '</span>'
+    + '<button class="btn" data-act="next"' + (i === len - 1 ? ' disabled' : '') + '>下一题 →</button>'
+    + '</div>';
+}
+
+function questionHTML(q, i, len, mode){
+  const picked = ((mode === 'quiz' && st.mode === 'batch') ? st.bans[q.no] : st.done[q.no]) || null;
+  const fav = !!st.fav[q.no];
+  const pr = predict(q);
+  const showHint = S.hint === q.no && pr;
+  let op = '';
+  for (const k of LET) {
+    if (q.opts[k] === undefined) continue;
+    let c = 'opt';
+    if (picked) { if (k === q.ans) c += ' right'; else if (k === picked) c += ' wrong'; }
+    op += '<button class="' + c + '" data-k="' + k + '"><span class="k">' + k + '</span><span class="ot">' + esc(q.opts[k]) + '</span></button>';
+  }
+  let vd;
+  if (picked) {
+    vd = picked === q.ans
+      ? '<span class="v-ok">✓ 答对了</span>'
+      : '<span class="v-bad">✗ 答错了，正确答案是 ' + q.ans + '</span>';
+  } else {
+    vd = '<span class="v-idle">点选项作答</span>';
+  }
+  let acts = '<button class="btn sm" data-act="hint"' + ((!pr || picked) ? ' disabled' : '') + '>提示</button>'
+    + '<span class="ti rt" data-tip="只在规则能 100% 定出答案时才亮：点它直接告诉你选哪个选项，并写明用的是哪条规则。" tabindex="0">?</span>'
+    + '<button class="btn sm' + (fav ? ' fav' : '') + '" data-act="fav">' + (fav ? '★ 已收藏' : '☆ 收藏') + '</button>';
+  if (mode === 'wrong') acts += '<button class="btn sm" data-act="remove">移出</button>';
+
+  return '<div class="qcard">'
+    + '<div class="qmeta"><span class="qidx">第 <b>' + (i + 1) + '</b> / ' + len + ' 题</span>'
+    + '<span class="chip">' + esc(CH[q.ch]) + '</span>'
+    + '<span class="chip tp">' + esc(TYPE_LABEL[q.tp] || q.tp) + '</span>'
+    + '<span class="spacer"></span>'
+    + '<span class="qno">题号 ' + q.no + '</span></div>'
+    + '<div class="stem">' + esc(q.stem) + '</div>'
+    + '<div class="opts">' + op + '</div>'
+    + '<div class="qfoot"><div class="verdict">' + vd + '</div><div class="qacts">' + acts + '</div></div>'
+    + (showHint ? '<div class="hintline">提示：选 <b>' + pr.k + '</b> —— ' + esc(ruleText(pr.r, q)) + '</div>' : '')
+    + '</div>';
+}
+
+/* ---------- 刷题页 ---------- */
+function renderChips(){
+  const host = $('#typeChips');
+  host.innerHTML = TYPES.map(function(t){
+    return '<button class="tchip' + (st.scope.type === t.k ? ' on' : '') + '" data-type="' + esc(t.k) + '">'
+      + esc(TYPE_LABEL[t.k] || t.k) + '<b>' + t.n + '</b></button>';
+  }).join('');
+}
+function fillChapters(){
+  const el = $('#chSel'); if (!el) return;
+  const cnt = {};
+  QS.forEach(function(q){ cnt[q.ch] = (cnt[q.ch] || 0) + 1; });
+  el.innerHTML = '<option value="-1">全部章节</option>'
+    + CH.map(function(name, i){ return '<option value="' + i + '">' + esc(name) + '（' + (cnt[i] || 0) + '）</option>'; }).join('');
+  el.value = String(st.scope.ch);
+}
+function fillCats(){
+  const el = $('#catSel'); if (!el) return;
+  const cnt = {};
+  QS.forEach(function(q){ cnt[q.cat] = (cnt[q.cat] || 0) + 1; });
+  el.innerHTML = '<option value="-1">全部分类</option>'
+    + CATS.map(function(name, i){ return '<option value="' + i + '">' + esc(name) + '（' + (cnt[i] || 0) + '）</option>'; }).join('');
+  el.value = String(st.scope.cat < 0 ? -1 : st.scope.cat);
+}
+
+function renderQuiz(){
+  renderChips();
+  const list = viewList();
+  const host = $('#quizArea');
+  if (!list.length) {
+    host.innerHTML = '<div class="empty"><div class="empty-t">这个范围里没有题</div><div class="empty-s">换一个题型，或者把章节改成「全部章节」再试试。</div></div>';
+    return;
+  }
+  let i = curIdx();
+  if (i >= list.length) i = list.length - 1;
+  if (i < 0) i = 0;
+  setIdx(i);
+  host.innerHTML = questionHTML(list[i], i, list.length, 'quiz') + pagerHTML(i, list.length, list);
+}
+
+/* ---------- 错题集 / 收藏 ---------- */
+function syncBookList(){
+  const src = (S.sub === 'wrong') ? st.wrong : st.fav;
+  const cur = Object.keys(src).map(Number).filter(function(n){ return QMAP[n]; });
+  const set = new Set(cur);
+  S.bList = S.bList.filter(function(n){ return set.has(n); });
+  cur.forEach(function(n){ if (S.bList.indexOf(n) < 0) S.bList.push(n); });
+}
+function renderBook(){
+  syncBookList();
+  const list = S.bList.map(function(n){ return QMAP[n]; }).filter(Boolean);
+  const host = $('#bookArea');
+  if (!list.length) {
+    host.innerHTML = '<div class="empty"><div class="empty-t">' + (S.sub === 'wrong' ? '错题集是空的' : '还没有收藏的题') + '</div>'
+      + '<div class="empty-s">' + (S.sub === 'wrong' ? '刷题时答错的题会自动出现在这里，之后答对一次就自动移出。' : '刷题时点题目底部的「☆ 收藏」就会收到这里。') + '</div></div>';
+    return;
+  }
+  if (S.bi >= list.length) S.bi = list.length - 1;
+  if (S.bi < 0) S.bi = 0;
+  host.innerHTML = questionHTML(list[S.bi], S.bi, list.length, S.sub) + pagerHTML(S.bi, list.length, list);
+}
+
+/* ---------- 规则页（可展开抽屉） ---------- */
+function qdetail(q, r){
+  let opts = '';
+  for (const k of LET) {
+    if (q.opts[k] === undefined) continue;
+    opts += '<div class="dopt' + (k === q.ans ? ' right' : '') + '"><span class="k">' + k + '</span><span>' + esc(q.opts[k]) + '</span></div>';
+  }
+  let branch;
+  if (isEx(r, q)) branch = '这题走的是「例外」：题干里有「' + esc(r.ex.td || r.ex.t) + '」→ 选带「' + esc(r.ex.fd || r.ex.f) + '」的那个选项。';
+  else branch = '这题走的是主规则：题干里有「' + esc(r.td || r.t) + '」→ 选带「' + esc(r.fd || r.f) + '」的那个选项。';
+  return '<div class="qd">'
+    + '<div class="qd-h">第 ' + q.no + ' 题 <span class="qd-ans">正确答案 ' + q.ans + '</span></div>'
+    + '<div class="qd-stem">' + esc(q.stem) + '</div>'
+    + '<div class="qd-opts">' + opts + '</div>'
+    + '<div class="qd-branch">' + branch + '</div>'
+    + '</div>';
+}
+
+function rcard(r){
+  const td = r.td || r.t, fd = r.fd || r.f;
+  const full = (r.hit === r.n);
+  const open = (S.rOpen === r.id && S.rTab === 'rules');
+  const rate = full
+    ? '<span class="rate ok">' + r.hit + '/' + r.n + ' · 100%</span>'
+    : '<span class="rate warn">命中 ' + r.hit + '/' + r.n + ' · ' + Math.round(r.rate * 100) + '%</span>';
+
+  let html = '<div class="rin">';
+  if (r.plain) {
+    html += '<div class="rplain" style="display:block;line-height:1.7">' + esc(r.plain).replace(/\n/g, '<br>') + rate + '</div>';
+  } else {
+    html += '<div class="rplain"><span class="ptag">题干里看到</span><b class="pword">「' + esc(td) + '」</b>'
+      + '<span class="arr">→</span><b class="pword pick">就选带「' + esc(fd) + '」的那个选项</b>' + rate + '</div>';
+  }
+  if (r.not) html += '<div class="rnot">带「' + esc(r.not) + '」的选项先划掉，别选它。</div>';
+  if (r.ex) {
+    html += '<div class="rex"><div class="rex-h">没对上的 ' + r.exN + ' 题怎么办：</div>'
+      + '<div class="rex-b">题干里出现「' + esc(r.ex.td || r.ex.t) + '」的时候，上面这条先别用，<b>改选带「' + esc(r.ex.fd || r.ex.f) + '」的那个选项</b>（' + r.exN + '/' + r.exN + '，也是准的）</div></div>';
+  }
+  html += '<div class="rfoot"><span class="rq-tip">' + (open ? '收起 ▴' : '点开看这条规则对上的 ' + r.n + ' 道题 ▾') + '</span></div>';
+  html += '</div>';
+
+  if (open) {
+    const list = r.nos.map(function(n){ return QMAP[n]; }).filter(Boolean);
+    html += '<div class="rdrawer">';
+    html += '<div class="rqhint">这条规则对上的题（点题号看题目）：</div><div class="rqlist">';
+    list.forEach(function(q){
+      html += '<button class="rq' + (S.rq === q.no ? ' on' : '') + '" data-rq="' + q.no + '">'
+        + '<span class="rqn">' + q.no + '</span>'
+        + '<span class="rqt">' + esc(short(q.stem, 30)) + '</span>'
+        + (isEx(r, q) ? '<span class="rqb">例外</span>' : '')
+        + '</button>';
+    });
+    html += '</div>';
+    const dq = S.rq ? QMAP[S.rq] : null;
+    if (dq && r.nos.indexOf(S.rq) >= 0) html += qdetail(dq, r);
+    else html += '<div class="rqhint2">点上面任意一个题号，题目、选项和答案会显示在下面。</div>';
+    html += '</div>';
+  }
+  return '<div class="rcard' + (open ? ' open' : '') + '" data-rhead="' + r.id + '">' + html + '</div>';
+}
+
+function renderSujiRules(){
+  const SUJI = DATA.suji || [];
+  const totalPat = SUJI.reduce(function(a, s){ return a + (s.patterns ? s.patterns.length : 0); }, 0);
+  const totalQ = SUJI.reduce(function(a, s){ return a + (s.questions ? s.questions.length : 0); }, 0);
+  $('#ruleN').textContent = SUJI.length;
+  $('#veriBadge').textContent = '收录 ' + totalPat + ' 条规律 · ' + totalQ + ' 道题';
+  $('#ruleList').innerHTML = SUJI.map(function(sec, idx){
+    const id = idx + 1;
+    const open = (S.rOpen === id && S.rTab === 'rules');
+    const np = (sec.patterns || []).length, nq = (sec.questions || []).length;
+    let h = '<div class="rcard' + (open ? ' open' : '') + '" data-rhead="' + id + '"><div class="rin">';
+    h += '<div class="rplain" style="display:block;line-height:1.7"><b>「' + esc(sec.name) + '」</b> · ' + np + ' 条规律 · ' + nq + ' 道题<span class="rate ok">' + (np ? '规律速记' : '题目速记') + '</span></div>';
+    h += '<div class="rfoot"><span class="rq-tip">' + (open ? '收起 ▴' : '点开看这 ' + nq + ' 道题和 ' + np + ' 条规律 ▾') + '</span></div></div>';
+    if (open) {
+      h += '<div class="rdrawer">';
+      if (np) {
+        h += '<div class="rqhint">规律（左边这种问法 → 右边这个答案）：</div><div class="suji-pats">';
+        sec.patterns.forEach(function(p){
+          h += '<div class="suji-pat"><span class="sp-q">' + esc(p.q) + '</span><span class="sp-a">' + esc(p.a) + '</span></div>';
+        });
+        h += '</div>';
+      }
+      if (nq) {
+        h += '<div class="rqhint">题目速记（题号 · 题干 → 答案）：</div><div class="suji-qs">';
+        sec.questions.forEach(function(q){
+          h += '<div class="suji-q"><span class="rqn">' + esc(q.id) + '</span><span class="sqt">' + esc(q.q) + '</span>' + (q.a ? '<span class="sqa">' + esc(q.a) + '</span>' : '') + '</div>';
+        });
+        h += '</div>';
+      }
+      h += '</div>';
+    }
+    return h + '</div>';
+  }).join('');
+}
+function renderRules(){
+  if (HAS_SUJI) { renderSujiRules(); return; }
+  const a = RULES.filter(function(r){ return r.tier === 100; });
+  const b = RULES.filter(function(r){ return r.tier === 'ex'; });
+  $('#ruleN').textContent = RULES.length;
+  const v = DATA.verified || {};
+  $('#veriBadge').textContent = '✓ 已交叉验证：互不矛盾，能定出 ' + (v.covered || 0) + ' 题';
+  $('#ruleList').innerHTML = '<div class="rg-h">一看到就这么选 · 100% 确定<span class="rg-n">' + a.length + ' 条</span></div>' + a.map(rcard).join('')
+    + '<div class="rg-h">多数对，没对上的也写好了怎么选<span class="rg-n">' + b.length + ' 条</span></div>' + b.map(rcard).join('');
+}
+
+/* ---------- 数量与界面 ---------- */
+function updateCounts(){
+  const list = scopeQs();
+  let dc = 0;
+  list.forEach(function(q){ if (st.drawn[q.no]) dc++; });
+  const total = list.length;
+  let txt = '当前范围 <b>' + total + '</b> 题 · 已抽过 <b>' + dc + '</b> · 还能抽 <b>' + (total - dc) + '</b>';
+  if (st.mode === 'batch') txt += ' · 本组 <b>' + st.batch.length + '</b> 题';
+  $('#poolInfo').innerHTML = txt;
+
+  const wc = Object.keys(st.wrong).length, fc = Object.keys(st.fav).length;
+  $('#cWrong').textContent = wc;
+  $('#cFav').textContent = fc;
+  $('#bookInfo').textContent = (S.sub === 'wrong' ? '错题 ' : '收藏 ') + (S.sub === 'wrong' ? wc : fc) + ' 题';
+  const bd = $('#bookCount');
+  if (wc + fc > 0) { bd.textContent = wc + fc; bd.style.display = ''; } else { bd.style.display = 'none'; }
+  const rb = $('#redoBatch');
+  if (rb) rb.style.display = (st.mode === 'batch') ? '' : 'none';
+}
+
+function syncUI(){
+  document.querySelectorAll('.tab').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === S.tab); });
+  document.querySelectorAll('.seg-btn').forEach(function(b){ b.classList.toggle('on', b.dataset.sub === S.sub); });
+  $('#p-quiz').classList.toggle('hide', S.tab !== 'quiz');
+  $('#p-rules').classList.toggle('hide', S.tab !== 'rules');
+  $('#p-book').classList.toggle('hide', S.tab !== 'book');
+}
+
+function refresh(){
+  syncUI();
+  if (S.tab === 'quiz') { renderQuiz(); updateCounts(); }
+  else if (S.tab === 'book') { renderBook(); updateCounts(); }
+  else { renderRules(); updateCounts(); }
+}
+
+/* ---------- 抽题 ---------- */
+function draw(k){
+  const inSc = scopeQs();
+  const pool = inSc.filter(function(q){ return !st.drawn[q.no]; });
+  if (!pool.length) {
+    toast(inSc.length ? '这个范围里的题都抽过了，点「重置抽题记录」可以重新抽' : '这个范围里没有题');
+    return;
+  }
+  const take = Math.min(k, pool.length);
+
+  const chMap = new Map();
+  pool.forEach(function(q){
+    if (!chMap.has(q.ch)) chMap.set(q.ch, new Map());
+    const m = chMap.get(q.ch);
+    if (!m.has(q.kp)) m.set(q.kp, []);
+    m.get(q.kp).push(q);
+  });
+  let chs = [];
+  chMap.forEach(function(m){
+    const buckets = [];
+    m.forEach(function(arr){ buckets.push(shuffle(arr.slice())); });
+    chs.push(shuffle(buckets));
+  });
+
+  const picked = [], usedD = new Set(), usedM = new Set();
+  let guard = 0;
+  while (picked.length < take && chs.length && guard++ < 3000) {
+    shuffle(chs);
+    let progressed = false;
+    for (const buckets of chs) {
+      if (picked.length >= take) break;
+      for (let bi = 0; bi < buckets.length; bi++) {
+        const arr = buckets[bi];
+        let hitIdx = -1;
+        for (let j = arr.length - 1; j >= 0; j--) {
+          const q = arr[j];
+          const dk = q.du ? 'd' + q.du : 'n' + q.no;
+          const mk = q.mu ? 'm' + q.mu : 'n' + q.no;
+          if (!usedD.has(dk) && !usedM.has(mk)) { hitIdx = j; break; }
+        }
+        if (hitIdx >= 0) {
+          const q = arr.splice(hitIdx, 1)[0];
+          picked.push(q);
+          usedD.add(q.du ? 'd' + q.du : 'n' + q.no);
+          usedM.add(q.mu ? 'm' + q.mu : 'n' + q.no);
+          buckets.push(buckets.splice(bi, 1)[0]);
+          progressed = true;
+          break;
+        }
+      }
+    }
+    chs = chs.filter(function(b){ return b.some(function(a){ return a.length; }); });
+    if (!progressed) break;
+  }
+  if (picked.length < take) {
+    const rest = shuffle(pool.filter(function(q){ return picked.indexOf(q) < 0; }));
+    while (picked.length < take && rest.length) picked.push(rest.pop());
+  }
+
+  const nos = picked.map(function(q){ return q.no; });
+  nos.forEach(function(n){ st.drawn[n] = 1; });
+  st.batch = nos; st.bans = {}; st.qi = 0; st.mode = 'batch'; S.hint = 0;
+  save(); refresh();
+  toast('已抽 ' + nos.length + ' 题' + (nos.length < k ? '（这个范围剩下的不够 ' + k + ' 题）' : ''));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------- 确认弹框（重置抽题记录 / 清空本组 都要先问一句） ---------- */
+let modalCb = null;
+function modalOpen(){ return $('#modal').classList.contains('show'); }
+function closeModal(){ $('#modal').classList.remove('show'); modalCb = null; }
+function askConfirm(opt){
+  $('#mIcon').textContent = opt.icon || '⚠️';
+  $('#mTitle').textContent = opt.title || '确认操作';
+  $('#mMsg').textContent = opt.msg || '';
+  $('#mOk').textContent = opt.okText || '确认';
+  $('#mCancel').textContent = opt.cancelText || '取消';
+  modalCb = opt.onOk || null;
+  $('#modal').classList.add('show');
+  setTimeout(function(){ try { $('#mCancel').focus(); } catch (e) {} }, 30);
+}
+function resetDrawNow(){
+  st.drawn = {};
+  save(); refresh();
+  toast('已重置，抽过的题可以重新抽了');
+}
+function resetDraw(){
+  const n = Object.keys(st.drawn).length;
+  const msg = (n > 0
+    ? '现在已经有 ' + n + ' 道题被抽过了。\n点「确认重置」后会清空“抽过哪些题”的记录：这些题重新可以被抽到，下次抽题会从全部题里重新抽。'
+    : '现在还没有抽过题，记录本来就是空的；点「确认重置」也不会有变化。')
+    + '\n\n不会动：错题集、收藏夹、已答题目的对错。';
+  askConfirm({
+    icon: '⚠️', title: '要重置抽题记录吗？', msg: msg,
+    okText: '确认重置', cancelText: '取消',
+    onOk: resetDrawNow
+  });
+}
+
+function redoBatch(){
+  if (st.mode === 'batch') {
+    if (!st.batch.length) { toast('还没抽题'); return; }
+    st.bans = {};
+    st.qi = 0; S.hint = 0; save(); refresh();
+    toast('本组已清回没做过，可以重做了');
+  } else {
+    const list = scopeQs();
+    if (!list.length) return;
+    list.forEach(function(q){ delete st.done[q.no]; });
+    st.pos = 0; S.hint = 0; save(); refresh();
+    toast('这个范围已清回没做过，可以重做了');
+  }
+}
+
+/* ---------- 作答 ---------- */
+function curCtx(){
+  if (S.tab === 'quiz') {
+    return {
+      list: viewList(), i: curIdx(), mode: 'quiz',
+      setI: function(v){ setIdx(v); }
+    };
+  }
+  if (S.tab === 'book') {
+    return {
+      list: S.bList.map(function(n){ return QMAP[n]; }).filter(Boolean),
+      i: S.bi, mode: S.sub,
+      setI: function(v){ S.bi = v; }
+    };
+  }
+  return { list: [], i: 0, mode: '', setI: function(){} };
+}
+
+function choose(q, k, mode){
+  const ok = (k === q.ans);
+  st.done[q.no] = k;
+  if (mode !== 'wrong' && mode !== 'fav' && st.mode === 'batch') st.bans[q.no] = k;
+  if (ok) { if (st.wrong[q.no]) delete st.wrong[q.no]; }
+  else { st.wrong[q.no] = 1; }
+  save();
+  if (ok && mode === 'wrong') toast('答对了，已从错题集移出');
+  else if (!ok) toast('答错了，已加入错题集');
+  refresh();
+}
+
+function handleAct(act){
+  const ctx = curCtx();
+  const q = ctx.list[ctx.i];
+  if (!q) return;
+  if (act === 'prev') { if (ctx.i > 0) { ctx.setI(ctx.i - 1); S.hint = 0; save(); refresh(); } }
+  else if (act === 'next') { if (ctx.i < ctx.list.length - 1) { ctx.setI(ctx.i + 1); S.hint = 0; save(); refresh(); } }
+  else if (act === 'hint') { if (predict(q)) { S.hint = q.no; refresh(); } }
+  else if (act === 'fav') {
+    if (st.fav[q.no]) { delete st.fav[q.no]; toast('已取消收藏'); }
+    else { st.fav[q.no] = 1; toast('已收藏，可在「错题集 → 收藏」里刷'); }
+    save(); refresh();
+  }
+  else if (act === 'remove') {
+    if (ctx.mode === 'wrong' && st.wrong[q.no]) { delete st.wrong[q.no]; save(); toast('已移出错题集'); refresh(); }
+  }
+}
+
+/* ---------- 事件 ---------- */
+document.addEventListener('click', function(e){
+  const el = e.target;
+  if (!el || !el.closest) return;
+
+  /* 确认弹框打开时，只认框里的按钮：确认=执行，取消/点遮罩=关闭，其它点击不影响页面 */
+  if (modalOpen()) {
+    if (el.closest('#mOk')) {
+      const fn = modalCb; closeModal();
+      if (fn) { try { fn(); } catch (err) {} }
+      return;
+    }
+    if (el.closest('#mCancel') || !el.closest('.dialog')) { closeModal(); return; }
+    return;
+  }
+
+  /* 白天/黑夜切换 */
+  if (el.closest('#themeBtn')) {
+    const next = curTheme() === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    toast(next === 'dark' ? '已切到黑夜模式' : '已切到白天模式');
+    return;
+  }
+
+  /* 提示小问号：点一下开/关（手机上气泡固定在底部，不会出屏幕） */
+  const tiEl = el.closest('.ti');
+  if (tiEl) {
+    const wasOpen = tiEl.classList.contains('open');
+    document.querySelectorAll('.ti.open').forEach(function(x){ x.classList.remove('open'); });
+    if (!wasOpen) tiEl.classList.add('open');
+    return;
+  }
+  document.querySelectorAll('.ti.open').forEach(function(x){ x.classList.remove('open'); });
+
+  const tabEl = el.closest('.tab');
+  if (tabEl) { S.tab = tabEl.dataset.tab; if (S.tab === 'rules' && S.rTab !== 'rules') { S.rTab = 'rules'; S.rOpen = 0; S.rq = 0; } refresh(); return; }
+
+  const segEl = el.closest('.seg-btn');
+  if (segEl) {
+    if (S.sub !== segEl.dataset.sub) { S.sub = segEl.dataset.sub; S.bList = []; S.bi = 0; }
+    refresh(); return;
+  }
+
+  const drawEl = el.closest('[data-draw]');
+  if (drawEl) { draw(+drawEl.dataset.draw); return; }
+
+  if (el.closest('#resetDraw')) { resetDraw(); return; }
+  if (el.closest('#redoBatch')) { redoBatch(); return; }
+
+  const typeEl = el.closest('[data-type]');
+  if (typeEl) {
+    const k = typeEl.dataset.type;
+    if (st.scope.type !== k || st.mode !== 'seq') {
+      st.scope.type = k; st.mode = 'seq'; st.pos = 0; S.hint = 0; save(); refresh();
+    }
+    return;
+  }
+
+  if (el.closest('#bShuffle')) { shuffle(S.bList); S.bi = 0; refresh(); return; }
+
+  if (el.closest('#bClear')) {
+    const isW = (S.sub === 'wrong');
+    const n = isW ? Object.keys(st.wrong).length : Object.keys(st.fav).length;
+    if (!n) { toast('本来就是空的'); return; }
+    askConfirm({
+      icon: '⚠️',
+      title: isW ? '要清空全部错题吗？' : '要取消全部收藏吗？',
+      msg: (isW ? '现在错题集里有 ' + n + ' 道题。\n点「确认清空」后，这 ' + n + ' 道错题会从错题集里全部移除，没有撤销按钮。'
+                : '现在收藏夹里有 ' + n + ' 道题。\n点「确认清空」后，这 ' + n + ' 道题会全部取消收藏，没有撤销按钮。')
+           + '\n\n不会动：抽题记录、已答题目的对错、' + (isW ? '收藏夹' : '错题集') + '。',
+      okText: '确认清空', cancelText: '取消',
+      onOk: function(){
+        if (isW) st.wrong = {}; else st.fav = {};
+        S.bList = []; S.bi = 0; save(); refresh(); toast('已清空');
+      }
+    });
+    return;
+  }
+
+  /* 规则抽屉：先判断题号（在卡片里面），再判整张卡片 */
+  const rqEl = el.closest('[data-rq]');
+  if (rqEl) {
+    const no = +rqEl.dataset.rq;
+    S.rq = (S.rq === no) ? 0 : no;
+    renderRules();
+    return;
+  }
+  const rheadEl = el.closest('[data-rhead]');
+  if (rheadEl) {
+    const id = +rheadEl.dataset.rhead;
+    S.rOpen = (S.rOpen === id) ? 0 : id;
+    S.rq = 0;
+    renderRules();
+    return;
+  }
+
+  const optEl = el.closest('.opt');
+  if (optEl) {
+    const ctx = curCtx();
+    const q = ctx.list[ctx.i];
+    if (q) choose(q, optEl.dataset.k, ctx.mode);
+    return;
+  }
+
+  const actEl = el.closest('[data-act]');
+  if (actEl) { handleAct(actEl.dataset.act); return; }
+});
+
+document.addEventListener('change', function(e){
+  if (e.target && e.target.id === 'catSel') {
+    st.scope.cat = +e.target.value; st.mode = 'seq'; st.pos = 0; S.hint = 0;
+    save(); refresh();
+  }
+  if (e.target && e.target.id === 'chSel') {
+    st.scope.ch = +e.target.value; st.mode = 'seq'; st.pos = 0; S.hint = 0;
+    save(); refresh();
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if (modalOpen()) {
+    if (e.key === 'Escape') { e.preventDefault(); closeModal(); }
+    return;
+  }
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (S.tab === 'rules') return;
+  const ctx = curCtx();
+  if (!ctx.list.length) return;
+  if (e.key === 'ArrowLeft') {
+    if (ctx.i > 0) { ctx.setI(ctx.i - 1); S.hint = 0; save(); refresh(); }
+  } else if (e.key === 'ArrowRight') {
+    if (ctx.i < ctx.list.length - 1) { ctx.setI(ctx.i + 1); S.hint = 0; save(); refresh(); }
+  } else if (/^[1-5]$/.test(e.key)) {
+    const q = ctx.list[ctx.i], k = LET[+e.key - 1];
+    if (q && q.opts[k] !== undefined) choose(q, k, ctx.mode);
+  }
+});
+
+/* ---------- 启动 ---------- */
+applyTheme(curTheme(), false);
+loadCourse(courseId);
+fillChapters();
+fillCats();
+if (HAS_RULES) renderRules();
+refresh();
+
+/* 自测钩子 */
+if (typeof window !== 'undefined') {
+  window.__qbank = { getCourse: function(){ return courseId; }, loadCourse: loadCourse, save: save, getDATA: function(){ return DATA; },
+    get QS(){ return QS; }, get RULES(){ return RULES; }, get CH(){ return CH; }, get st(){ return st; }, get S(){ return S; },
+    draw: draw, resetDraw: resetDraw, resetDrawNow: resetDrawNow, askConfirm: askConfirm, closeModal: closeModal, modalOpen: modalOpen, redoBatch: redoBatch, choose: choose, predict: predict, refresh: refresh, renderRules: renderRules, renderQuiz: renderQuiz, questionHTML: questionHTML, qdetail: qdetail, rc: rcard, applyTheme: applyTheme, curTheme: curTheme, scopeQs: scopeQs, viewList: viewList, curCtx: curCtx, handleAct: handleAct };
+}
+})();
+</script>
+</body>
+</html>

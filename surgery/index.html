@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{if(localStorage.getItem('shuati_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+<title>外科刷题</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%234c5fd7%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2736%27 text-anchor=%27middle%27 fill=%27%23fff%27 font-family=%27Arial%27 font-weight=%27bold%27%3EQ%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f3f5fa; --bg-glow:#e8ecff;
+  --card:#ffffff; --ink:#1b2333; --sub:#5f6a7e; --sub2:#667085; --muted:#6b7486;
+  --line:#e6e9f2;
+  --brand:#4c5fd7; --brand-hover:#4052c6; --brand-ink:#3b49b8; --brand-text:#4c5fd7; --brand-bg:#f1f3ff;
+  --primary-ink:#ffffff;
+  --ok:#0a7a4b; --ok-bg:#ecf8f1; --ok-line:#27a56f;
+  --bad:#c2304b; --bad-bg:#fdeef0; --bad-line:#da5a70;
+  --warn:#9a5a00; --warn-bg:#fff8ec; --warn-line:#f0c36d;
+  --tabs-bg:#e6eaf4; --tab-on-bg:#ffffff; --tab-ink:#5b6579; --tab-on-shadow:0 1px 3px rgba(25,35,70,.13);
+  --bdg-bg:#d6dcef; --bdg-ink:#3f4a6b;
+  --ti-bg:#e4e8f4; --ti-ink:#6b7690; --tip-bg:#1e2536; --tip-ink:#ffffff;
+  --btn-bg:#ffffff; --btn-ink:#232c40; --btn-line:#dfe3ef; --btn-hover-line:#97a5e9;
+  --ghost-ink:#5f6980; --ghost-hover:#e9ecf5;
+  --fav-bg:#fff7e1; --fav-line:#efc369; --fav-ink:#8a5d00;
+  --chip-bg:#eef1fa; --chip-ink:#4a5678; --chip-tp-bg:#f2f0ff; --chip-tp-ink:#5b4bb0;
+  --tchip-bg:#ffffff; --tchip-ink:#3c4660; --tchip-n:#5f6a7e;
+  --tchip-on-bg:#eef1ff; --tchip-on-line:#a9b4f0; --tchip-on-ink:#2b3a9e;
+  --sel-bg:#ffffff; --sel-ink:#232c40; --sel-line:#dde2ef;
+  --pool-b:#3c4660; --veri-bg:#e7f7ee; --veri-ink:#0a7a4b;
+  --qcard-shadow:0 3px 14px rgba(25,35,70,.05);
+  --opt-bg:#ffffff; --opt-line:#e2e6f0; --opt-hover-bg:#f8f9ff; --opt-hover-line:#9aa8ea;
+  --v-idle:#667085;
+  --hint-ink:#2f3eb0; --hint-b:#1f2c96;
+  --empty-line:#d6ddf0;
+  --rcard-shadow:0 1px 3px rgba(25,35,70,.03);
+  --rcard-hover-line:#c3cdf2; --rcard-open-line:#a9b4f0; --rcard-open-shadow:0 4px 16px rgba(60,80,190,.10);
+  --pick:#24307a; --arr:#667085;
+  --rate-ok-bg:#e7f7ee; --rate-ok-ink:#0a7a4b; --rate-warn-bg:#fff2dd; --rate-warn-ink:#9a5a00;
+  --rnot-ink:#5e6880;
+  --rex-bg:#fff8ec; --rex-line:#f0c36d; --rex-ink:#3d3f5c; --rex-h:#9a5a00;
+  --drawer-line:#e3e7f1;
+  --rq-bg:#f7f8fd; --rq-line:#e4e8f5; --rq-hover-bg:#f1f4ff; --rq-on-bg:#eef1ff;
+  --rq-ink:#2b3348; --rq-txt:#4a5678; --rqn-bg:#ffffff; --rqb-bg:#fff0d4; --rqb-ink:#9a5a00;
+  --qd-bg:#fafbff; --qd-line:#e4e8f5; --dopt-bg:#ffffff; --dopt-line:#e6e9f2;
+  --seg-bg:#e6eaf4; --seg-on-bg:#ffffff; --seg-ink:#5b6579;
+  --toast-bg:rgba(27,35,51,.93); --toast-ink:#ffffff;
+  --danger-bg:#c2304b; --danger-hover:#a9263f;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0e1320; --bg-glow:#1a2342;
+  --card:#161d2d; --ink:#e8ecf7; --sub:#8f9bb6; --sub2:#8792ab; --muted:#8591ab;
+  --line:#283047;
+  --brand:#4f62e0; --brand-hover:#4a5bd8; --brand-ink:#a7b3ff; --brand-text:#8f9dff; --brand-bg:#1c2548;
+  --primary-ink:#ffffff;
+  --ok:#46d18f; --ok-bg:#103023; --ok-line:#2e9e6d;
+  --bad:#f27890; --bad-bg:#391c26; --bad-line:#c25570;
+  --warn:#e9b85e; --warn-bg:#30260f; --warn-line:#8a6a26;
+  --tabs-bg:#1a2132; --tab-on-bg:#2b3549; --tab-ink:#95a1bc; --tab-on-shadow:0 1px 3px rgba(0,0,0,.45);
+  --bdg-bg:#33405e; --bdg-ink:#ccd6f0;
+  --ti-bg:#28314a; --ti-ink:#aeb9d3; --tip-bg:#eef1fb; --tip-ink:#18202f;
+  --btn-bg:#1d2539; --btn-ink:#e4e9f6; --btn-line:#343f5c; --btn-hover-line:#7d8dfa;
+  --ghost-ink:#93a0bc; --ghost-hover:#222b42;
+  --fav-bg:#332a12; --fav-line:#8a6a26; --fav-ink:#e9b85e;
+  --chip-bg:#222a3f; --chip-ink:#aab5cf; --chip-tp-bg:#2a2352; --chip-tp-ink:#c6b9ff;
+  --tchip-bg:#1b2235; --tchip-ink:#c3cce2; --tchip-n:#8b97b2;
+  --tchip-on-bg:#252e58; --tchip-on-line:#5a6bd0; --tchip-on-ink:#b9c4ff;
+  --sel-bg:#1b2235; --sel-ink:#e4e9f6; --sel-line:#333e5a;
+  --pool-b:#ccd5ec; --veri-bg:#103023; --veri-ink:#46d18f;
+  --qcard-shadow:0 3px 16px rgba(0,0,0,.35);
+  --opt-bg:#1a2134; --opt-line:#303a54; --opt-hover-bg:#212b45; --opt-hover-line:#6b7be6;
+  --v-idle:#8792ab;
+  --hint-ink:#c3ccff; --hint-b:#e0e6ff;
+  --empty-line:#34405e;
+  --rcard-shadow:0 1px 3px rgba(0,0,0,.3);
+  --rcard-hover-line:#4c5ab0; --rcard-open-line:#6b7be6; --rcard-open-shadow:0 4px 18px rgba(0,0,0,.4);
+  --pick:#b9c4ff; --arr:#7f8aa5;
+  --rate-ok-bg:#103023; --rate-ok-ink:#46d18f; --rate-warn-bg:#30260f; --rate-warn-ink:#e9b85e;
+  --rnot-ink:#a7b2cb;
+  --rex-bg:#2c2410; --rex-line:#8a6a26; --rex-ink:#e3d6b8; --rex-h:#e9b85e;
+  --drawer-line:#2b344b;
+  --rq-bg:#1b2336; --rq-line:#303a54; --rq-hover-bg:#242f4a; --rq-on-bg:#262f57;
+  --rq-ink:#d6dcec; --rq-txt:#a9b4cc; --rqn-bg:#232c44; --rqb-bg:#3a2c12; --rqb-ink:#e9b85e;
+  --qd-bg:#1a2133; --qd-line:#2d3750; --dopt-bg:#1c2437; --dopt-line:#303a54;
+  --seg-bg:#1a2132; --seg-on-bg:#2b3549; --seg-ink:#95a1bc;
+  --toast-bg:rgba(238,241,251,.96); --toast-ink:#18202f;
+  --danger-bg:#c93a54; --danger-hover:#b02a43;
+}
+*{box-sizing:border-box}
+html.no-trans,html.no-trans *{transition:none!important}
+html,body{margin:0}
+body{
+  background:radial-gradient(1200px 400px at 50% -120px,var(--bg-glow) 0,rgba(255,255,255,0) 70%),var(--bg);
+  color:var(--ink);line-height:1.65;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.wrap{max-width:780px;margin:0 auto;padding:18px 16px 70px}
+.hide{display:none !important}
+
+/* header */
+.hd{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:800;letter-spacing:.3px;color:var(--ink)}
+.logo .dot{width:9px;height:9px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(76,95,215,.16)}
+.courses{display:inline-flex;gap:2px;background:var(--tabs-bg);padding:3px;border-radius:11px;transition:background-color .2s}
+.cbtn{border:0;background:transparent;padding:5px 11px;border-radius:8px;font:inherit;font-size:13px;font-weight:700;color:var(--tab-ink);cursor:pointer;transition:.15s;white-space:nowrap;line-height:1.35}
+.cbtn:hover{color:var(--brand-text)}
+.cbtn.on{background:var(--card);color:var(--brand-text);box-shadow:0 1px 4px rgba(10,15,35,.08)}
+.themebtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--btn-line);background:var(--btn-bg);color:var(--btn-ink);border-radius:10px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;margin-left:auto;transition:border-color .15s,background-color .2s,color .2s;line-height:1.35}
+.themebtn:hover{border-color:var(--btn-hover-line)}
+.themebtn .ticon{font-size:13px;line-height:1}
+.tabs{display:flex;gap:4px;background:var(--tabs-bg);padding:4px;border-radius:13px;transition:background-color .2s}
+.tab{border:0;background:transparent;padding:7px 15px;border-radius:10px;font:inherit;font-size:14px;color:var(--tab-ink);cursor:pointer;display:flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab.on{background:var(--tab-on-bg);color:var(--ink);font-weight:700;box-shadow:var(--tab-on-shadow)}
+.tab .bdg{font-size:11px;background:var(--bdg-bg);color:var(--bdg-ink);border-radius:8px;padding:0 6px;line-height:17px;font-weight:700;min-width:18px;text-align:center}
+
+/* tooltip dot + bubble */
+.ti{position:relative;display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:var(--ti-bg);color:var(--ti-ink);font-size:11px;font-weight:800;cursor:help;flex:none;line-height:1;user-select:none;outline:none;transition:.15s}
+.ti:hover,.ti:focus,.ti.open{background:var(--brand);color:var(--primary-ink)}
+.ti::after{
+  content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 9px);transform:translateX(-50%) translateY(-3px);
+  width:max-content;max-width:250px;background:var(--tip-bg);color:var(--tip-ink);font-size:12.5px;font-weight:400;line-height:1.65;
+  padding:9px 12px;border-radius:10px;z-index:90;white-space:normal;text-align:left;box-shadow:0 10px 26px rgba(10,14,30,.3);
+  opacity:0;visibility:hidden;transition:opacity .14s,transform .14s;pointer-events:none
+}
+.ti:hover::after,.ti:focus::after,.ti.open::after{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.ti.rt::after{left:auto;right:0;transform:translateY(-3px)}
+.ti.rt:hover::after,.ti.rt:focus::after,.ti.rt.open::after{transform:translateY(0)}
+.ti.lt::after{left:0;transform:translateY(-3px)}
+.ti.lt:hover::after,.ti.lt:focus::after,.ti.lt.open::after{transform:translateY(0)}
+
+/* buttons */
+.btn{font:inherit;font-size:14px;border:1px solid var(--btn-line);background:var(--btn-bg);color:var(--btn-ink);padding:8px 15px;border-radius:11px;cursor:pointer;transition:.15s;line-height:1.25;white-space:nowrap}
+.btn:hover:not(:disabled){border-color:var(--btn-hover-line);color:var(--brand-ink)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.42;cursor:default}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--primary-ink);font-weight:700;box-shadow:0 3px 10px rgba(76,95,215,.28)}
+.btn.primary:hover{background:var(--brand-hover);color:var(--primary-ink);border-color:var(--brand-hover)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--ghost-ink)}
+.btn.ghost:hover:not(:disabled){background:var(--ghost-hover);color:var(--brand-ink);border-color:transparent}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:9px}
+.btn.fav{background:var(--fav-bg);border-color:var(--fav-line);color:var(--fav-ink);font-weight:700}
+.btn.fav:hover{border-color:var(--fav-line);color:var(--fav-ink)}
+
+/* type chips + select */
+.tchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;-webkit-overflow-scrolling:touch}
+.tchips::-webkit-scrollbar{display:none}
+.tchip{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--btn-line);background:var(--tchip-bg);border-radius:20px;padding:6px 13px;font:inherit;font-size:13.5px;color:var(--tchip-ink);cursor:pointer;transition:.14s;white-space:nowrap}
+.tchip b{font-weight:700;font-size:12px;color:var(--tchip-n)}
+.tchip:hover{border-color:var(--tchip-on-line)}
+.tchip.on{background:var(--tchip-on-bg);border-color:var(--tchip-on-line);color:var(--tchip-on-ink);font-weight:700}
+.tchip.on b{color:var(--tchip-on-ink)}
+.sel{font:inherit;font-size:13.5px;border:1px solid var(--sel-line);border-radius:10px;padding:7px 10px;background:var(--sel-bg);color:var(--sel-ink);max-width:180px}
+
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.bar .grow{flex:1 1 auto}
+.pool{display:flex;align-items:center;gap:8px;flex-wrap:wrap;row-gap:2px;font-size:13px;color:var(--sub);margin:0 4px 12px}
+.pool b{color:var(--pool-b);font-weight:700}
+.veri{font-size:12px;font-weight:700;color:var(--veri-ink);background:var(--veri-bg);border-radius:8px;padding:1px 8px;margin-left:4px}
+
+/* question card */
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px 16px;box-shadow:var(--qcard-shadow);transition:background-color .25s ease,border-color .25s ease}
+.qmeta{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--sub);margin-bottom:10px;flex-wrap:wrap}
+.qmeta .qidx b{color:var(--brand-ink);font-size:13.5px}
+.qmeta .chip{background:var(--chip-bg);color:var(--chip-ink);border-radius:7px;padding:1px 8px;font-size:12px}
+.qmeta .chip.tp{background:var(--chip-tp-bg);color:var(--chip-tp-ink)}
+.qmeta .spacer{flex:1}
+.qmeta .qno{color:var(--muted)}
+.stem{font-size:17px;font-weight:600;line-height:1.78;margin:0 0 14px;white-space:pre-wrap;word-break:break-word}
+.opt{display:flex;gap:8px;width:100%;text-align:left;background:var(--opt-bg);border:1px solid var(--opt-line);border-radius:12px;padding:11px 14px;margin:8px 0;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;transition:background-color .15s,border-color .15s;line-height:1.6}
+.opt:hover{border-color:var(--opt-hover-line);background:var(--opt-hover-bg)}
+.opt .k{font-weight:800;color:var(--brand-text);flex:none;width:20px}
+.opt .ot{flex:1;word-break:break-word}
+.opt.right{border-color:var(--ok-line);background:var(--ok-bg)}
+.opt.right .k{color:var(--ok)}
+.opt.wrong{border-color:var(--bad-line);background:var(--bad-bg)}
+.opt.wrong .k{color:var(--bad)}
+.qfoot{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.verdict{font-size:14px;font-weight:700;margin-right:auto}
+.v-ok{color:var(--ok)}
+.v-bad{color:var(--bad)}
+.v-idle{color:var(--v-idle);font-weight:400;font-size:13px}
+.qacts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hintline{margin-top:11px;font-size:14px;color:var(--hint-ink);font-weight:600;background:var(--brand-bg);border-radius:11px;padding:9px 13px;line-height:1.6}
+.hintline b{color:var(--hint-b)}
+
+/* pager */
+.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.pg-mid{font-size:13px;color:var(--sub);white-space:nowrap}
+
+/* empty */
+.empty{background:var(--card);border:1px dashed var(--empty-line);border-radius:18px;padding:40px 22px;text-align:center}
+.empty-t{font-size:16px;font-weight:800;color:var(--ink)}
+.empty-s{font-size:13.5px;color:var(--sub2);margin-top:6px;line-height:1.7}
+
+/* rules */
+.rg-h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:var(--ink);margin:18px 4px 9px}
+.rg-h:first-child{margin-top:2px}
+.rg-n{font-size:12px;font-weight:700;color:var(--sub);background:var(--tabs-bg);border-radius:8px;padding:0 7px}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;box-shadow:var(--rcard-shadow);cursor:pointer;transition:border-color .15s,background-color .25s;overflow:hidden}
+.rcard:hover{border-color:var(--rcard-hover-line)}
+.rcard.open{border-color:var(--rcard-open-line);box-shadow:var(--rcard-open-shadow)}
+.rcard .rin{padding:13px 16px}
+.rplain{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:14.5px;line-height:1.6}
+.ptag{color:var(--sub);font-size:13px}
+.pword{font-weight:800;color:var(--ink)}
+.pword.pick{color:var(--pick)}
+.arr{color:var(--arr);margin:0 1px}
+.rate{margin-left:auto;font-size:12px;font-weight:800;border-radius:8px;padding:2px 9px;white-space:nowrap}
+.rate.ok{background:var(--rate-ok-bg);color:var(--rate-ok-ink)}
+.rate.warn{background:var(--rate-warn-bg);color:var(--rate-warn-ink)}
+.rnot{font-size:13.5px;color:var(--rnot-ink);margin-top:7px}
+.rex{margin-top:8px;font-size:13.5px;color:var(--rex-ink);background:var(--rex-bg);border-left:3px solid var(--rex-line);border-radius:0 9px 9px 0;padding:8px 11px;line-height:1.7}
+.rex-h{font-weight:800;color:var(--rex-h);font-size:13px;margin-bottom:2px}
+.rex-b b{color:var(--ink)}
+.rfoot{display:flex;justify-content:flex-end;margin-top:7px}
+.rq-tip{font-size:12.5px;color:var(--sub2)}
+.rcard.open .rq-tip{color:var(--brand-ink);font-weight:700}
+.rdrawer{border-top:1px dashed var(--drawer-line);margin-top:10px;padding-top:11px;cursor:default;animation:drop .18s ease}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.rqhint{font-size:12.5px;color:var(--sub2);margin-bottom:6px}
+.rqhint2{font-size:12.5px;color:var(--muted);margin-top:8px}
+.rqlist{display:flex;flex-direction:column;gap:6px}
+.rq{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:var(--rq-bg);border:1px solid var(--rq-line);border-radius:10px;padding:8px 11px;font:inherit;font-size:13.5px;color:var(--rq-ink);cursor:pointer;transition:.14s}
+.rq:hover{border-color:var(--rcard-open-line);background:var(--rq-hover-bg)}
+.rq.on{background:var(--rq-on-bg);border-color:var(--rcard-open-line)}
+.rqn{flex:none;font-weight:800;color:var(--brand-ink);font-size:12.5px;background:var(--rqn-bg);border-radius:6px;padding:0 6px;line-height:20px}
+.rqt{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--rq-txt)}
+.rqb{flex:none;font-size:11px;font-weight:700;color:var(--rqb-ink);background:var(--rqb-bg);border-radius:6px;padding:0 6px;line-height:18px}
+.qd{margin-top:12px;background:var(--qd-bg);border:1px solid var(--qd-line);border-radius:12px;padding:12px 13px}
+.qd-h{font-size:13px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.qd-ans{font-weight:800;color:var(--ok);background:var(--ok-bg);border-radius:7px;padding:1px 8px;font-size:12.5px}
+.qd-stem{font-size:14.5px;font-weight:600;line-height:1.75;white-space:pre-wrap}
+.qd-opts{margin-top:8px}
+.dopt{display:flex;gap:8px;font-size:13.5px;padding:6px 10px;border:1px solid var(--dopt-line);border-radius:9px;margin:6px 0;background:var(--dopt-bg);line-height:1.6}
+.dopt .k{font-weight:800;color:var(--brand-text);flex:none}
+.dopt.right{border-color:var(--ok-line);background:var(--ok-bg)}
+.dopt.right .k{color:var(--ok)}
+.qd-branch{margin-top:8px;font-size:12.5px;color:var(--rq-txt);background:var(--brand-bg);border-radius:8px;padding:6px 9px;line-height:1.6}
+
+/* segmented */
+.seg{display:inline-flex;background:var(--seg-bg);padding:4px;border-radius:13px;gap:4px;align-items:center}
+.seg-btn{border:0;background:transparent;font:inherit;font-size:14px;color:var(--seg-ink);padding:6px 16px;border-radius:10px;cursor:pointer;font-weight:600;transition:.15s}
+.seg-btn.on{background:var(--seg-on-bg);color:var(--ink);box-shadow:var(--tab-on-shadow)}
+.seg-btn b{font-weight:800;color:var(--brand-ink);margin-left:5px}
+
+/* 确认弹框 */
+.mask{position:fixed;inset:0;background:rgba(8,12,24,.56);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.mask.show{display:flex}
+.dialog{width:100%;max-width:392px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px 18px;box-shadow:0 18px 50px rgba(5,10,25,.42);animation:pop .16s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.dg-ic{font-size:22px;line-height:1;margin-bottom:8px}
+.dg-title{font-size:17px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.dg-msg{font-size:14px;color:var(--sub);line-height:1.78;white-space:pre-wrap;word-break:break-word}
+.dg-btns{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.dg-btns .btn{min-height:40px}
+.btn.danger{background:var(--danger-bg);border-color:var(--danger-bg);color:#ffffff;font-weight:700}
+.btn.danger:hover{background:var(--danger-hover);border-color:var(--danger-hover);color:#ffffff}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:var(--toast-bg);color:var(--toast-ink);font-size:13.5px;padding:9px 17px;border-radius:11px;opacity:0;pointer-events:none;transition:opacity .2s,transform .22s;z-index:120;max-width:82vw;text-align:center;box-shadow:0 8px 24px rgba(10,15,35,.28)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:600px){
+  .wrap{padding:14px 12px 60px}
+  .hd{gap:10px}
+  .tabs{margin-left:0;width:100%;order:3}
+  .tab{flex:1;justify-content:center;padding:7px 6px}
+  .qcard{padding:15px 14px 13px;border-radius:15px}
+  .stem{font-size:16px}
+  .opt{font-size:14.5px;padding:10px 12px}
+  .sel{max-width:130px}
+  .rcard .rin{padding:12px 13px}
+  .rqlist{gap:5px}
+  /* 手机上提示气泡改成底部浮条，避免超出屏幕 */
+  .ti::after,.ti.rt::after,.ti.lt::after{position:fixed;left:12px;right:12px;top:auto;bottom:74px;width:auto;max-width:none;transform:translateY(8px);text-align:left;font-size:13px;padding:10px 13px;z-index:150}
+  .ti:hover::after,.ti:focus::after,.ti.open::after,.ti.rt:hover::after,.ti.rt:focus::after,.ti.rt.open::after,.ti.lt:hover::after,.ti.lt:focus::after,.ti.lt.open::after{transform:none}
+}
+
+/* 返回刷题总站按钮 */
+.backlink{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--btn-line);background:var(--btn-bg);color:var(--btn-ink);border-radius:10px;padding:6px 11px;font:inherit;font-size:13px;line-height:1.35;text-decoration:none;white-space:nowrap;transition:border-color .15s,background-color .2s,color .2s}
+.backlink:hover{border-color:var(--btn-hover-line);color:var(--brand-text)}
+/* 规律速记（规则页） */
+.suji-pats{margin:6px 12px 12px;border:1px solid var(--rex-line);background:var(--rex-bg);border-radius:10px;padding:6px 10px}
+.suji-pat{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:13px;line-height:1.55;border-bottom:1px dashed var(--line)}
+.suji-pat:last-child{border-bottom:0}
+.suji-pat .sp-q{flex:1;color:var(--ink)}
+.suji-pat .sp-a{flex:none;max-width:46%;font-weight:700;color:var(--rex-h);background:var(--card);border-radius:6px;padding:1px 8px}
+.suji-qs{margin:4px 12px 12px}
+.suji-q{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:13px;line-height:1.5;border-bottom:1px solid var(--line)}
+.suji-q:last-child{border-bottom:0}
+.suji-q .rqn{flex:none;font-size:11px;background:var(--bdg-bg);color:var(--bdg-ink);border-radius:8px;padding:0 6px;line-height:18px}
+.suji-q .sqt{flex:1;color:var(--ink)}
+.suji-q .sqa{flex:none;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:6px;padding:0 7px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hd">
+    <a class="backlink" href="../index.html">← 更多科目</a>
+    <div class="logo"><span class="dot"></span>外科刷题</div>
+    <button class="themebtn" id="themeBtn" type="button" aria-label="切换到黑夜模式"><span class="ticon">🌙</span><span class="ttxt">夜间</span></button>
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-tab="quiz">刷题</button>
+      <button class="tab" data-tab="rules">规则</button>
+      <button class="tab" data-tab="book">错题集<span class="bdg" id="bookCount" style="display:none">0</span></button>
+    </nav>
+  </header>
+
+  <!-- 刷题 -->
+  <section id="p-quiz">
+    <div class="tchips" id="typeChips"></div>
+    <div class="bar">
+      <select id="chSel" class="sel"></select>
+      <button class="btn primary" data-draw="10">抽 10 题</button>
+      <button class="btn" data-draw="50">抽 50 题</button>
+      <button class="btn" data-draw="100">抽 100 题</button>
+      <span class="ti" data-tip="从当前选的题型/章节里，随机抽还没抽过的题。抽的时候会把章节、知识点、同一段病例的连问、重复题都尽量打散，一批里不扎堆；抽过的题不会再被抽到，点「重置抽题记录」才能再抽。" tabindex="0">?</span>
+    </div>
+    <div class="pool">
+      <span id="poolInfo"></span>
+      <span class="ti" data-tip="题型是按“怎么问”分的：病例题带病人信息；否定题问“错误的是、不包括”这类；最值题问“最常见、最严重、最可能”；首选题问“首选、首先”；剩下的是概念记忆题。" tabindex="0">?</span>
+      <span class="grow"></span>
+      <button class="btn ghost sm" id="redoBatch">重做本组</button>
+      <button class="btn ghost sm" id="resetDraw">重置抽题记录</button>
+      <span class="ti rt" data-tip="「重做本组」把刚抽出来的这组题清回没做过，重新再做一遍；「重置抽题记录」清空“抽过哪些题”的记录，抽过的题就能再次被抽到。这两个都不动错题集和收藏。" tabindex="0">?</span>
+    </div>
+    <div id="quizArea"></div>
+  </section>
+
+  <!-- 规则 -->
+  <section id="p-rules" class="hide">
+    <div class="bar" style="margin-bottom:2px">
+      <span class="pool" style="margin:0">共 <b id="ruleN"></b> 条规则 <span class="veri" id="veriBadge"></span></span>
+      <span class="ti" data-tip="每条规则都写了两件事：题干里出现什么词、答案在选项里带哪个词。不是 100% 准的那几条，还把“没对上的那几题怎么办”写死了；照着走，每条规则都能定出答案。点开任意一条，还能看它对上的是哪几道题。" tabindex="0">?</span>
+    </div>
+    <div id="ruleList"></div>
+  </section>
+
+  <!-- 错题集 -->
+  <section id="p-book" class="hide">
+    <div class="bar">
+      <div class="seg">
+        <button class="seg-btn on" data-sub="wrong">错题<b id="cWrong">0</b></button>
+        <button class="seg-btn" data-sub="fav">收藏<b id="cFav">0</b></button>
+      </div>
+      <span class="ti" data-tip="答错的题会自动进「错题」，之后答对一次就自动移出；「收藏」是刷题时点「☆ 收藏」手动加进来的。" tabindex="0">?</span>
+    </div>
+    <div class="bar">
+      <button class="btn sm" id="bShuffle">打乱顺序</button>
+      <button class="btn ghost sm" id="bClear">清空本组</button>
+      <span class="grow"></span>
+      <span class="pool" style="margin:0"><span id="bookInfo"></span></span>
+    </div>
+    <div id="bookArea"></div>
+  </section>
+</div>
+<div id="modal" class="mask" role="alertdialog" aria-modal="true" aria-labelledby="mTitle" aria-describedby="mMsg">
+  <div class="dialog" role="document">
+    <div class="dg-ic" id="mIcon">⚠️</div>
+    <div class="dg-title" id="mTitle"></div>
+    <div class="dg-msg" id="mMsg"></div>
+    <div class="dg-btns">
+      <button class="btn" id="mCancel" type="button">取消</button>
+      <button class="btn danger" id="mOk" type="button">确认</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+const ALL = {"courses":{"surgery":{"chapters":["水电解质与酸碱平衡","休克","急性肾衰竭","麻醉","手术室与无菌","围手术期","外科感染与破伤风","创伤","烧伤","肿瘤","颅脑损伤与颅内压","甲状腺","胸部损伤与引流","食管癌","乳房疾病","腹膜炎","腹外疝","腹部损伤","胃十二指肠溃疡"],"questions":[{"no":1,"ch":0,"kp":1,"tp":"概念题","du":0,"mu":0,"stem":"现代外科工作中护理的地位和作用应是","opts":{"A":"附属于医疗工作,不能单独处理患者","B":"主要在生活护理上照顾患者","C":"执行打针发药等有关基础护理的工作","D":"以执行医嘱为主,是医生的助手","E":"按护理程序独立对患者进行护理,与医生是合作关系"},"ans":"E"},{"no":2,"ch":0,"kp":2,"tp":"概念题","du":0,"mu":0,"stem":"正常人体液中血浆占体重的比例是","opts":{"A":"5%","B":"10%","C":"15%","D":"20%","E":"25%"},"ans":"A"},{"no":3,"ch":0,"kp":3,"tp":"概念题","du":0,"mu":0,"stem":"体内代谢产物排出体外,每日至少需尿量","opts":{"A":"l00-200ml","B":"200-300ml","C":"300-400ml","D":"500-600ml","E":"800-1000ml"},"ans":"D"},{"no":4,"ch":0,"kp":4,"tp":"概念题","du":0,"mu":0,"stem":"正常人每日生理需要液体的量为","opts":{"A":"1000-1500ml","B":"1500-2000ml","C":"2000-2500ml","D":"2500-3000ml","E":"大于3000ml"},"ans":"C"},{"no":5,"ch":0,"kp":5,"tp":"概念题","du":0,"mu":0,"stem":"无形失水是指","opts":{"A":"排出的尿","B":"排出的粪便中的水","C":"排出的尿与粪中水之和","D":"正常呼吸及皮肤蒸发的水之和","E":"气管切开时呼吸道排出的水"},"ans":"D"},{"no":6,"ch":0,"kp":6,"tp":"最值题","du":0,"mu":0,"stem":"细胞外液最主要的阳离子为","opts":{"A":"K +","B":"Ca 2+","C":"Mg 2+","D":"Na +","E":"Fe 2+"},"ans":"D"},{"no":7,"ch":0,"kp":4,"tp":"概念题","du":0,"mu":0,"stem":"人体每日氯化钠的生理需要量为","opts":{"A":"3-4g","B":"5-9g","C":"10-20g","D":"20-30g","E":"＜3g"},"ans":"B"},{"no":8,"ch":0,"kp":7,"tp":"最值题","du":0,"mu":0,"stem":"机体调节酸碱平衡最迅速的途径是","opts":{"A":"肺脏","B":"血液缓冲系统","C":"肾脏","D":"细胞内外离子交换","E":"神经内分泌系统"},"ans":"B"},{"no":9,"ch":0,"kp":8,"tp":"最值题","du":0,"mu":0,"stem":"血液缓冲系统中最重要的缓冲对是","opts":{"A":"细胞内磷酸盐缓冲系","B":"血红蛋白缓冲系","C":"血浆中蛋白缓冲系","D":"氧合血红蛋白缓冲系","E":"碳酸氢盐缓冲系"},"ans":"E"},{"no":10,"ch":0,"kp":7,"tp":"概念题","du":0,"mu":0,"stem":"正常机体维持酸碱平衡的主要途径是","opts":{"A":"血液缓冲系统","B":"肺的调节","C":"肾的调节","D":"神经内分泌调节","E":"中枢神经系统调节"},"ans":"C"},{"no":11,"ch":0,"kp":9,"tp":"病例题","du":0,"mu":0,"stem":"外科病人最容易发生的体液失调是( )","opts":{"A":"等渗性脱水","B":"低渗性脱水","C":"高渗性脱水","D":"急性水中毒","E":"慢性水中毒"},"ans":"A"},{"no":12,"ch":0,"kp":10,"tp":"最值题","du":0,"mu":0,"stem":"临床最常见的等渗性脱水的原因是","opts":{"A":"水分摄入不足","B":"水分丢失过多","C":"补充等渗溶液过多","D":"消化液的急性丧失","E":"消化液长期慢性丢失"},"ans":"D"},{"no":13,"ch":0,"kp":5,"tp":"概念题","du":0,"mu":0,"stem":"中度脱水，失水量约为体重的( )","opts":{"A":"1％～1．5％","B":"2％～3．5％","C":"4％一 6％","D":"7％～9％","E":"10％一 12％"},"ans":"C"},{"no":14,"ch":0,"kp":11,"tp":"最值题","du":0,"mu":0,"stem":"判断脱水性质最有效的辅助检查是","opts":{"A":"测量体重","B":"尿量","C":"血钠浓度","D":"血钾浓度","E":"二氧化碳结合力"},"ans":"C"},{"no":15,"ch":0,"kp":10,"tp":"概念题","du":0,"mu":0,"stem":"等渗性脱水时，血清钠浓度是","opts":{"A":"100-120ml/L","B":"110-135ml/L","C":"135-145ml/L","D":"145-180ml/L","E":"180-210ml/L"},"ans":"C"},{"no":16,"ch":0,"kp":12,"tp":"病例题","du":0,"mu":0,"stem":"患者女，42 岁。反复大量呕吐 4 天，尿少，伴恶心，乏力。查体：脉搏126 次/分，血 压 75/45mmHg；唇干燥，眼窝下陷，皮肤弹性差。实验室检查：血清Na+135mmol/L。患者 最可能发生了","opts":{"A":"高渗性缺水","B":"等渗性缺水","C":"低渗性缺水","D":"原发性缺水","E":"水中毒"},"ans":"B"},{"no":17,"ch":0,"kp":10,"tp":"概念题","du":0,"mu":0,"stem":"低渗性脱水的常见原因是","opts":{"A":"急性肠梗阻","B":"慢性十二指肠瘘","C":"肺炎高热","D":"感染性休克","E":"挤压综合征"},"ans":"B"},{"no":18,"ch":0,"kp":13,"tp":"概念题","du":0,"mu":0,"stem":"较早出现周围循环衰竭的是( )","opts":{"A":"低渗性脱水","B":"等渗性脱水","C":"高渗性脱水","D":"低钾血症","E":"水中毒"},"ans":"A"},{"no":19,"ch":0,"kp":10,"tp":"否定题","du":0,"mu":0,"stem":"以下关于低渗性脱水的病理改变的描述不正确的","opts":{"A":"失钠比例多于失水","B":"细胞外液低渗","C":"细胞外液脱水最重","D":"细胞内水肿","E":"细胞内脱水"},"ans":"E"},{"no":20,"ch":0,"kp":14,"tp":"病例题","du":0,"mu":0,"stem":"周先生，40 岁，体重 60kg，反复呕吐 1 周，测得血钠 125mmol／L，血钾3mmol／L。 初步考虑为( )","opts":{"A":"低钾血症，高渗性脱水","B":"高钾血症，重度缺钠","C":"低钾血症，轻度缺钠","D":"低钾血症，中度缺钠","E":"血钾正常，等渗性脱水"},"ans":"D"},{"no":21,"ch":0,"kp":10,"tp":"概念题","du":0,"mu":0,"stem":"低渗性脱水早期尿液的变化是","opts":{"A":"尿量减少","B":"尿量略增或不变","C":"尿比重增加","D":"尿少而比重低","E":"管型和蛋白尿"},"ans":"B"},{"no":22,"ch":0,"kp":10,"tp":"概念题","du":0,"mu":0,"stem":"除去下列哪项以外，均为低渗性脱水的特点","opts":{"A":"失钠大于失水","B":"主要为细胞外液减少","C":"粘膜干燥、口渴剧烈","D":"易出现休克表现","E":"多发生于长期腹泻或营养不良患儿"},"ans":"C"},{"no":23,"ch":0,"kp":12,"tp":"病例题","du":0,"mu":0,"stem":"患者女，50 岁。因腹痛、呕吐、腹泻 3 天入院。查体见患者神情淡漠，眼球凹陷，皮 肤弹性降低，血压 90/55mmHg。尿量减少，尿比重低。该患者最可能发生了","opts":{"A":"低渗性缺水","B":"高渗性缺水","C":"等渗性缺水","D":"水中毒","E":"急性脱水"},"ans":"A"},{"no":24,"ch":0,"kp":10,"tp":"病例题","du":0,"mu":0,"stem":"当患者血清钠＜120mmol/L 时,其输液治疗原则正确的是","opts":{"A":"补充等渗盐水","B":"先输高渗盐水,再输平衡液","C":"先输含盐溶液,再输血浆,最后输高渗盐水","D":"先输血浆,再输高渗盐水","E":"先输高渗盐水,再输血浆,最后输平衡液"},"ans":"C"},{"no":25,"ch":0,"kp":10,"tp":"概念题","du":0,"mu":0,"stem":"严重低渗性脱水的治疗可输入","opts":{"A":"5％葡萄糖盐水","B":"10％葡萄糖液","C":"低分子右旋糖酐液","D":"11.2％乳酸钠液","E":"3％-5％氯化钠液"},"ans":"E"},{"no":26,"ch":0,"kp":10,"tp":"概念题","du":0,"mu":0,"stem":"高渗性脱水的病理生理特点是","opts":{"A":"失钠＞失水","B":"失钠＜失水","C":"失钠=失水","D":"失钾＞失水","E":"失钾＞失钠"},"ans":"B"},{"no":27,"ch":0,"kp":10,"tp":"概念题","du":0,"mu":0,"stem":"高渗性脱水的常见原因","opts":{"A":"急性肠梗阻","B":"感染性休克","C":"慢性十二指肠瘘","D":"肺炎高热","E":"挤压综合征"},"ans":"D"},{"no":28,"ch":0,"kp":10,"tp":"病例题","du":0,"mu":0,"stem":"高渗性脱水时，病人首先表现为","opts":{"A":"粘膜干燥","B":"皮肤弹性降低","C":"口渴","D":"尿量减少","E":"高热"},"ans":"C"},{"no":29,"ch":0,"kp":10,"tp":"最值题","du":0,"mu":0,"stem":"轻度高渗性脱水最早出现的症状为","opts":{"A":"口渴","B":"皮肤弹性降低","C":"高热","D":"惊厥","E":"昏迷"},"ans":"A"},{"no":30,"ch":0,"kp":5,"tp":"病例题","du":0,"mu":0,"stem":"高渗性脱水的患者，其脱水程度为中度，患者缺水量为体重的","opts":{"A":"2％-4％","B":"3％-5％","C":"4％-6％","D":"5％-7％","E":"6％-7％"},"ans":"C"},{"no":31,"ch":0,"kp":15,"tp":"病例题","du":0,"mu":0,"stem":"男性，61 岁，因食管癌吞咽困难 1 月余导致高渗性缺水。给输液治疗的首选液体是( )","opts":{"A":"氯化钠注射液","B":"5％葡萄糖注射液","C":"复方氯化钠溶液","D":"10％葡萄糖注射液","E":"1．25％碳酸氢钠溶液"},"ans":"B"},{"no":32,"ch":0,"kp":10,"tp":"病例题","du":0,"mu":0,"stem":"低钾血症患者最早出现的临床表现是","opts":{"A":"肌无力","B":"肠麻痹","C":"心动过缓","D":"恶心、呕吐","E":"腱反射减退"},"ans":"A"},{"no":33,"ch":0,"kp":10,"tp":"否定题","du":0,"mu":0,"stem":"关于静脉补钾错误的是","opts":{"A":"尿量少于 30ml/h","B":"浓度少于 0.3％","C":"严禁静脉推注","D":"滴速在 60 滴/分以下","E":"总量每日少于 6-8g"},"ans":"A"},{"no":34,"ch":0,"kp":16,"tp":"最值题","du":0,"mu":0,"stem":"静脉点滴 10%葡萄糖液 200ml，其中加入 10%氯化钾的最大量为","opts":{"A":"2ml","B":"3ml","C":"4ml","D":"5ml","E":"6ml"},"ans":"E"},{"no":35,"ch":0,"kp":10,"tp":"概念题","du":0,"mu":0,"stem":"静脉补钾的浓度一般不超过","opts":{"A":"0.3‰","B":"0.3%","C":"3%","D":"2%","E":"2‰"},"ans":"B"},{"no":36,"ch":0,"kp":17,"tp":"概念题","du":0,"mu":0,"stem":"大量输注库存血后要防止发生","opts":{"A":"碱中毒和低血钾","B":"碱中毒和高血钾","C":"酸中毒和低血钾","D":"酸中毒和高血钾","E":"低血钾和低血钠"},"ans":"D"},{"no":37,"ch":0,"kp":10,"tp":"概念题","du":0,"mu":0,"stem":"下列会引起高钾血症的是","opts":{"A":"长期禁食","B":"长期胃肠减压","C":"代谢性酸中毒","D":"大量输注葡萄糖","E":"长期使用利尿药"},"ans":"C"},{"no":38,"ch":0,"kp":10,"tp":"病例题","du":0,"mu":0,"stem":"高血钾症患者典型的心电图表现是","opts":{"A":"P 波高尖","B":"T 波高尖","C":"U 波突出","D":"ST 段降低","E":"P-R 间期缩短"},"ans":"B"},{"no":39,"ch":0,"kp":10,"tp":"病例题","du":0,"mu":0,"stem":"高钾血症病人应用钙剂的作用是","opts":{"A":"防止低钙","B":"对抗钾对心肌的抑制作用","C":"防止抽搐","D":"减低毛细血管通透性","E":"防止昏迷"},"ans":"B"},{"no":40,"ch":0,"kp":10,"tp":"首选题","du":0,"mu":0,"stem":"高钾血症引起心律失常时,静脉注射应首选","opts":{"A":"10%硫酸镁","B":"5%碳酸氢钠","C":"5%氯化钙+等量 5%葡萄糖","D":"利尿剂","E":"5%葡萄糖+胰岛素"},"ans":"C"},{"no":41,"ch":0,"kp":10,"tp":"病例题","du":0,"mu":0,"stem":"代谢性酸中毒患者的呼吸变化是","opts":{"A":"浅而快","B":"浅而慢","C":"深而慢","D":"深而快","E":"不规则"},"ans":"D"},{"no":42,"ch":0,"kp":10,"tp":"病例题","du":0,"mu":0,"stem":"代谢性酸中毒患者的呼吸表现为","opts":{"A":"吸气性呼吸困难","B":"呼气性呼吸困难","C":"呼吸间断","D":"呼吸深大而规则","E":"呼吸浅表而不规则"},"ans":"D"},{"no":43,"ch":0,"kp":18,"tp":"概念题","du":0,"mu":0,"stem":"酸碱失衡时，口唇呈樱红色提示","opts":{"A":"代谢性酸中毒","B":"呼吸性酸中毒","C":"代谢性碱中毒","D":"呼吸性碱中毒合并代谢性碱中毒","E":"代谢性碱中毒合并呼吸性酸中毒"},"ans":"A"},{"no":44,"ch":0,"kp":10,"tp":"概念题","du":0,"mu":0,"stem":"严重代谢性酸中毒时常用下列哪种溶液静滴","opts":{"A":"复方氯化钠","B":"右旋糖酐","C":"葡萄耱","D":"碳酸氢钠","E":"果糖"},"ans":"D"},{"no":45,"ch":0,"kp":10,"tp":"病例题","du":0,"mu":0,"stem":"等渗缺水伴酸中毒患者，在补充碱性溶液纠正酸中毒后，可能发生","opts":{"A":"低钠","B":"低氯","C":"低钾","D":"低镁","E":"低碳酸氢根"},"ans":"C"},{"no":46,"ch":0,"kp":10,"tp":"病例题","du":0,"mu":0,"stem":"当补液治疗脱水和酸中毒时，患儿突然发生惊厥，可能是","opts":{"A":"低血糖","B":"低钙血症","C":"低镁血症","D":"低钾血症","E":"低钠血症"},"ans":"B"},{"no":47,"ch":0,"kp":10,"tp":"概念题","du":0,"mu":0,"stem":"易导致代谢性碱中毒的疾病是","opts":{"A":"胆瘘","B":"腹泻","C":"糖尿病","D":"幽门梗阻","E":"低位小肠梗阻"},"ans":"D"},{"no":48,"ch":1,"kp":19,"tp":"最值题","du":0,"mu":0,"stem":"休克最基本的病理生理改变是","opts":{"A":"有效循环血量锐减和组织灌注不足","B":"有效循环血量锐减和微循环障碍","C":"有效循环血量锐减和代谢障碍","D":"有效循环血量锐减和细胞受损","E":"微循环障碍和组织灌注不足"},"ans":"A"},{"no":49,"ch":1,"kp":20,"tp":"概念题","du":0,"mu":0,"stem":"维持正常循环功能的三个因素是","opts":{"A":"血容量、脉压、周围血管张力","B":"周围血管张力、血容量、心功能","C":"血容量、肾功能、心功能","D":"心功能、肾功能、脉压差","E":"心功能、周围血管张力、血压"},"ans":"B"},{"no":50,"ch":1,"kp":21,"tp":"概念题","du":0,"mu":0,"stem":"肝脾破裂出血引起的休克属于","opts":{"A":"低血容量性休克","B":"创伤性休克","C":"感染性休克","D":"过敏性休克","E":"心源性休克"},"ans":"A"},{"no":51,"ch":1,"kp":19,"tp":"最值题","du":0,"mu":0,"stem":"各型休克最基本的病理生理变化是","opts":{"A":"组织缺氧","B":"代谢改变","C":"血压下降","D":"微循环灌流不足","E":"重要脏器受损"},"ans":"D"},{"no":52,"ch":1,"kp":22,"tp":"病例题","du":0,"mu":0,"stem":"下列提示休克患者进入微循环衰竭期的是","opts":{"A":"代谢性酸中毒","B":"血压低、脉搏细数","C":"意识淡漠","D":"末梢血运差","E":"皮肤出现瘀斑、瘀点"},"ans":"E"},{"no":53,"ch":1,"kp":19,"tp":"概念题","du":0,"mu":0,"stem":"DIC 出现在休克的","opts":{"A":"微循环收缩期","B":"微循环扩张期","C":"微循环衰竭期","D":"休克早期","E":"休克中期"},"ans":"C"},{"no":54,"ch":1,"kp":19,"tp":"概念题","du":0,"mu":0,"stem":"DIC 的病理特征是","opts":{"A":"血管内皮细胞损伤","B":"血液粘稠度增加","C":"广泛性微血栓形成","D":"重要器官缺血","E":"凝血因子减少"},"ans":"C"},{"no":55,"ch":1,"kp":19,"tp":"概念题","du":0,"mu":0,"stem":"体克时主要的代谢改变是","opts":{"A":"酸中毒、高血钾","B":"碱中毒、低血钾","C":"低镁血症、低渗性脱水","D":"低血钙、低血糖","E":"成人呼吸窘迫综合征"},"ans":"A"},{"no":56,"ch":1,"kp":23,"tp":"否定题","du":0,"mu":0,"stem":"感染性休克常见的并发症不包括","opts":{"A":"呼吸窘迫综合征","B":"肺水肿","C":"心功能障碍","D":"肾功能障碍","E":"弥散性血管内凝血"},"ans":"B"},{"no":57,"ch":1,"kp":19,"tp":"概念题","du":0,"mu":0,"stem":"休克的主要致死原因是","opts":{"A":"心功能衰竭","B":"DIC","C":"肺间质水肿","D":"肾小管坏死","E":"MODS"},"ans":"E"},{"no":58,"ch":1,"kp":24,"tp":"概念题","du":0,"mu":0,"stem":"休克早期脉搏及血压的改变正确的是","opts":{"A":"脉细快、血压轻度降低、脉压无改变","B":"脉细快、血压正常或稍高、脉压缩小","C":"脉细快、血压低、脉压显著缩小","D":"脉细快、脉压轻度缩小","E":"脉细快、血压正常、脉压正常"},"ans":"B"},{"no":59,"ch":1,"kp":25,"tp":"病例题","du":0,"mu":0,"stem":"女性，25 岁，因被车撞伤，烦躁不安，脉快，收缩压正常、脉压小，面色苍白，出冷汗， 考虑是","opts":{"A":"疼痛引起","B":"休克早期","C":"休克期","D":"休克晚期","E":"精神紧张引起"},"ans":"B"},{"no":60,"ch":1,"kp":21,"tp":"病例题","du":0,"mu":0,"stem":"患者，男性，30 岁。车祸致左肋部伤并脾破裂，急诊入院，血压75/55mmHg，意识清 楚，表情淡漠，脉搏 118 次/分，口渴，面色苍白，估计出血量达","opts":{"A":"400-500ml","B":"600-700ml","C":"800-1600ml","D":"1700-2400ml","E":"2400ml"},"ans":"C"},{"no":61,"ch":1,"kp":24,"tp":"否定题","du":0,"mu":0,"stem":"对于休克失代偿期的表现，下列描述不正确的是","opts":{"A":"表情淡漠","B":"血压下降","C":"尿少","D":"末梢皮肤湿冷","E":"代谢性碱中毒"},"ans":"E"},{"no":62,"ch":1,"kp":19,"tp":"概念题","du":0,"mu":0,"stem":"休克指数是指","opts":{"A":"脉率+脉压-111","B":"脉率/舒张压","C":"脉率/收缩压","D":"舒张压/脉率","E":"收缩压/脉率"},"ans":"C"},{"no":63,"ch":1,"kp":26,"tp":"概念题","du":0,"mu":0,"stem":"观察休克病情变化简便而有效的指标是","opts":{"A":"体温","B":"呼吸","C":"尿量","D":"中心静脉压","E":"血气分析"},"ans":"C"},{"no":64,"ch":1,"kp":27,"tp":"病例题","du":0,"mu":0,"stem":"观察休克患者每小时尿量，以下哪项表示组织灌流合适的最低限度","opts":{"A":"20ml","B":"50ml","C":"40ml","D":"30ml","E":"60ml"},"ans":"D"},{"no":65,"ch":1,"kp":28,"tp":"病例题","du":0,"mu":0,"stem":"患者，女性，60 岁，静脉补液后，护士为其测中心静脉压 13.5cmH20，血压正常，尿量 11ml/小时，尿比重＜1.010.根据数据结果，考虑患者可能出现的情况是","opts":{"A":"酸中毒","B":"肺水肿","C":"肾功能不全","D":"血容量过多","E":"弥散性血管内凝血"},"ans":"C"},{"no":66,"ch":1,"kp":24,"tp":"否定题","du":0,"mu":0,"stem":"关于中心静脉压(CVP),说法不正确的是","opts":{"A":"是测定上、下腔静脉或右心房的压力","B":"是评估血容量、右心负荷及右心功能的重要指标","C":"CVP 过高说明液体入量过多","D":"使用呼吸机时可影响 CVP","E":"CVP 低往往提示血容量不足"},"ans":"C"},{"no":67,"ch":1,"kp":24,"tp":"概念题","du":0,"mu":0,"stem":"当中心静脉压小于 5cmH20 时，常提示的是","opts":{"A":"左心房充盈不佳或血容量不足","B":"右心功能不良","C":"右心房充盈不佳或血容量不足","D":"血容量过多","E":"左心功能不良"},"ans":"C"},{"no":68,"ch":1,"kp":28,"tp":"概念题","du":0,"mu":0,"stem":"中心静脉压正常值是","opts":{"A":"2-3cmH20","B":"3-4cmH20","C":"4-5cmH20","D":"5-12cmH20","E":"12-15cmH20"},"ans":"D"},{"no":69,"ch":1,"kp":29,"tp":"概念题","du":0,"mu":0,"stem":"休克治疗的关键是","opts":{"A":"扩容疗法","B":"强心和调节血管张力","C":"积极治疗原发病","D":"纠正酸碱平衡失调","E":"维护重要脏器功能"},"ans":"A"},{"no":70,"ch":1,"kp":22,"tp":"病例题","du":0,"mu":0,"stem":"低血容量性休克患者首选补充","opts":{"A":"平衡盐水","B":"全血","C":"血浆","D":"红细胞","E":"碱性液"},"ans":"A"},{"no":71,"ch":1,"kp":30,"tp":"首选题","du":0,"mu":0,"stem":"上消化道大出血伴休克时首选的护理措施是","opts":{"A":"迅速建立静脉通路","B":"按医嘱采用止血措施","C":"准备急救药品","D":"稳定患者情绪","E":"迅速配血"},"ans":"A"},{"no":72,"ch":1,"kp":31,"tp":"病例题","du":0,"mu":0,"stem":"给休克患者快速大量输血补液时，掌握量和速度，根据以下哪一项指标","opts":{"A":"面色和肢端温度","B":"颈静脉充盈情况","C":"根据已丧失量","D":"血压和脉搏","E":"血压和中心静脉压"},"ans":"E"},{"no":73,"ch":1,"kp":29,"tp":"病例题","du":0,"mu":0,"stem":"休克患者经扩容治疗后，CVP20cmH2O，BP80/50mmHg，应","opts":{"A":"快速输液","B":"适当输液","C":"减慢输液，强心利尿","D":"扩血管药物","E":"补液试验"},"ans":"C"},{"no":74,"ch":1,"kp":24,"tp":"概念题","du":0,"mu":0,"stem":"休克时,5-10 分钟内快速静滴 5%葡萄糖盐水或平衡液 250ml,如果血压升高而中心静脉压 不变,提示","opts":{"A":"血容量过多","B":"血容量不足","C":"容量血管过度收缩","D":"心功能不全","E":"肺循环阻力增加"},"ans":"B"},{"no":75,"ch":1,"kp":26,"tp":"病例题","du":0,"mu":0,"stem":"休克病人的体位应保持在","opts":{"A":"中凹位","B":"头低足高位","C":"侧卧位","D":"半坐卧位","E":"头高足低位"},"ans":"A"},{"no":76,"ch":1,"kp":32,"tp":"病例题","du":1,"mu":0,"stem":"休克病人使用血管扩张药必须具备的条件是","opts":{"A":"纠正酸中毒","B":"心功能正常","C":"补足血容量","D":"先用血管收缩药","E":"与皮质激素同用"},"ans":"C"},{"no":77,"ch":1,"kp":32,"tp":"病例题","du":2,"mu":0,"stem":"休克患者使用血管扩张药物，说法正确的是","opts":{"A":"补充血容量同时即可使用","B":"血容量基本补足，但末梢血运未见好转时使用","C":"血压及中心静脉压完全恢复正常","D":"血容量恢复，毛细血管充盈后方可使用","E":"血容量完全补足时方可使用"},"ans":"B"},{"no":78,"ch":1,"kp":32,"tp":"病例题","du":2,"mu":0,"stem":"休克患者使用血管扩张药物，说法正确的是","opts":{"A":"补充血容量同时即可使用","B":"血容量基本补足，但末梢血运未见好转时使用","C":"血压及中心静脉压完全恢复正常","D":"血容量恢复，毛细血管充盈后方可使用","E":"血容量完全补足时方可使用"},"ans":"B"},{"no":79,"ch":1,"kp":33,"tp":"概念题","du":0,"mu":0,"stem":"休克时体温降低，应予以保暖，一般室内温度应保持在","opts":{"A":"15℃左右","B":"20℃左右","C":"22℃左右","D":"24℃左右","E":"25℃左右"},"ans":"B"},{"no":80,"ch":1,"kp":19,"tp":"概念题","du":0,"mu":0,"stem":"各种休克的共同病理生理改变是","opts":{"A":"血管张力降低","B":"血压下降","C":"中心静脉压下降","D":"有效循环血量锐减","E":"脉压缩小"},"ans":"D"},{"no":81,"ch":1,"kp":29,"tp":"病例题","du":0,"mu":0,"stem":"休克病人扩容治疗应首选晶体液为","opts":{"A":"0.9%氯化钠溶液","B":"5%碳酸氢钠溶液","C":"5%葡萄糖氯化钠溶液","D":"5%葡萄糖溶液","E":"平衡盐溶液"},"ans":"E"},{"no":82,"ch":1,"kp":24,"tp":"病例题","du":0,"mu":0,"stem":"休克病人 CVP ＜ 5cmH2O，血压低时提示","opts":{"A":"血容量正常不需要输液","B":"血容量不足需加快输液","C":"心功能不全需减慢输液","D":"肾功能不全需限制输液","E":"周围血管收缩需用扩管药"},"ans":"B"},{"no":83,"ch":1,"kp":19,"tp":"概念题","du":0,"mu":0,"stem":"休克指数为？提示为有休克","opts":{"A":"0.5","B":"＞1.0-1.5","C":"＜1.5","D":"＞3","E":"＜2"},"ans":"B"},{"no":84,"ch":1,"kp":27,"tp":"病例题","du":0,"mu":0,"stem":"观察休克患者时，下列哪项是反映组织灌流量最简单有效的指标","opts":{"A":"尿量","B":"血压","C":"脉搏","D":"神志","E":"肢端温度"},"ans":"A"},{"no":85,"ch":1,"kp":32,"tp":"病例题","du":1,"mu":0,"stem":"休克病人使用血管扩张药，必须具备的条件是","opts":{"A":"纠正酸中毒","B":"心功能正常","C":"补足血容量","D":"先用血管收缩剂","E":"与皮质激素同用"},"ans":"C"},{"no":86,"ch":1,"kp":19,"tp":"首选题","du":0,"mu":0,"stem":"抗休克首要而基本的措施是","opts":{"A":"补充血容量","B":"改善心功能","C":"纠正酸中毒","D":"改善周围血管张力","E":"防治急性肾衰"},"ans":"A"},{"no":87,"ch":1,"kp":34,"tp":"病例题","du":0,"mu":0,"stem":"男性，42 岁，因“急性化脓性梗阻性胆管炎”急诊人院，寒战，体温骤升至41℃，脉 搏 112 次／分，血压 85／65mmHg，其休克类型为","opts":{"A":"感染性休克","B":"低血容量性休克","C":"心源性休克","D":"神经性休克","E":"过敏性休克"},"ans":"A"},{"no":88,"ch":1,"kp":23,"tp":"病例题","du":0,"mu":0,"stem":"在处理感染性休克患者过程中，应遵循：","opts":{"A":"先手术治疗清除坏死组织","B":"先对因治疗再纠正休克","C":"先治疗感染再纠正休克","D":"纠正休克同时治疗感染","E":"先处理休克再处理感染"},"ans":"D"},{"no":89,"ch":2,"kp":35,"tp":"否定题","du":0,"mu":0,"stem":"下列哪项不是肾性肾衰的原因","opts":{"A":"妊娠期高血压","B":"蛇咬伤","C":"肾小球肾炎","D":"肝肾综合征","E":"重金属中毒"},"ans":"A"},{"no":90,"ch":2,"kp":35,"tp":"概念题","du":0,"mu":0,"stem":"引起肾后性肾衰的原因是：","opts":{"A":"大量出血","B":"药物中毒","C":"严重挤压伤","D":"双侧输尿管结石","E":"左心衰"},"ans":"D"},{"no":91,"ch":2,"kp":35,"tp":"最值题","du":0,"mu":0,"stem":"急性肾衰第一周最主要的死亡原因：","opts":{"A":"水中毒","B":"代谢性酸中毒","C":"低钾血症","D":"高钾血症","E":"低氧血症"},"ans":"C"},{"no":92,"ch":2,"kp":36,"tp":"概念题","du":0,"mu":0,"stem":"急性肾功能衰竭少尿期，不常见水电解质紊乱为：","opts":{"A":"水过多","B":"高钾血症","C":"低钾血症","D":"低钙、高磷血症","E":"低钠、低氯血症"},"ans":"C"},{"no":93,"ch":2,"kp":35,"tp":"最值题","du":0,"mu":0,"stem":"急性肾衰多尿期最主要表现是什么","opts":{"A":"高钾血症","B":"低钾血症","C":"代谢性酸中毒","D":"低钙血症","E":"水中毒"},"ans":"B"},{"no":94,"ch":2,"kp":36,"tp":"否定题","du":0,"mu":0,"stem":"急性肾功能衰竭进入多尿期，下列哪项最不可能出现？","opts":{"A":"脱水","B":"血尿素氮及肌酐即可降至正常","C":"低钾血症","D":"上消化道出血","E":"继发感染"},"ans":"B"},{"no":95,"ch":2,"kp":36,"tp":"病例题","du":0,"mu":0,"stem":"急性肾功能衰竭少尿期病人的前一天出液量为 300ml，今日补液量应为","opts":{"A":"500～600ml","B":"600～700ml","C":"700～800ml","D":"800～900ml","E":"900～1000ml"},"ans":"C"},{"no":96,"ch":2,"kp":36,"tp":"病例题","du":0,"mu":0,"stem":"急性肾功能衰竭少尿期病人饮食补给原则是","opts":{"A":"高蛋白、高糖、高维生素","B":"低蛋白、高糖、高维生素","C":"高蛋白、低糖、高维生素","D":"低蛋白、低糖、高维生素","E":"高蛋白、高糖、低脂肪"},"ans":"B"},{"no":97,"ch":3,"kp":37,"tp":"概念题","du":0,"mu":0,"stem":"腰麻是将局麻药注入","opts":{"A":"硬脊膜外腔","B":"硬脊膜下腔","C":"蛛网膜外腔","D":"蛛网膜下腔","E":"软脊膜内"},"ans":"D"},{"no":98,"ch":3,"kp":38,"tp":"病例题","du":0,"mu":0,"stem":"预防全麻患者发生误吸的主要措施是","opts":{"A":"术前禁食禁水","B":"术前放置胃管","C":"选择静脉麻醉","D":"术前用阿托品","E":"术前用止吐药"},"ans":"A"},{"no":99,"ch":3,"kp":39,"tp":"否定题","du":0,"mu":0,"stem":"下列不属于麻醉术前用药的是","opts":{"A":"镇静催眠药","B":"镇痛药","C":"静脉麻醉药","D":"抗胆碱能药","E":"抗组胺药"},"ans":"C"},{"no":100,"ch":3,"kp":39,"tp":"否定题","du":0,"mu":0,"stem":"阿托品作为麻醉前用药，错误的是","opts":{"A":"常用剂量为 0.5mg","B":"麻醉前半小时肌注","C":"心动过速者不宜应用","D":"可减少呼吸道的分泌","E":"可预防局麻药中毒"},"ans":"E"},{"no":101,"ch":3,"kp":37,"tp":"概念题","du":0,"mu":0,"stem":"能预防局麻药中毒的术前用药是","opts":{"A":"苯巴比妥钠","B":"异丙嗪","C":"阿托品","D":"哌替啶","E":"氯丙嗪"},"ans":"A"},{"no":102,"ch":3,"kp":39,"tp":"病例题","du":0,"mu":0,"stem":"麻醉前给患者注射哌替啶的目的是","opts":{"A":"抑制呼吸","B":"松弛肌肉","C":"提高痛阈","D":"抑制呼吸道分泌物","E":"预防迷走神经兴奋"},"ans":"C"},{"no":103,"ch":3,"kp":38,"tp":"病例题","du":0,"mu":0,"stem":"全麻后，患者清醒的标志是","opts":{"A":"能正确答问","B":"出现呻吟","C":"已睁眼","D":"出现肢体活动","E":"喊叫"},"ans":"A"},{"no":104,"ch":3,"kp":40,"tp":"病例题","du":0,"mu":0,"stem":"全身麻醉患者清醒前最危险的意外及并发症是","opts":{"A":"引流管脱落","B":"体温过低","C":"坠床","D":"呕吐物窒息","E":"意外损伤"},"ans":"D"},{"no":105,"ch":3,"kp":40,"tp":"最值题","du":0,"mu":0,"stem":"全身麻醉期间,最严重的并发症是","opts":{"A":"室性心律失常","B":"肺脂肪栓塞","C":"上呼吸道梗阻","D":"心搏骤停","E":"肺不张"},"ans":"D"},{"no":106,"ch":3,"kp":38,"tp":"概念题","du":0,"mu":0,"stem":"全麻清醒前正确的护理措施为","opts":{"A":"平卧位","B":"快速补液","C":"胃肠减压","D":"及时处理舌后坠","E":"给少量水"},"ans":"D"},{"no":107,"ch":3,"kp":39,"tp":"否定题","du":0,"mu":0,"stem":"不属于全麻患者出现下呼吸道梗阻原因的是","opts":{"A":"气管导管扭折","B":"喉头水肿","C":"口腔分泌物误吸","D":"呕吐物误吸","E":"气管导管紧贴于气管壁"},"ans":"B"},{"no":108,"ch":3,"kp":37,"tp":"概念题","du":0,"mu":0,"stem":"以下与预防局麻药中毒无关的是","opts":{"A":"术前用药给苯巴比妥钠","B":"避免将局麻药注入血管","C":"每次用量不超过最大限量","D":"加少量肾上腺素","E":"术前做皮肤过敏试验"},"ans":"E"},{"no":109,"ch":3,"kp":41,"tp":"否定题","du":0,"mu":0,"stem":"局部麻醉药物中毒的原因不包括","opts":{"A":"—次用药超过最大安全剂量","B":"药物误注入血管内","C":"注射部位血管丰富","D":"患者体质衰弱，对药物耐受性差","E":"局部麻醉方法不同"},"ans":"E"},{"no":110,"ch":3,"kp":41,"tp":"否定题","du":0,"mu":0,"stem":"患者手部急性化脓性感染，拟在指神经阻滞麻醉下行手术切开引流。为预防局部麻醉 药物不良反应，应采取的护理措施不包括","opts":{"A":"局部麻醉药物限量使用","B":"局部麻醉药物浓度不能过高","C":"常规麻醉前用药","D":"麻醉药中加少量肾上腺素","E":"防止局部麻醉药物注入血管"},"ans":"D"},{"no":111,"ch":3,"kp":39,"tp":"概念题","du":0,"mu":0,"stem":"腰麻后去枕平卧的目的是防止","opts":{"A":"血压波动","B":"休克","C":"呕吐误吸","D":"头痛","E":"脑缺血"},"ans":"D"},{"no":112,"ch":3,"kp":42,"tp":"病例题","du":0,"mu":0,"stem":"腰椎穿剌后的病人颅内压过低引起头痛的机理是","opts":{"A":"脑部血液循环障碍","B":"脑代谢障碍","C":"脑部缺血、缺氧","D":"牵张颅内静脉窦和脑膜","E":"脑膜受刺激"},"ans":"D"},{"no":113,"ch":3,"kp":38,"tp":"概念题","du":0,"mu":0,"stem":"对腰麻后头痛的预防措施是","opts":{"A":"给预防性止痛药","B":"给镇静剂","C":"麻醉后去枕平卧 6-8 小时","D":"静脉输液","E":"针刺疗法"},"ans":"C"},{"no":114,"ch":3,"kp":40,"tp":"最值题","du":0,"mu":0,"stem":"硬脊膜外阻滞麻醉最危险的并发症是","opts":{"A":"全脊髓麻醉","B":"脊神经根损伤","C":"硬膜外血肿","D":"硬膜外感染","E":"硬膜外导管折断"},"ans":"A"},{"no":115,"ch":4,"kp":43,"tp":"概念题","du":0,"mu":0,"stem":"手术切口四周皮肤消毒范围至少在","opts":{"A":"5-l0cm．","B":"10-15cm","C":"15-20cm","D":"20-25cm","E":"25-35cm"},"ans":"C"},{"no":116,"ch":4,"kp":44,"tp":"概念题","du":0,"mu":0,"stem":"手术室的清洁与消毒工作包括","opts":{"A":"每次手术完毕","B":"每天工作结束后的清洁与消毒","C":"定期进行空气培养","D":"每周大扫除后采用乳酸消毒法进行空气消毒","E":"以上都是"},"ans":"E"},{"no":117,"ch":4,"kp":45,"tp":"概念题","du":0,"mu":0,"stem":"煮沸消毒时哪项正确","opts":{"A":"煮沸容器不必盖严","B":"玻璃物品可直接放入","C":"橡胶类可延长煮沸时间","D":"中途添加物品重新计算时间","E":"玻璃类物品在水沸后放"},"ans":"D"},{"no":118,"ch":4,"kp":43,"tp":"概念题","du":0,"mu":0,"stem":"无菌切口消毒的顺序是","opts":{"A":"自上而下","B":"自下而上","C":"由切口为中心向四周","D":"由四周向切口","E":"无一定顺序"},"ans":"C"},{"no":119,"ch":4,"kp":43,"tp":"概念题","du":0,"mu":0,"stem":"连台手术时","opts":{"A":"不需要更换手术衣、手套","B":"先脱手术衣，再脱手套","C":"先脱手套，再脱手术衣","D":"不需洗手，另穿手术衣","E":"手可随意接触"},"ans":"B"},{"no":120,"ch":4,"kp":46,"tp":"概念题","du":0,"mu":0,"stem":"可用于浸泡内镜的消毒液为","opts":{"A":"酒精","B":"碘配","C":"戊二醛","D":"过氧乙酸","E":"含氯消毒液"},"ans":"C"},{"no":121,"ch":4,"kp":47,"tp":"概念题","du":0,"mu":0,"stem":"赵护士，手术过程中，手术衣被血液浸湿，应","opts":{"A":"迅速更换","B":"继续手术","C":"再穿上一件","D":"停止手术","E":"都行"},"ans":"A"},{"no":122,"ch":4,"kp":48,"tp":"否定题","du":0,"mu":0,"stem":"手术台上器械坠落，不正确的作法是","opts":{"A":"冲洗后再用","B":"不得使用","C":"应计数","D":"暂不拿出手术间","E":"须核实无误后，才可关闭胸、腹腔"},"ans":"A"},{"no":123,"ch":4,"kp":49,"tp":"概念题","du":0,"mu":0,"stem":"手术室上午行铜绿假单胞菌（绿脓杆菌）感染所致的肝脓肿手术，术后应立即","opts":{"A":"通风","B":"擦地面用 0.1％苯扎溴胺","C":"乳酸熏蒸","D":"紫外线消毒","E":"甲醛熏蒸"},"ans":"C"},{"no":124,"ch":5,"kp":50,"tp":"概念题","du":0,"mu":0,"stem":"手术前准备的根本目的是","opts":{"A":"促进切口愈合","B":"防止切口感染","C":"提高病人对手术的耐受力","D":"预防术中各种并发症","E":"促进术后康复"},"ans":"C"},{"no":125,"ch":5,"kp":50,"tp":"概念题","du":0,"mu":0,"stem":"下列疾病中应行急诊手术的是","opts":{"A":"肝脾破裂","B":"胰头癌致梗阻性黄疸","C":"胃癌","D":"直肠癌","E":"乙状结肠癌伴肠梗阻"},"ans":"A"},{"no":126,"ch":5,"kp":50,"tp":"概念题","du":0,"mu":0,"stem":"下列手术中属于限期手术的是","opts":{"A":"胃溃疡行胃大部分切除术","B":"胃癌根治术","C":"腹股沟疝修补术","D":"大隐静脉曲张高位结扎术","E":"脾破裂行脾切除"},"ans":"B"},{"no":127,"ch":5,"kp":50,"tp":"概念题","du":0,"mu":0,"stem":"围手术期是指","opts":{"A":"病人从入院到进入手术室接受手术前的这段时间","B":"病人从入院到接收手术治疗结束后的这段时间","C":"病人从入院到术后痊愈回家的这段时间","D":"病人从到达手术室实施麻醉到接受预定的手术","E":"病人接受手术后到完全康复痊愈的这段时间"},"ans":"C"},{"no":128,"ch":5,"kp":51,"tp":"病例题","du":0,"mu":0,"stem":"手术前患者最常见的护理诊断是","opts":{"A":"体液不足","B":"焦虑或恐惧","C":"体温过高","D":"营养失调","E":"潜在并发症"},"ans":"B"},{"no":129,"ch":5,"kp":51,"tp":"病例题","du":0,"mu":0,"stem":"患者，女，54 岁，小学文化，诊断为胆囊结石，拟在腹腔镜下胆囊切除术，当得知手术 方式后，反复向病友和医务人员打听腹腔镜手术的相关情况，经过积极的术前准备顺利完成 了手术，患者术前主要的护理诊断或问题是","opts":{"A":"疼痛","B":"体温过高","C":"焦虑","D":"恐惧","E":"知识缺乏"},"ans":"E"},{"no":130,"ch":5,"kp":52,"tp":"病例题","du":0,"mu":0,"stem":"李某，女，58 岁，急性阑尾炎，准备急诊手术，患者表现恐惧不安，首先考虑给予病人","opts":{"A":"生活护理","B":"心理护理","C":"严密观察病情变化","D":"术前常规护理","E":"做好床位准备"},"ans":"B"},{"no":131,"ch":5,"kp":50,"tp":"概念题","du":0,"mu":0,"stem":"手术区域皮肤准备的目的是","opts":{"A":"防止术中出血","B":"防止术后切口感染","C":"保持切口清洁","D":"确切口长度","E":"方便手术操作"},"ans":"B"},{"no":132,"ch":5,"kp":50,"tp":"否定题","du":0,"mu":0,"stem":"术前呼吸道准备中错误的是","opts":{"A":"戒烟 2 周","B":"指导病人进行深呼吸和咳嗽咳痰","C":"有呼吸道感染者即使抗感染治疗","D":"咳嗽者给予镇咳药物","E":"痰液多而黏稠者应进行体位引流和雾化吸入"},"ans":"D"},{"no":133,"ch":5,"kp":50,"tp":"否定题","du":0,"mu":0,"stem":"有关手术前的叙述错误的是","opts":{"A":"手术前晚可给镇静剂","B":"手术日晨测体温","C":"术前戒烟","D":"急症必须灌肠","E":"急性呼吸道感染的病人控制感染后再手术"},"ans":"D"},{"no":134,"ch":5,"kp":50,"tp":"概念题","du":0,"mu":0,"stem":"手术前禁食的主要目的是","opts":{"A":"方便手术操作","B":"防止麻醉中呕吐造成窒息","C":"避免术后腹痛腹胀","D":"防止术后吻合口瘘","E":"有利于肠蠕动恢复"},"ans":"B"},{"no":135,"ch":5,"kp":50,"tp":"否定题","du":0,"mu":0,"stem":"手术日清晨的准备中，下列哪项是错误的","opts":{"A":"如有发热用退热药","B":"如有活动性假牙应取下","C":"按医嘱给予术前用药","D":"按手术室常规排尿","E":"按手术需要将有关资料和用物带入手术室"},"ans":"A"},{"no":136,"ch":5,"kp":53,"tp":"病例题","du":0,"mu":0,"stem":"对心力衰竭的病人最好是在心力衰竭控制多长时间后进行择期手术","opts":{"A":"3 日之后","B":"1 周之后","C":"2 周之后","D":"3-4 周后","E":"1 一个月之后"},"ans":"D"},{"no":137,"ch":5,"kp":53,"tp":"病例题","du":0,"mu":0,"stem":"急性心肌梗死病人若需要进行择期手术，手术时间宜在病情稳定的","opts":{"A":"2 周","B":"1 个月","C":"3 个月","D":"6 个月","E":"1 年"},"ans":"D"},{"no":138,"ch":5,"kp":54,"tp":"病例题","du":0,"mu":0,"stem":"男性病人，45 岁，欲择期行腹股沟斜疝修补术，一般情况尚好，BP140/95mmHg，针对 这一情况应选择哪项处理","opts":{"A":"用降压药使血压下降至正常水平","B":"可以不用降压药物","C":"用降压药使血压稍有下降","D":"用降压药使血压显著下降","E":"用降压药使血压下降至略低于正常水平"},"ans":"B"},{"no":139,"ch":5,"kp":55,"tp":"病例题","du":0,"mu":0,"stem":"严重肝脏疾病病人手术前，最需要补充的维生素是","opts":{"A":"维生素 B","B":"维生素 K","C":"维生素 A","D":"维生素 C","E":"维生素 E"},"ans":"B"},{"no":140,"ch":5,"kp":50,"tp":"否定题","du":0,"mu":0,"stem":"下列术前准备内容中错误的是","opts":{"A":"糖尿病病人，控制血糖至正常范围","B":"纠正水电解质酸碱紊乱","C":"肝功能损害者，加强护肝治疗","D":"血压过高的病人术前应选用合适的降压药物","E":"纠正贫血和低蛋白血症"},"ans":"A"},{"no":141,"ch":5,"kp":56,"tp":"病例题","du":0,"mu":0,"stem":"糖尿病患者实施手术前，血糖需要控制在","opts":{"A":"5.6mmol/L","B":"5.6-11.2mmol/L","C":"11.3-16.2mmol/L","D":"18mmol/L 以下","E":"20mmol/L 以下"},"ans":"B"},{"no":142,"ch":5,"kp":50,"tp":"否定题","du":0,"mu":0,"stem":"急症手术前护理，错误的是","opts":{"A":"禁食禁饮","B":"备皮、备血","C":"灌肠通便","D":"静脉输液","E":"术前用药"},"ans":"C"},{"no":143,"ch":5,"kp":57,"tp":"概念题","du":0,"mu":0,"stem":"腹部手术后开始进流质饮食的时间是","opts":{"A":"腹痛消失后","B":"病人有食欲时","C":"恶心呕吐消失后","D":"肛门排气后","E":"体温降至 37.5℃"},"ans":"D"},{"no":144,"ch":5,"kp":58,"tp":"病例题","du":0,"mu":0,"stem":"病人孙先生因患内痔，拟接受会阴部手术，其体位应安置于","opts":{"A":"俯卧位","B":"半坐位","C":"平卧位","D":"截石位","E":"左侧卧位"},"ans":"C"},{"no":145,"ch":5,"kp":54,"tp":"病例题","du":0,"mu":0,"stem":"男，25 岁，在硬脊膜外腔麻醉下行右腹股沟斜疝修补术，术后病人回病室，给予安置的 体位是","opts":{"A":"去枕平卧","B":"半卧位","C":"侧卧位","D":"斜坡卧位","E":"平卧位"},"ans":"E"},{"no":146,"ch":5,"kp":54,"tp":"病例题","du":0,"mu":0,"stem":"施行胸部手术后的病人宜采取的体位是","opts":{"A":"平卧位","B":"侧卧位","C":"低坐卧位","D":"高半坐卧位","E":"头高脚低斜坡卧位"},"ans":"D"},{"no":147,"ch":5,"kp":50,"tp":"否定题","du":0,"mu":0,"stem":"急性化脓性腹膜炎患者手术后，采取半坐卧位的目的，哪项错误","opts":{"A":"减少毒素吸收，防止感染性休克发生","B":"增加肺活量，减少肺部并发症","C":"渗出物流至盆腔，吸收快，避免形成盆腔脓肿","D":"腹肌松弛，减少伤口疼痛","E":"减少阁下脓肿发生的机会"},"ans":"C"},{"no":148,"ch":5,"kp":54,"tp":"病例题","du":0,"mu":0,"stem":"择期手术后的病人术后第一天体温 38℃，最可能的原因是","opts":{"A":"吸收热","B":"肺部感染","C":"伤口感染","D":"体温调节中枢障碍","E":"术后基础代谢增高"},"ans":"A"},{"no":149,"ch":5,"kp":54,"tp":"概念题","du":0,"mu":0,"stem":"术后 3-6 日的发热，可能的原因是","opts":{"A":"代谢异常","B":"低血压","C":"感染","D":"输血反应","E":"外科手术热"},"ans":"C"},{"no":150,"ch":5,"kp":54,"tp":"否定题","du":0,"mu":0,"stem":"下列有关术后病人不适的原因和处理，叙述不正确的是","opts":{"A":"应有效解除术后疼痛","B":"顽固性呃逆时应使用镇静剂控制","C":"严重腹胀需及时处理","D":"如发热持续不退可能为并发症所致","E":"术后尿潴留可引起泌尿系感染"},"ans":"B"},{"no":151,"ch":5,"kp":50,"tp":"否定题","du":0,"mu":0,"stem":"术后腹部切口裂开的预防措施中，下列哪项是错误的","opts":{"A":"术中必要时做皮肤减张缝合","B":"腹带做适当的腹部包扎","C":"咳嗽时最好取半坐卧位","D":"术后及时处理腹胀","E":"术前提高营养状态"},"ans":"C"},{"no":152,"ch":5,"kp":50,"tp":"否定题","du":0,"mu":0,"stem":"预防腹部切口裂开，下列哪项是错误的","opts":{"A":"避免腹胀","B":"及时处理咳嗽","C":"术后常规应用抗生素","D":"纠正低蛋白血症","E":"对虚弱病人加用全层腹壁减张缝合"},"ans":"C"},{"no":153,"ch":5,"kp":50,"tp":"否定题","du":0,"mu":0,"stem":"术后切口裂开，其处理下列哪项不妥","opts":{"A":"安慰病人","B":"立即在病床上将内脏还纳","C":"立即用灭菌盐水纱布覆盖","D":"用腹带包扎","E":"送手术室缝合"},"ans":"B"},{"no":154,"ch":5,"kp":59,"tp":"最值题","du":0,"mu":0,"stem":"最简单而有效的预防术后肺不张的方法是","opts":{"A":"吸氧","B":"应用抗生素","C":"鼓励病人深呼吸、有效咳嗽和排痰","D":"应用祛痰药物","E":"雾化吸入"},"ans":"C"},{"no":155,"ch":5,"kp":57,"tp":"病例题","du":0,"mu":0,"stem":"腹部手术后患者出现呼吸困难、紫绀、呼吸音减弱或消失，应首选考虑","opts":{"A":"切口感染","B":"肺不张和肺炎","C":"气胸","D":"血胸","E":"支气管炎"},"ans":"B"},{"no":156,"ch":5,"kp":54,"tp":"首选题","du":0,"mu":0,"stem":"上腹部手术后出现顽固性呃逆，首选应想到的原因是","opts":{"A":"术后肠粘连","B":"黏连引起胃扭转","C":"膈下脓肿","D":"腹腔下血肿刺激腹腔神经丛","E":"手术造成膈神经损伤"},"ans":"C"},{"no":157,"ch":5,"kp":54,"tp":"概念题","du":0,"mu":0,"stem":"术后出现尿路感染的基本原因是","opts":{"A":"切口疼痛","B":"饮水减少","C":"尿潴留","D":"未使用抗生素","E":"麻醉作用"},"ans":"C"},{"no":158,"ch":5,"kp":60,"tp":"病例题","du":0,"mu":0,"stem":"骨折病人卧床 5 天，诉其右小腿肌肉疼痛和紧束感，应想到下列哪种可能","opts":{"A":"褥疮","B":"盆腔炎","C":"骨神经损伤","D":"下肢静脉血栓","E":"骨缺血坏死"},"ans":"D"},{"no":159,"ch":6,"kp":61,"tp":"概念题","du":0,"mu":0,"stem":"下列属于外科感染疾病的是：","opts":{"A":"急性胃炎","B":"急性肠炎","C":"急性病毒性肝炎","D":"急性化脓性阑尾炎","E":"急性链球菌性肺炎"},"ans":"D"},{"no":160,"ch":6,"kp":61,"tp":"否定题","du":0,"mu":0,"stem":"哪种不是外科感染的常见细菌( )","opts":{"A":"溶血性链球菌","B":"金黄色葡萄球菌","C":"大肠杆菌","D":"伤寒杆菌","E":"绿脓杆菌"},"ans":"D"},{"no":161,"ch":6,"kp":61,"tp":"否定题","du":0,"mu":0,"stem":"非特异性感染致病菌哪一种不是( )","opts":{"A":"葡萄球菌","B":"结核杆菌","C":"大肠杆菌","D":"变形杆菌","E":"绿脓杆菌"},"ans":"B"},{"no":162,"ch":6,"kp":62,"tp":"概念题","du":0,"mu":0,"stem":"急性感染一般指病程在多长时间以内（）","opts":{"A":"1 周","B":"2 周","C":"3 周","D":"1 个月","E":"2 个月"},"ans":"C"},{"no":163,"ch":6,"kp":61,"tp":"概念题","du":0,"mu":0,"stem":"二重感染是指（）","opts":{"A":"多种细菌引起的感染","B":"多种致病微生物引起的感染","C":"多种特殊厌氧菌引起的感染","D":"机体抵抗力下降引起反复的细菌感染","E":"抗生素应用过程中耐药菌株引起的感染"},"ans":"E"},{"no":164,"ch":6,"kp":63,"tp":"最值题","du":0,"mu":0,"stem":"挤压面部“危险三角区”未成熟的疖，最严重的后果是","opts":{"A":"鼻部感染","B":"化脓性海绵状静脉窦炎","C":"形成痈","D":"留瘢痕","E":"面部肿胀"},"ans":"B"},{"no":165,"ch":6,"kp":64,"tp":"概念题","du":0,"mu":0,"stem":"外敷疖肿用","opts":{"A":"0.02%呋喃西林溶液","B":"0.1%雷佛奴尔溶液","C":"氧化锌软膏","D":"10%鱼石脂软膏","E":"0.75%碘伏"},"ans":"D"},{"no":166,"ch":6,"kp":65,"tp":"概念题","du":0,"mu":0,"stem":"皮肤的多个相邻毛囊和皮脂腺的急性化脓性炎时称","opts":{"A":"疖","B":"痈","C":"丹毒","D":"淋巴管炎","E":"蜂窝织炎"},"ans":"B"},{"no":167,"ch":6,"kp":61,"tp":"概念题","du":0,"mu":0,"stem":"引起疖、痈的常见致病菌是","opts":{"A":"金黄色葡萄球菌","B":"化脓性链球菌 A 群","C":"大肠埃希菌","D":"铜绿假单胞菌","E":"脆弱拟杆菌"},"ans":"A"},{"no":168,"ch":6,"kp":63,"tp":"最值题","du":0,"mu":0,"stem":"口底、颌下及颈部蜂窝织炎的最严重后果是","opts":{"A":"全身性感染","B":"发热","C":"呼吸困难、窒息","D":"吞咽困难","E":"化脓性海绵状静脉窦"},"ans":"C"},{"no":169,"ch":6,"kp":66,"tp":"病例题","du":0,"mu":0,"stem":"患者男性，62 岁，因颈部蜂窝织炎入院，患者颈部明显肿胀，观察时应特别注意","opts":{"A":"体温","B":"呼吸","C":"血压","D":"吞咽","E":"神志"},"ans":"B"},{"no":170,"ch":6,"kp":67,"tp":"概念题","du":0,"mu":0,"stem":"丹毒的学名是","opts":{"A":"疖","B":"痈","C":"脓性指头炎","D":"网状淋巴管炎","E":"管状淋巴管炎"},"ans":"D"},{"no":171,"ch":6,"kp":68,"tp":"概念题","du":0,"mu":0,"stem":"病变部位一般不化脓的是","opts":{"A":"丹毒","B":"气性坏疽","C":"疖","D":"痈","E":"脓性指头炎"},"ans":"A"},{"no":172,"ch":6,"kp":68,"tp":"概念题","du":0,"mu":0,"stem":"病变皮肤鲜红，中心色浅，界限清楚的是","opts":{"A":"痈","B":"新生儿皮下坏疽","C":"疖","D":"丹毒","E":"脓性指头炎"},"ans":"D"},{"no":173,"ch":6,"kp":67,"tp":"否定题","du":0,"mu":0,"stem":"下列哪项与丹毒临床表现不符","opts":{"A":"多有寒战高热","B":"局部皮肤鲜红","C":"烧灼样疼痛","D":"可接触传播","E":"与正常皮肤界限不明显"},"ans":"E"},{"no":174,"ch":6,"kp":61,"tp":"概念题","du":0,"mu":0,"stem":"软组织化脓性感染中有接触性传染的是","opts":{"A":"丹毒","B":"疖","C":"急性蜂窝织炎","D":"痈","E":"急性淋巴结炎"},"ans":"A"},{"no":175,"ch":6,"kp":69,"tp":"最值题","du":0,"mu":0,"stem":"急性淋巴管炎最常见的发病病因是","opts":{"A":"静脉炎","B":"足癣","C":"血栓形成","D":"甲沟炎","E":"足部外伤"},"ans":"B"},{"no":176,"ch":6,"kp":70,"tp":"概念题","du":0,"mu":0,"stem":"伤口或病灶近侧皮肤出现“红线”并有压痛的是","opts":{"A":"静脉炎","B":"动脉炎","C":"丹毒","D":"淋巴结炎","E":"管状淋巴管炎"},"ans":"E"},{"no":177,"ch":6,"kp":69,"tp":"概念题","du":0,"mu":0,"stem":"急性管状淋巴管炎的临床特点是","opts":{"A":"可有片状红疹","B":"可有多条“红线”","C":"全身症状不明显","D":"可有皮肤瘙痒","E":"可有荨麻疹"},"ans":"B"},{"no":178,"ch":6,"kp":69,"tp":"病例题","du":0,"mu":0,"stem":"急性淋巴管炎患者首选的抗生素是","opts":{"A":"庆大霉素","B":"青霉素","C":"头孢菌素","D":"卡那霉素","E":"氨苄西林"},"ans":"B"},{"no":179,"ch":6,"kp":71,"tp":"病例题","du":0,"mu":0,"stem":"患者，男，38 岁。木刺刺伤右中指末端，当即挑出木刺未出血，5 天后右中指末节肿 胀、剧痛，搏动性疼痛，彻夜难眠，诊为脓性指头炎，首要的处理是","opts":{"A":"使用抗生素","B":"应用止痛药","C":"切开引流","D":"局部敷药","E":"穿刺抽脓"},"ans":"C"},{"no":180,"ch":6,"kp":61,"tp":"概念题","du":0,"mu":0,"stem":"需要尽早切开引流的急性软组织感染是","opts":{"A":"痈","B":"疖","C":"脓性指头炎","D":"急性淋巴管炎","E":"急性淋巴结炎"},"ans":"C"},{"no":181,"ch":6,"kp":61,"tp":"概念题","du":0,"mu":0,"stem":"掌中间隙感染是指","opts":{"A":"1","B":"2","C":"3","D":"4","E":"5"},"ans":"C"},{"no":182,"ch":6,"kp":72,"tp":"概念题","du":0,"mu":0,"stem":"破伤风的潜伏期一般为","opts":{"A":"2-3 天","B":"6-12 天","C":"4-5 天","D":"13-15 天","E":"6-20 天"},"ans":"B"},{"no":183,"ch":6,"kp":67,"tp":"病例题","du":0,"mu":0,"stem":"下列哪项是破伤风患者最早出现的临床表现","opts":{"A":"牙关紧闭","B":"面部苦笑","C":"角弓反张","D":"阵发性抽搐","E":"大汗淋漓"},"ans":"A"},{"no":184,"ch":6,"kp":72,"tp":"病例题","du":0,"mu":0,"stem":"破伤风病人死亡的常见原因是","opts":{"A":"休克","B":"窒息","C":"肺部感染","D":"心脏损害","E":"脱水、酸中毒"},"ans":"B"},{"no":185,"ch":6,"kp":67,"tp":"病例题","du":0,"mu":0,"stem":"为破伤风患儿清洗脐部时，首选","opts":{"A":"0.5%聚维酮碘溶液","B":"1:10000 高锰酸钾溶液","C":"0.1%苯扎溴铵溶液","D":"2%碘酊溶液","E":"3%过氧化氢溶液"},"ans":"E"},{"no":186,"ch":6,"kp":73,"tp":"最值题","du":0,"mu":0,"stem":"为预防破伤风，清创时伤口使用哪种溶液冲洗最好","opts":{"A":"3％过氧化氢","B":"0.9％氯化钠","C":"蒸馏水","D":"O.05％呋喃西林液","E":"0.1％苯扎溴铵(新洁尔灭)液"},"ans":"A"},{"no":187,"ch":6,"kp":67,"tp":"病例题","du":0,"mu":0,"stem":"控制破伤风患者痉挛发作最主要的措施是","opts":{"A":"鼻饲饮食","B":"避免强光照射","C":"按时使用镇静剂","D":"保持环境安静","E":"静脉滴注破伤风抗毒素"},"ans":"C"},{"no":188,"ch":6,"kp":67,"tp":"病例题","du":0,"mu":0,"stem":"破伤风患者采用人工冬眠，主要目的是","opts":{"A":"控制炎症扩散","B":"防止合并症发生","C":"便于护理","D":"降低体温","E":"减少抽搐"},"ans":"E"},{"no":189,"ch":6,"kp":67,"tp":"概念题","du":0,"mu":0,"stem":"破伤风抗毒素的作用是","opts":{"A":"清除毒素来源","B":"杀灭破伤风杆菌","C":"抑制破伤风杆菌生长","D":"减少破伤风毒素产生","E":"中和体内游离毒素"},"ans":"E"},{"no":190,"ch":6,"kp":69,"tp":"首选题","du":0,"mu":0,"stem":"治疗新生儿破伤风，首选的抗生素是","opts":{"A":"红霉素","B":"青霉素","C":"氯霉素","D":"庆大霉素","E":"新霉素"},"ans":"B"},{"no":191,"ch":6,"kp":74,"tp":"病例题","du":0,"mu":0,"stem":"患者女，43 岁。铁钉刺伤足底 8 小时，伤口约 10cm，入院时出血已止，伤口污染较 重，创缘肿胀，下列处理正确的是","opts":{"A":"冲洗、消毒后包扎","B":"清创后不予包扎","C":"创后一期缝合","D":"清创后油纱条填塞","E":"清创后注射破伤风抗毒血清"},"ans":"E"},{"no":192,"ch":6,"kp":67,"tp":"首选题","du":0,"mu":0,"stem":"预防破伤风首要的措施是","opts":{"A":"彻底清洁消毒，敞开伤口，充分引流","B":"注射破伤风抗毒素","C":"镇静解痉","D":"注射破伤风人体免疫球蛋白","E":"做好伤口周围的消毒"},"ans":"A"},{"no":193,"ch":6,"kp":67,"tp":"概念题","du":0,"mu":0,"stem":"开放性损伤后预防破伤风的有效措施是","opts":{"A":"清创并注射青霉素","B":"清创并注射破伤风抗毒素","C":"注射破伤风类毒素","D":"清创并注射破伤风类毒素","E":"注射人体破伤风球蛋白"},"ans":"B"},{"no":194,"ch":6,"kp":67,"tp":"病例题","du":0,"mu":0,"stem":"开放性损伤患者常规应注射破伤风抗毒素的剂量为","opts":{"A":"300U","B":"500U","C":"800U","D":"1000U","E":"1500U"},"ans":"E"},{"no":195,"ch":6,"kp":67,"tp":"概念题","du":0,"mu":0,"stem":"O.1ml 破伤风抗毒素过敏试验液含破伤风抗毒素","opts":{"A":"5U","B":"150U","C":"100U","D":"15U","E":"1500U"},"ans":"D"},{"no":196,"ch":6,"kp":75,"tp":"病例题","du":0,"mu":0,"stem":"患者男，33 岁，腹部刀伤急诊入院，医嘱破伤风抗毒素治疗，皮试结果弱阳性，正确 的处理方法是","opts":{"A":"直接注射","B":"脱敏注射","C":"口服抗过敏药物","D":"改用抗生素","E":"通知医生修改医嘱"},"ans":"B"},{"no":197,"ch":6,"kp":72,"tp":"否定题","du":0,"mu":0,"stem":"破伤风病人的环境要求不包括","opts":{"A":"单人房间","B":"保持安静","C":"适宜的温度、湿度","D":"各项操作的镇静药使用后 1h 内进行","E":"急救药品和物品齐全"},"ans":"D"},{"no":198,"ch":6,"kp":67,"tp":"病例题","du":0,"mu":0,"stem":"破伤风患者应采取的隔离措施是","opts":{"A":"接触隔离","B":"呼吸道隔离","C":"肠道隔离","D":"保护性隔离","E":"严密隔离"},"ans":"A"},{"no":199,"ch":6,"kp":67,"tp":"病例题","du":0,"mu":0,"stem":"破伤风病人在应用镇静药后集中采取护理措施的目的是","opts":{"A":"提高工作效率","B":"增强治疗护理效果","C":"减少播散机会","D":"减少刺激引起的抽搐","E":"防止交叉感染"},"ans":"D"},{"no":200,"ch":6,"kp":67,"tp":"否定题","du":0,"mu":0,"stem":"破伤风护理措施中错误的是","opts":{"A":"接触隔离","B":"各项护理操作尽量集中","C":"床旁备气管切开包","D":"设专人护理","E":"病人用过的大单应清洗后再消毒灭菌"},"ans":"E"},{"no":201,"ch":6,"kp":75,"tp":"病例题","du":0,"mu":0,"stem":"于先生，建筑工人，左下肢外伤后未得到及时、正确地处理，而导致感染破伤风。为 该病人更换敷料后，污染敷料的处理方法是","opts":{"A":"高压灭菌后再清洗.","B":"过氧乙酸浸泡后清洗","C":"送焚烧炉焚烧","D":"丢入污物桶后再集中处理","E":"在日光下暴晒后再清洗"},"ans":"C"},{"no":202,"ch":7,"kp":76,"tp":"概念题","du":3,"mu":0,"stem":"闭合性损伤与开放性损伤区别是","opts":{"A":"皮肤粘膜完整性","B":"致伤因素","C":"受伤部位","D":"伤情轻重","E":"发病原因"},"ans":"A"},{"no":203,"ch":7,"kp":76,"tp":"概念题","du":4,"mu":0,"stem":"下列属于闭合性创伤的是（ ）","opts":{"A":"刺伤","B":"擦伤","C":"挫伤","D":"裂伤","E":"火器伤"},"ans":"C"},{"no":204,"ch":7,"kp":77,"tp":"概念题","du":5,"mu":0,"stem":"易引起高钾血症和急性肾衰竭的创伤是（ ）","opts":{"A":"挫伤","B":"挤压伤","C":"扭伤","D":"裂伤","E":"火器伤"},"ans":"B"},{"no":205,"ch":7,"kp":78,"tp":"病例题","du":6,"mu":0,"stem":"对严重挤压伤患者，护理时除严密观察生命体征外，还应特别注意：","opts":{"A":"意识状态","B":"肢端温度","C":"局部疼痛情况","D":"尿量","E":"末梢循环情况"},"ans":"D"},{"no":206,"ch":7,"kp":78,"tp":"最值题","du":7,"mu":0,"stem":"严重挤压伤后，最重要的护理诊断是","opts":{"A":"营养失调：低于机体需要量","B":"皮肤完整性受损","C":"潜在并发症：急性肾衰竭","D":"疼痛","E":"有感染的危险"},"ans":"C"},{"no":207,"ch":7,"kp":79,"tp":"病例题","du":8,"mu":0,"stem":"按急救顺序，对机械性损伤患者最先采用的措施是：","opts":{"A":"重点检查","B":"包扎伤口","C":"抢救生命","D":"止血输血","E":"固定、搬运"},"ans":"C"},{"no":208,"ch":7,"kp":80,"tp":"首选题","du":9,"mu":0,"stem":"开放性骨折伴动脉破裂出血且合并休克的伤员，现场急救应首先：","opts":{"A":"固定骨折","B":"止痛","C":"止血","D":"输液","E":"输血"},"ans":"C"},{"no":209,"ch":7,"kp":81,"tp":"最值题","du":10,"mu":0,"stem":"清创术的最好时机是伤后：","opts":{"A":"6~8 小时内","B":"8~10 小时","C":"10~12 小时内","D":"12~16 小时内","E":"24 小时内"},"ans":"A"},{"no":210,"ch":7,"kp":76,"tp":"概念题","du":3,"mu":0,"stem":"闭合性损伤与开放性损伤区别是 ：","opts":{"A":"皮肤粘膜完整性","B":"致伤因素","C":"受伤部位","D":"伤情轻重","E":"发病原因"},"ans":"A"},{"no":211,"ch":7,"kp":76,"tp":"概念题","du":4,"mu":0,"stem":"下列属于闭合性创伤的是（ ）","opts":{"A":"刺伤","B":"擦伤","C":"挫伤","D":"裂伤","E":"火器伤"},"ans":"C"},{"no":212,"ch":7,"kp":77,"tp":"概念题","du":5,"mu":0,"stem":"易引起高钾血症和急性肾衰竭的创伤是（ ）","opts":{"A":"挫伤","B":"挤压伤","C":"扭伤","D":"裂伤","E":"火器伤"},"ans":"B"},{"no":213,"ch":7,"kp":79,"tp":"病例题","du":8,"mu":0,"stem":"按急救顺序，对机械性损伤患者最先采用的措施是：","opts":{"A":"重点检查","B":"包扎伤口","C":"抢救生命","D":"止血输血","E":"固定、搬运"},"ans":"C"},{"no":214,"ch":7,"kp":81,"tp":"最值题","du":10,"mu":0,"stem":"、5、清创术的最好时机是伤后：","opts":{"A":"6~8 小时内","B":"8~10 小时","C":"10~12 小时内","D":"12~16 小时内","E":"24 小时内"},"ans":"A"},{"no":215,"ch":7,"kp":78,"tp":"病例题","du":6,"mu":0,"stem":"对严重挤压伤患者，护理时除严密观察生命体征外，还应特别注意：","opts":{"A":"意识状态","B":"肢端温度","C":"局部疼痛情况","D":"尿量","E":"末梢循环情况"},"ans":"D"},{"no":216,"ch":7,"kp":80,"tp":"首选题","du":9,"mu":0,"stem":"开放性骨折伴动脉破裂出血且合并休克的伤员，现场急救应首先：","opts":{"A":"固定骨折","B":"止痛","C":"止血","D":"输液","E":"输血"},"ans":"C"},{"no":217,"ch":7,"kp":78,"tp":"最值题","du":7,"mu":0,"stem":"严重挤压伤后，最重要的护理诊断是","opts":{"A":"营养失调：低于机体需要量","B":"皮肤完整性受损","C":"潜在并发症：急性肾衰竭","D":"疼痛","E":"有感染的危险"},"ans":"C"},{"no":218,"ch":8,"kp":82,"tp":"病例题","du":0,"mu":0,"stem":"、7 岁小儿双下肢（包括臀部）和左上肢烧伤，其面积是：","opts":{"A":"55%","B":"50%","C":"46%","D":"41%","E":"37%"},"ans":"B"},{"no":219,"ch":8,"kp":82,"tp":"否定题","du":0,"mu":0,"stem":"男性，30 岁、体重 70Kg，烧伤后 4 小时送医院。右上肢水肿明显，剧烈疼痛，有较大 水泡；双下肢（不包括臀部）无水疱，皮肤焦黄色，触之不疼，如皮革样。该病人的烧伤深 度为：","opts":{"A":"右上肢浅Ⅱ度，双下肢Ⅲ度","B":"右上肢深Ⅱ度，双下肢Ⅲ度","C":"右上肢浅Ⅱ度 双下肢深Ⅱ度","D":"右上肢与双下肢均为深Ⅱ度","E":"右上肢Ⅲ双下肢深Ⅱ度"},"ans":"A"},{"no":220,"ch":8,"kp":82,"tp":"病例题","du":0,"mu":0,"stem":"男性，40 岁，开水烫伤左手和左下肢（不含臀部），左侧腹部亦有两手掌声大小烫伤 创面，局部有大小不等的水疱，创面水肿明显，剧痛。其面积和深度为","opts":{"A":"24%浅Ⅱ度","B":"24%深Ⅱ度","C":"25%浅Ⅱ度","D":"25%深Ⅱ度","E":"27%浅Ⅱ度"},"ans":"C"},{"no":221,"ch":8,"kp":82,"tp":"概念题","du":0,"mu":0,"stem":"烧伤是指","opts":{"A":"火焰烧伤","B":"沸水烫伤","C":"滚烫烫伤","D":"灼热金属烧伤","E":"火焰、热液、热空气、热金属等热力所引起"},"ans":"E"},{"no":222,"ch":8,"kp":83,"tp":"概念题","du":0,"mu":0,"stem":"烧伤病理：烧伤程度取决于","opts":{"A":"热源类型及受热时间","B":"热源温度及受伤部位","C":"受热时间及受伤面积","D":"热源温度及受热时间","E":"热源问题及受伤面积"},"ans":"D"},{"no":223,"ch":8,"kp":84,"tp":"病例题","du":0,"mu":0,"stem":"患儿男，4 岁。头面颈及双上臂烧伤，其烧伤面积为","opts":{"A":"17%","B":"19%","C":"21%","D":"23%","E":"24%"},"ans":"E"},{"no":224,"ch":8,"kp":84,"tp":"否定题","du":0,"mu":0,"stem":"患者男性，30 岁，烧伤头、面部、双下肢和双手，估计烧伤面积时，下列哪项不确切","opts":{"A":"头、面、颈部各为 3%","B":"双前臂为 6%","C":"躯干为 27%","D":"双手为 5%","E":"双大腿、双小腿为 33%"},"ans":"E"},{"no":225,"ch":8,"kp":84,"tp":"病例题","du":0,"mu":0,"stem":"患者，男性，35 岁。烧伤头、面部、双手、双足和小腿，估计烧伤面积为","opts":{"A":"25%","B":"28%","C":"31%","D":"34%","E":"55%"},"ans":"C"},{"no":226,"ch":8,"kp":82,"tp":"最值题","du":0,"mu":0,"stem":"烧伤深度的估计，最常采用","opts":{"A":"二度三分法","B":"三度法","C":"三度四分法","D":"四度法","E":"六度法"},"ans":"C"},{"no":227,"ch":8,"kp":82,"tp":"概念题","du":0,"mu":0,"stem":"深Ⅱ度烧伤局部损伤的深度达","opts":{"A":"真皮浅层，部分生发层健在","B":"表皮层，生发层健在","C":"真皮深层，有皮肤附件残留","D":"脂肪层","E":"脂肪下层"},"ans":"C"},{"no":228,"ch":8,"kp":82,"tp":"概念题","du":0,"mu":0,"stem":"深Ⅱ度烧伤的临床特点是","opts":{"A":"感觉过敏，无水泡","B":"剧痛、水泡饱满、基底鲜红","C":"痛觉迟钝，基底苍白，可见网状栓塞血管","D":"痛觉消失、创面蜡白，可见树枝状血管","E":"3-5 天愈合，不留瘢痕"},"ans":"C"},{"no":229,"ch":8,"kp":82,"tp":"概念题","du":0,"mu":0,"stem":"属于浅Ⅱ度烧伤的是","opts":{"A":"伤及表皮浅层","B":"有水疱","C":"创面无弹性","D":"3-7 天可愈合","E":"愈合后形成瘢痕"},"ans":"B"},{"no":230,"ch":8,"kp":82,"tp":"概念题","du":0,"mu":0,"stem":"浅Ⅱ度烧伤创面特点是","opts":{"A":"水疱基底苍白","B":"水疱基底潮红","C":"皮肤干燥、红斑","D":"创面焦黄失去弹性","E":"树枝状栓塞静脉"},"ans":"B"},{"no":231,"ch":8,"kp":84,"tp":"病例题","du":0,"mu":0,"stem":"男性，28 岁，被沸水烫伤，右手掌焦痂呈皮革样，不痛；面部红斑，表面干燥；左上 肢、颈部、胸腹部、双足和双小腿均为水泡，有剧痛。并发生低血容量性休克。估计该病人 Ⅱ°烧伤面积为","opts":{"A":"54%","B":"49%","C":"58%","D":"45%","E":"39%"},"ans":"D"},{"no":232,"ch":8,"kp":85,"tp":"最值题","du":0,"mu":0,"stem":"吸入性烧伤最危险的并发症是","opts":{"A":"感染","B":"窒息","C":"心衰","D":"败血症","E":"肺炎"},"ans":"B"},{"no":233,"ch":8,"kp":86,"tp":"病例题","du":0,"mu":0,"stem":"患者，男，22 岁。因火灾致面部烧伤入院。体检发现，病人声音嘶哑，口鼻处有黑色 分泌物，鼻毛烧焦。该患者目前最主要的危险是","opts":{"A":"呼吸衰竭","B":"肺部感染","C":"肺水肿","D":"窒息","E":"呼吸性碱中毒"},"ans":"D"},{"no":234,"ch":8,"kp":86,"tp":"病例题","du":0,"mu":0,"stem":"烧伤后 48 小时内患者最大的危险是","opts":{"A":"低血容量性休克","B":"ARDS","C":"感染","D":"营养失调","E":"全身炎症反应综合征"},"ans":"A"},{"no":235,"ch":8,"kp":87,"tp":"概念题","du":0,"mu":0,"stem":"烧伤后体液渗出的高峰期是","opts":{"A":"伤后 2-3 小时","B":"伤后 4-6 小时","C":"伤后 8 小时","D":"伤后 10-12 小时","E":"伤后 24 小时"},"ans":"C"},{"no":236,"ch":8,"kp":86,"tp":"最值题","du":0,"mu":0,"stem":"烧伤后引起休克的最主要原因是","opts":{"A":"创面剧烈疼痛","B":"精神刺激","C":"大量水分蒸发","D":"大量血浆自创面外渗和渗向组织间隙","E":"大量组织坏死分解产物吸收"},"ans":"D"},{"no":237,"ch":8,"kp":86,"tp":"病例题","du":0,"mu":0,"stem":"烧伤患者现场救治首要的是","opts":{"A":"脱离火源","B":"保护创面","C":"预防休克","D":"防止窒息","E":"防止外伤"},"ans":"A"},{"no":238,"ch":8,"kp":82,"tp":"概念题","du":0,"mu":0,"stem":"烧伤包扎疗法的缺点是","opts":{"A":"适用于小面积烧伤","B":"利于引流","C":"保护创面","D":"细菌容易生长繁殖","E":"肢体易固定于功能位"},"ans":"D"},{"no":239,"ch":8,"kp":82,"tp":"病例题","du":0,"mu":0,"stem":"适合包扎疗法的烧伤病人时","opts":{"A":"头部烧伤","B":"颈部烧伤","C":"躯干大面积烧伤","D":"四肢烧伤","E":"会阴部烧伤"},"ans":"D"},{"no":240,"ch":8,"kp":88,"tp":"病例题","du":0,"mu":0,"stem":"患者，女，35 岁。双手深Ⅱ度烧伤康复期。护士指导其双手平时正确的放置位置是","opts":{"A":"握拳位","B":"半握拳位","C":"伸直位","D":"半伸直位","E":"双手互握"},"ans":"B"},{"no":241,"ch":8,"kp":89,"tp":"否定题","du":0,"mu":0,"stem":"关于暴露疗法的护理要点，错误的叙述是","opts":{"A":"随时用无菌敷料吸净创面渗液","B":"适当约束肢体","C":"焦痂用 75%酒精涂擦","D":"观察肢体远端血运","E":"创面不应覆盖任何敷料"},"ans":"C"},{"no":242,"ch":8,"kp":82,"tp":"概念题","du":0,"mu":0,"stem":"烧伤创面包扎疗法，应立即改为暴露疗法的情况是","opts":{"A":"敷料湿透","B":"病人发热","C":"创面疼痛","D":"敷料渗液呈绿色","E":"血检白细胞增高"},"ans":"D"},{"no":243,"ch":8,"kp":82,"tp":"概念题","du":0,"mu":0,"stem":"暴露疗法护理的重点是","opts":{"A":"保持创面干燥,促使痂皮形成","B":"定时局部消毒","C":"全身使用抗生素","D":"定期留渗液作细菌培养","E":"创面上无覆盖物"},"ans":"A"},{"no":244,"ch":8,"kp":82,"tp":"病例题","du":0,"mu":0,"stem":"烧伤病人的室内温度是","opts":{"A":"26-28℃","B":"28-30℃","C":"28-32℃","D":"24-26℃","E":"22-24℃"},"ans":"C"},{"no":245,"ch":8,"kp":90,"tp":"概念题","du":0,"mu":0,"stem":"控制烧伤感染的关键措施是","opts":{"A":"及时、正确使用有效抗生素","B":"正确处理创面","C":"及时补充有效循环血量","D":"密切观察病情变化","E":"维持室内适当的温度和湿度"},"ans":"B"},{"no":246,"ch":9,"kp":91,"tp":"概念题","du":0,"mu":0,"stem":"属于良性肿瘤病理特点的是","opts":{"A":"可发生转移","B":"细胞分化低","C":"细胞分化成熟","D":"无包膜","E":"浸润性生长"},"ans":"C"},{"no":247,"ch":9,"kp":91,"tp":"否定题","du":0,"mu":0,"stem":"不属于恶性肿瘤的特点的是","opts":{"A":"易复发","B":"边界不清","C":"膨胀性生长","D":"发生转移","E":"细胞分化不成熟"},"ans":"C"},{"no":248,"ch":9,"kp":91,"tp":"概念题","du":0,"mu":0,"stem":"下列哪种肿瘤属于交界性肿瘤","opts":{"A":"乳腺纤维腺瘤","B":"腮腺混合瘤","C":"黑色素瘤","D":"骨肉瘤","E":"脂肪瘤"},"ans":"B"},{"no":249,"ch":9,"kp":91,"tp":"概念题","du":0,"mu":0,"stem":"恶性肿瘤 TNM 分期法中 M 表示","opts":{"A":"原发肿瘤","B":"恶性程度","C":"远处转移","D":"区域淋巴结","E":"预后情况"},"ans":"C"},{"no":250,"ch":9,"kp":92,"tp":"概念题","du":0,"mu":0,"stem":"以下哪项是肿瘤发生的内在因素","opts":{"A":"化学因素","B":"物理因素","C":"生物学因素","D":"长期慢性刺激","E":"遗传因素"},"ans":"E"},{"no":251,"ch":9,"kp":93,"tp":"概念题","du":0,"mu":0,"stem":"EB 病毒反复感染易引起","opts":{"A":"肝癌","B":"鼻咽癌","C":"胃癌","D":"大肠癌","E":"前列腺癌"},"ans":"B"},{"no":252,"ch":9,"kp":91,"tp":"最值题","du":0,"mu":0,"stem":"恶性肿瘤最早出现的症状是","opts":{"A":"疼痛","B":"肿块","C":"出血","D":"溃疡","E":"梗阻"},"ans":"B"},{"no":253,"ch":9,"kp":94,"tp":"概念题","du":0,"mu":0,"stem":"通过甲胎球蛋白测定可确诊的是","opts":{"A":"原发性肝癌","B":"继发性肝癌","C":"结肠癌","D":"骨肿瘤","E":"前列腺癌"},"ans":"A"},{"no":254,"ch":9,"kp":95,"tp":"概念题","du":0,"mu":0,"stem":"肿瘤定性诊断的检查是","opts":{"A":"内镜检查","B":"磁共振","C":"B 型超声","D":"放射性同位素","E":"病理检查"},"ans":"E"},{"no":255,"ch":9,"kp":91,"tp":"概念题","du":0,"mu":0,"stem":"属于肿瘤二级预防的是( )","opts":{"A":"教育高发区和高危人群定期体检","B":"控制环境污染","C":"防止日光暴晒","D":"戒烟","E":"不食霉变食物"},"ans":"A"},{"no":256,"ch":9,"kp":91,"tp":"最值题","du":0,"mu":0,"stem":"恶性肿瘤最佳治疗措施是","opts":{"A":"手术","B":"化疗","C":"放疗","D":"以手术为主的综合治疗","E":"中医药治疗"},"ans":"D"},{"no":257,"ch":9,"kp":96,"tp":"概念题","du":0,"mu":0,"stem":"对放射线高度敏感的肿瘤是","opts":{"A":"鼻咽癌","B":"肺癌","C":"乳癌","D":"霍奇金病(淋巴瘤)","E":"宫颈癌"},"ans":"D"},{"no":258,"ch":9,"kp":96,"tp":"概念题","du":0,"mu":0,"stem":"对放射线中度敏感的肿瘤是","opts":{"A":"骨肉瘤","B":"肺癌","C":"卵巢癌","D":"胃肠道腺癌","E":"多发性骨髓瘤"},"ans":"B"},{"no":259,"ch":9,"kp":97,"tp":"概念题","du":0,"mu":0,"stem":"抗代谢类抗癌药","opts":{"A":"氮芥","B":"5-氟脲嘧啶","C":"丝裂霉素","D":"长春新碱","E":"卡铂"},"ans":"B"},{"no":260,"ch":9,"kp":97,"tp":"概念题","du":0,"mu":0,"stem":"抗生素类抗癌药","opts":{"A":"氮芥","B":"5-氟脲嘧啶","C":"丝裂霉素","D":"长春新碱","E":"卡铂"},"ans":"C"},{"no":261,"ch":9,"kp":97,"tp":"概念题","du":0,"mu":0,"stem":"生物碱类抗癌药","opts":{"A":"氮芥","B":"5-氟脲嘧啶","C":"丝裂霉素","D":"长春新碱","E":"卡铂"},"ans":"D"},{"no":262,"ch":9,"kp":98,"tp":"否定题","du":0,"mu":0,"stem":"有关放疗区域皮肤的护理，不正确的是","opts":{"A":"保持清洁干燥","B":"每日用肥皂水清洗","C":"避免摩擦","D":"避免日光照射","E":"不可热敷"},"ans":"B"},{"no":263,"ch":9,"kp":99,"tp":"病例题","du":0,"mu":0,"stem":"李某，女，38 岁。急性粒细胞性白血病，行静脉注射化疗药物后，立即出现注射部位 疼痛、肿胀。护士应考虑","opts":{"A":"化疗药物反应","B":"化疗药液漏出血管外","C":"高渗性药液刺激血管壁所致","D":"化疗药物过敏","E":"血栓性静脉炎"},"ans":"B"},{"no":264,"ch":9,"kp":100,"tp":"病例题","du":0,"mu":0,"stem":"对化疗患者实行保护性隔离，主要为了预防","opts":{"A":"消化道反应","B":"口腔溃疡","C":"腹泻","D":"感染","E":"心、肺、肾损害"},"ans":"D"},{"no":265,"ch":9,"kp":101,"tp":"病例题","du":0,"mu":0,"stem":"肿瘤患者化疗或放疗期间，最主要的观察项目是","opts":{"A":"脱发程度","B":"食欲不振","C":"皮肤损害","D":"血常规检查","E":"恶心呕吐"},"ans":"D"},{"no":266,"ch":9,"kp":99,"tp":"概念题","du":0,"mu":0,"stem":"应停用化疗药的指标是","opts":{"A":"WBC3×10 9/L，血小板 80×10 9/L","B":"WBC4×10 9/L，血小板 90×10 9/L","C":"WBC4×10 9/L，血小板 100×10 9/L","D":"WBC5×10 9/L，血小板 90×10 9/L","E":"WBC5×10 9/L，血小板 100×10 9/L"},"ans":"A"},{"no":267,"ch":9,"kp":92,"tp":"病例题","du":0,"mu":0,"stem":"男性，40 岁，因肝区疼痛，怀疑肝癌入院，因过度焦虑和恐惧，病人表现出坐立不安、 消沉、对护理不合作，以下哪项诊断正确","opts":{"A":"疼痛与组织损伤有关","B":"悲哀与丧失工作能力有关","C":"绝望与自我形象损伤有关","D":"焦虑与感受死亡的威胁有关","E":"孤独与住院环境陌生有关"},"ans":"D"},{"no":268,"ch":9,"kp":102,"tp":"否定题","du":0,"mu":0,"stem":"男性，67 岁，因黄疸、腹痛 43 天入院。病人自述 40 余天来，皮肤发黄，后又腹痛持 续，牵扯腰背，不敢平卧，夜间不能入睡，痛苦难忍。医疗诊断：胰头癌(晚期)。查体：病 人消瘦，体重 45kg，面容憔悴，精神萎靡，表情痛苦，皮肤粘膜黄染，取坐位，弯腰弓背。 目前该病人最突出的一条护理诊断是","opts":{"A":"疼痛","B":"营养失调：低于机体需要量","C":"活动无耐力","D":"恐惧","E":"焦虑"},"ans":"A"},{"no":269,"ch":10,"kp":103,"tp":"概念题","du":0,"mu":0,"stem":"正常成人颅内压的范围是","opts":{"A":"50～100mmH2O","B":"70～200mmH2O","C":"100～200mmH2O","D":"7O～180mmH2O","E":"20～30mmH2O"},"ans":"B"},{"no":270,"ch":10,"kp":103,"tp":"概念题","du":0,"mu":0,"stem":"颅内压增高使颅内压的调节主要通过（）","opts":{"A":"脑组织从高压区向低压区部分移位","B":"脑静脉血被排挤到颅腔外","C":"颅腔内脑脊液量的减少","D":"脑血管的自动调节","E":"脑组织被压缩"},"ans":"C"},{"no":271,"ch":10,"kp":103,"tp":"概念题","du":0,"mu":0,"stem":"颅内压增高的“三主症”是 （）","opts":{"A":"偏瘫、偏盲、偏身感觉缺损","B":"头痛、呕吐、偏瘫","C":"头痛、抽搐、偏瘫","D":"头痛、呕吐、血压增高","E":"头痛、呕吐、视神经乳头水肿"},"ans":"E"},{"no":272,"ch":10,"kp":103,"tp":"否定题","du":0,"mu":0,"stem":"颅内压增高的原因不包括（）。","opts":{"A":"颅内占位性病变","B":"脑体积增加","C":"严重休克","D":"颅腔狭小","E":"脑脊液分泌和吸收失调"},"ans":"C"},{"no":273,"ch":10,"kp":103,"tp":"病例题","du":0,"mu":0,"stem":"急性颅内压增高病人典型的生命体征表现是","opts":{"A":"脉快，呼吸急促","B":"脉快，血压降低","C":"脉快，血压高","D":"脉慢，呼吸慢，血压高","E":"脉慢，血压低"},"ans":"D"},{"no":274,"ch":10,"kp":103,"tp":"最值题","du":0,"mu":0,"stem":"颅内压高导致的头痛最典型特征：","opts":{"A":"清晨醒来发作较多","B":"与颅内高压不成正比","C":"与病灶部位不完全一致","D":"咳嗽喷嚏时较重","E":"儿童往往不明显"},"ans":"D"},{"no":275,"ch":10,"kp":104,"tp":"病例题","du":0,"mu":0,"stem":"男性，65 岁。有高血压病史 22 年，突然出现剧烈头痛、呕吐，左侧上下肢瘫痪，随 即意识丧失，右侧瞳孔散大，对光反应消失，睑下垂，血压 187．5／120mmHg，呼吸忽快 忽慢。病人可能出现了","opts":{"A":"左侧颞叶疝","B":"大脑镰下疝","C":"枕骨大孔疝","D":"高血压危象","E":"右侧颞叶疝"},"ans":"E"},{"no":276,"ch":10,"kp":104,"tp":"病例题","du":0,"mu":0,"stem":"女性，68 岁，因颅内压增高，头痛逐渐加重，行腰椎穿刺脑脊液检查后突然呼吸停止， 双侧瞳孔直径 2mm，以后逐渐散大，血压下降，该病人最可能出现了","opts":{"A":"小脑幕切迹疝","B":"枕骨大孔疝","C":"大脑镰下疝","D":"脑干缺血","E":"脑血管意外"},"ans":"B"},{"no":277,"ch":10,"kp":105,"tp":"否定题","du":0,"mu":0,"stem":"女性，43 岁，被汽车撞倒，头部受伤，唤之睁眼，回答问题错误，检查时躲避刺痛， 其格拉斯哥昏迷评分为","opts":{"A":"15 分","B":"12 分","C":"11 分","D":"8 分","E":"5"},"ans":"C"},{"no":278,"ch":10,"kp":106,"tp":"病例题","du":0,"mu":0,"stem":"患者，男。40 岁。肿瘤手术后留置脑室引流管。正常的情况下每日引流量不超过于","opts":{"A":"200ml","B":"400ml","C":"300ml","D":"600ml","E":"500ml"},"ans":"E"},{"no":279,"ch":10,"kp":107,"tp":"否定题","du":0,"mu":0,"stem":"有脑疝现象禁忌做:","opts":{"A":"腰穿","B":"冬眠","C":"脱水","D":"抗感染","E":"补液"},"ans":"A"},{"no":280,"ch":10,"kp":108,"tp":"概念题","du":0,"mu":0,"stem":"、2、临床上应用 20％甘露醇降低颅内压，正确的输液方法是 （）","opts":{"A":"快速静推","B":"缓慢静滴，防止高渗液产生静脉炎","C":"1—2h 滴完 250ml","D":"15—30min 内滴完 250ml","E":"输液速度控制在 60-80 滴／min"},"ans":"D"},{"no":281,"ch":10,"kp":108,"tp":"概念题","du":0,"mu":0,"stem":"通过改善毛细血管通透性降低颅内压的治疗方法是","opts":{"A":"脱水治疗","B":"过度换气","C":"激素治疗","D":"冬眠低温治疗","E":"脑室穿刺外引流术"},"ans":"C"},{"no":282,"ch":10,"kp":104,"tp":"概念题","du":0,"mu":0,"stem":"急性小脑幕切迹疝瞳孔散大的机制是 （）","opts":{"A":"动眼神经核受损","B":"视神经受损","C":"动眼神经受压迫","D":"交感神经受刺激","E":"脑干受压迫"},"ans":"C"},{"no":283,"ch":10,"kp":109,"tp":"否定题","du":0,"mu":0,"stem":"脑疝急救错误的是：","opts":{"A":"补足吸氧","B":"腰穿放脑脊液尽快降低颅内压","C":"迅速查明病因","D":"快速静滴甘露醇","E":"静注地塞米松 10mg"},"ans":"B"},{"no":284,"ch":10,"kp":104,"tp":"概念题","du":0,"mu":0,"stem":"枕骨大孔疝不同于小脑幕切迹疝的临床表现是","opts":{"A":"头痛剧烈","B":"呕吐频繁","C":"意识障碍","D":"呼吸骤停出现早","E":"血压升高，脉缓有力"},"ans":"D"},{"no":285,"ch":10,"kp":103,"tp":"否定题","du":0,"mu":0,"stem":"颅内压增高病人头痛适当应用止痛剂，禁用（）","opts":{"A":"吗啡、哌替啶","B":"鲁米那","C":"强痛定","D":"氨酚待因片","E":"去痛片"},"ans":"A"},{"no":286,"ch":10,"kp":110,"tp":"概念题","du":11,"mu":0,"stem":"处理头部裂伤时，创面清创时间应争取在","opts":{"A":"2～6h 内","B":"6～12h 内","C":"12～24h 内","D":"24～48h 内","E":"72h 内"},"ans":"B"},{"no":287,"ch":10,"kp":108,"tp":"概念题","du":12,"mu":0,"stem":"临床上用 20%甘露醇降低颅内压正确的使用方法是","opts":{"A":"快速静推","B":"缓慢静滴，防止高渗溶液产生静脉炎","C":"1～2h 内静滴完 250ml","D":"15～30min 内静滴完 250ml","E":"输液速度控制在 60～80 滴/min"},"ans":"D"},{"no":288,"ch":10,"kp":108,"tp":"概念题","du":13,"mu":0,"stem":"治疗大帽状腱膜下血肿的方法是：","opts":{"A":"待其自行吸收","B":"用止血药，加压包扎","C":"穿刺抽血，防止感染","D":"切开引流，防止感染","E":"穿刺抽血后加压包扎"},"ans":"E"},{"no":289,"ch":10,"kp":111,"tp":"最值题","du":14,"mu":0,"stem":"颅前窝骨折最易损伤的神经是","opts":{"A":"嗅神经","B":"动眼神经","C":"听神经","D":"面神经","E":"滑车神经"},"ans":"A"},{"no":290,"ch":10,"kp":112,"tp":"病例题","du":15,"mu":0,"stem":"颅内高压病人入院后的一般处理措施中应排除：","opts":{"A":"头痛、烦躁者用镇静止痛药物","B":"抽搐者应用抗癫痫药物","C":"呕吐频繁者暂时禁食","D":"昏迷、痰多者行气管切开","E":"便秘者用肥皂水高压灌肠"},"ans":"E"},{"no":291,"ch":10,"kp":104,"tp":"病例题","du":16,"mu":0,"stem":"一位病人被医师诊断为小脑幕切疝，可能不会出现下列哪种表现：","opts":{"A":"头痛，呕吐并有烦躁","B":"颈项强直，生命体征紊乱，没有瞳孔改变而出现呼吸骤停","C":"有进行性意识障碍","D":"由一侧瞳孔散大发展到双侧瞳孔散大","E":"对侧肢体运动障碍"},"ans":"B"},{"no":292,"ch":10,"kp":104,"tp":"否定题","du":17,"mu":0,"stem":"一位病人突然出现颅内压增高，下列那种处理措施不妥：","opts":{"A":"呼吸不畅可行气管切开","B":"应用脱水剂","C":"脑水肿明显者可用较大剂量激素治疗","D":"症状明显者可行腰椎穿刺放液减压","E":"限制液体入量"},"ans":"D"},{"no":293,"ch":10,"kp":113,"tp":"否定题","du":18,"mu":0,"stem":"颅脑损伤病人伴有脑脊液耳漏者的处理哪项不正确：","opts":{"A":"应用抗生素","B":"禁止作腰穿","C":"可用无菌棉球填塞堵漏","D":"禁止冲洗","E":"手术修补"},"ans":"C"},{"no":294,"ch":10,"kp":113,"tp":"病例题","du":19,"mu":0,"stem":"有一颅脑损伤病人，受伤后昏迷 20min 后清醒，6h 后又发现昏迷，左侧瞳孔散大，右 侧肢体活动障碍可诊断为","opts":{"A":"脑挫裂伤","B":"右侧硬膜外血肿","C":"脑内血肿","D":"左侧硬膜外血肿","E":"脑震荡"},"ans":"D"},{"no":295,"ch":10,"kp":105,"tp":"否定题","du":20,"mu":0,"stem":"颅脑损伤病人唤之睁眼、回答问题错误、刺痛躲避，其格拉斯哥评分是","opts":{"A":"15 分","B":"13 分","C":"11 分","D":"9 分","E":"8 分"},"ans":"C"},{"no":296,"ch":10,"kp":108,"tp":"否定题","du":0,"mu":0,"stem":"头皮损伤皮下血肿的特点哪项不对 ()","opts":{"A":"血肿小","B":"血肿局限","C":"疼痛明显","D":"血肿张力高","E":"血肿中心硬，周边软"},"ans":"E"},{"no":297,"ch":10,"kp":114,"tp":"概念题","du":0,"mu":0,"stem":"头部外伤后，扪触到头皮下波动是（）","opts":{"A":"皮下血肿","B":"帽状腱膜下血肿","C":"骨膜下血肿皮","D":"皮下积液","E":"皮下积脓"},"ans":"B"},{"no":298,"ch":10,"kp":114,"tp":"病例题","du":0,"mu":0,"stem":"患者男性 18 岁，头部受到钝器打击，整个头皮形成血肿，触之较硬，有明显波动，诊 断为：","opts":{"A":"皮下血肿","B":"骨膜下血肿","C":"硬脑膜下血肿","D":"帽状腱膜下血肿","E":"硬脑膜外血肿"},"ans":"D"},{"no":299,"ch":10,"kp":115,"tp":"概念题","du":0,"mu":0,"stem":"血肿局限于某一颅骨，以骨缝为界且有波动感的是","opts":{"A":"皮下血肿","B":"帽状腱膜下血肿","C":"骨膜下血肿","D":"硬膜外血肿","E":"硬膜下血肿"},"ans":"C"},{"no":300,"ch":10,"kp":108,"tp":"概念题","du":0,"mu":0,"stem":"较大的头皮血肿的治疗措施是（）","opts":{"A":"热敷","B":"加压包扎","C":"冷敷","D":"穿刺抽出积血后加压包扎","E":"清创缝合"},"ans":"D"},{"no":301,"ch":10,"kp":113,"tp":"否定题","du":0,"mu":0,"stem":"头皮裂伤，下列处理哪项错误","opts":{"A":"尽早清创","B":"应用抗生素","C":"应用破伤风抗毒素 TAT","D":"清创争取在 6-8 小时内完成","E":"超过 24 小时的创口绝不能一期缝合"},"ans":"E"},{"no":302,"ch":10,"kp":108,"tp":"概念题","du":0,"mu":0,"stem":"哪种头皮损伤，常伴有休克和颈椎脱位（）","opts":{"A":"头皮裂伤","B":"头皮下血肿","C":"帽状腱膜下血肿","D":"骨膜下血肿","E":"头皮撕脱伤"},"ans":"E"},{"no":303,"ch":10,"kp":108,"tp":"最值题","du":0,"mu":0,"stem":"最严重的头皮损伤是","opts":{"A":"头皮裂伤","B":"头皮挫伤","C":"头皮下血肿","D":"头皮撕脱伤","E":"骨膜下血肿"},"ans":"D"},{"no":304,"ch":10,"kp":109,"tp":"否定题","du":0,"mu":0,"stem":"关于头皮撕脱伤急救的叙述，不正确的是","opts":{"A":"撕脱部位加压包扎止血","B":"将撕脱的头皮浸泡在 75%乙醇中消毒","C":"保护创面，避免污染","D":"严密观察休克征象","E":"迅速送往医院进行救治"},"ans":"B"},{"no":305,"ch":10,"kp":104,"tp":"概念题","du":0,"mu":0,"stem":"颅骨线状骨折的临床意义（）","opts":{"A":"确定颅内是否出血","B":"确定颅脑外伤的程度","C":"确定是否需要开颅手术","D":"确定着力部位和脑膜血管的关系，以观察血肿发生的可能性","E":"确定预后好坏"},"ans":"D"},{"no":306,"ch":10,"kp":104,"tp":"最值题","du":0,"mu":0,"stem":"判断颅底骨折最有价值的临床表现是","opts":{"A":"眼睑淤血","B":"球结膜下出血","C":"鼻孔流血","D":"脑脊液漏","E":"严重头痛"},"ans":"D"},{"no":307,"ch":10,"kp":104,"tp":"病例题","du":0,"mu":0,"stem":"头外伤病人出现“熊猫眼”、嗅觉障碍、脑脊液鼻漏，可能发生了（）","opts":{"A":"颅前窝骨折","B":"颅中窝骨折","C":"颅后窝骨折","D":"颅前、中、后窝均骨折","E":"以上都不是"},"ans":"A"},{"no":308,"ch":10,"kp":104,"tp":"概念题","du":0,"mu":0,"stem":"颅底骨折诊断主要依据（）","opts":{"A":"外伤病史","B":"X 光片","C":"B 超","D":"临床表现","E":"局部触及骨折音"},"ans":"D"},{"no":309,"ch":10,"kp":111,"tp":"否定题","du":0,"mu":0,"stem":"男，30 岁.因汽车撞伤头部发生颅前窝骨折.其护理下列哪一项错误（）","opts":{"A":"床头抬高 15°～20°","B":"抗生素溶液冲洗鼻腔","C":"禁忌堵塞鼻腔","D":"禁止腰椎穿刺","E":"枕部垫无菌巾"},"ans":"B"},{"no":310,"ch":10,"kp":113,"tp":"概念题","du":0,"mu":0,"stem":"颅中窝骨折出现脑脊液耳漏的处理原则是","opts":{"A":"卧床休息，头低位","B":"使用脱水剂减少脑脊液外漏","C":"给予镇静止痛药","D":"用棉球堵塞外耳道减少脑脊液外漏","E":"用生理盐水棉球清洁外耳道"},"ans":"E"},{"no":311,"ch":10,"kp":113,"tp":"否定题","du":0,"mu":0,"stem":"颅中窝骨折脑脊液耳漏时，禁忌外耳道冲洗和堵塞的目的是","opts":{"A":"预防颅内血肿","B":"降低颅内压力","C":"避免脑疝形成","D":"减少脑脊液外漏","E":"预防颅内感染"},"ans":"E"},{"no":312,"ch":10,"kp":104,"tp":"否定题","du":0,"mu":0,"stem":"下列不符合脑震荡临床表现的是","opts":{"A":"逆行性遗忘","B":"颅内压增高","C":"意识障碍不超过 30 分钟","D":"神经系统检查无异常","E":"脑脊液检查无异常"},"ans":"B"},{"no":313,"ch":10,"kp":116,"tp":"概念题","du":0,"mu":0,"stem":"软脑膜、血管及脑组织同时破裂，伴外伤性蛛网膜下腔出血，为","opts":{"A":"脑裂伤","B":"脑挫伤","C":"脑震荡","D":"急性硬脑膜下血肿","E":"急性硬脑膜外血肿"},"ans":"A"},{"no":314,"ch":10,"kp":110,"tp":"概念题","du":11,"mu":0,"stem":"处理头部裂伤时，创面清创时间应争取在","opts":{"A":"2～6h 内","B":"6～12h 内","C":"12～24h 内","D":"24～48h 内","E":"72h 内"},"ans":"B"},{"no":315,"ch":10,"kp":108,"tp":"概念题","du":12,"mu":0,"stem":"临床上用 20%甘露醇降低颅内压正确的使用方法是","opts":{"A":"快速静推","B":"缓慢静滴，防止高渗溶液产生静脉炎","C":"1～2h 内静滴完 250ml","D":"15～30min 内静滴完 250ml","E":"输液速度控制在 60～80 滴/min"},"ans":"D"},{"no":316,"ch":10,"kp":108,"tp":"概念题","du":13,"mu":0,"stem":"治疗大帽状腱膜下血肿的方法是：","opts":{"A":"待其自行吸收","B":"用止血药，加压包扎","C":"穿刺抽血，防止感染","D":"切开引流，防止感染","E":"穿刺抽血后加压包扎"},"ans":"E"},{"no":317,"ch":10,"kp":111,"tp":"最值题","du":14,"mu":0,"stem":"颅前窝骨折最易损伤的神经是","opts":{"A":"嗅神经","B":"动眼神经","C":"听神经","D":"面神经","E":"滑车神经"},"ans":"A"},{"no":318,"ch":10,"kp":112,"tp":"病例题","du":15,"mu":0,"stem":"颅内高压病人入院后的一般处理措施中应排除：","opts":{"A":"头痛、烦躁者用镇静止痛药物","B":"抽搐者应用抗癫痫药物","C":"呕吐频繁者暂时禁食","D":"昏迷、痰多者行气管切开","E":"便秘者用肥皂水高压灌肠"},"ans":"E"},{"no":319,"ch":10,"kp":104,"tp":"病例题","du":16,"mu":0,"stem":"一位病人被医师诊断为小脑幕切疝，可能不会出现下列哪种表现：","opts":{"A":"头痛，呕吐并有烦躁","B":"颈项强直，生命体征紊乱，没有瞳孔改变而出现呼吸骤停","C":"有进行性意识障碍","D":"由一侧瞳孔散大发展到双侧瞳孔散大","E":"对侧肢体运动障碍"},"ans":"B"},{"no":320,"ch":10,"kp":104,"tp":"否定题","du":17,"mu":0,"stem":"一位病人突然出现颅内压增高，下列那种处理措施不妥：","opts":{"A":"呼吸不畅可行气管切开","B":"应用脱水剂","C":"脑水肿明显者可用较大剂量激素治疗","D":"症状明显者可行腰椎穿刺放液减压","E":"限制液体入量"},"ans":"D"},{"no":321,"ch":10,"kp":113,"tp":"否定题","du":18,"mu":0,"stem":"颅脑损伤病人伴有脑脊液耳漏者的处理哪项不正确：","opts":{"A":"应用抗生素","B":"禁止作腰穿","C":"可用无菌棉球填塞堵漏","D":"禁止冲洗","E":"手术修补"},"ans":"C"},{"no":322,"ch":10,"kp":113,"tp":"病例题","du":19,"mu":0,"stem":"有一颅脑损伤病人，受伤后昏迷 20min 后清醒，6h 后又发现昏迷，左侧瞳孔散大，右 侧肢体活动障碍可诊断为","opts":{"A":"脑挫裂伤","B":"右侧硬膜外血肿","C":"脑内血肿","D":"左侧硬膜外血肿","E":"脑震荡"},"ans":"D"},{"no":323,"ch":10,"kp":105,"tp":"否定题","du":20,"mu":0,"stem":"颅脑损伤病人唤之睁眼、回答问题错误、刺痛躲避，其格拉斯哥评分是","opts":{"A":"15 分","B":"13 分","C":"11 分","D":"9 分","E":"8 分"},"ans":"C"},{"no":324,"ch":10,"kp":117,"tp":"概念题","du":0,"mu":0,"stem":"医嘱给予 20%甘露醇 250ml 静脉滴注，每分钟至少需要滴入：","opts":{"A":"60 滴","B":"80 滴","C":"100 滴","D":"125 滴","E":"150 滴"},"ans":"D"},{"no":325,"ch":11,"kp":118,"tp":"概念题","du":0,"mu":0,"stem":"甲状腺术后喉上神经外支损伤可出现（）","opts":{"A":"呼吸困难","B":"误咽","C":"音调降低","D":"声音嘶哑","E":"失音"},"ans":"C"},{"no":326,"ch":11,"kp":118,"tp":"病例题","du":0,"mu":0,"stem":"女性，30 岁，甲状腺手术后声音嘶哑，是下列哪项损伤引起（）","opts":{"A":"喉上神经损伤","B":"喉返神经损伤","C":"甲状旁腺误切","D":"气管误伤","E":"甲状腺切除过多"},"ans":"B"},{"no":327,"ch":11,"kp":119,"tp":"病例题","du":0,"mu":0,"stem":"女，35 岁.因甲状腺功能亢进症行甲状腺大部切除术.术后流汁时，出现误咽、呛咳，可能是术中损伤了（）","opts":{"A":"喉上神经内侧支","B":"喉上神经外侧支","C":"单侧喉返神经","D":"双侧喉返神经"},"ans":"A"},{"no":328,"ch":11,"kp":118,"tp":"概念题","du":0,"mu":0,"stem":"喉上神经内支损伤的临床表现为","opts":{"A":"饮水呛咳","B":"音调降低","C":"声音嘶哑","D":"吞咽困难","E":"呼吸困难"},"ans":"A"},{"no":329,"ch":11,"kp":120,"tp":"概念题","du":0,"mu":0,"stem":"基础代谢率 BMR 的计算公式为（）","opts":{"A":"BMR=脉率+舒张压-111","B":"BMR=脉率+收缩压-111","C":"BMR=脉率+脉压-111","D":"BMR=脉率+脉压","E":"BMR=脉率+收缩压"},"ans":"C"},{"no":330,"ch":11,"kp":120,"tp":"病例题","du":0,"mu":0,"stem":"女性，35 岁，原发性甲状腺功能亢进。入院后在清晨起床前测得脉率110 次／分钟， 血压 140／80mmHg，拟在服用复方碘化钾溶液等术前准备后择期行甲状腺大部分切除术。 按简便公式计算，该病人的基础代谢串(BMR)为（）","opts":{"A":"50％","B":"59％","C":"109％","D":"139％","E":"170％"},"ans":"B"},{"no":331,"ch":11,"kp":120,"tp":"概念题","du":0,"mu":0,"stem":"术前服用碘剂的作用是（）：","opts":{"A":"抑制甲状腺合成","B":"对抗甲状腺素作用","C":"促进甲状腺素合成","D":"抑制甲状腺素释放","E":"减少促甲状腺激素分泌"},"ans":"D"},{"no":332,"ch":11,"kp":119,"tp":"病例题","du":0,"mu":0,"stem":"患者甲状腺功能亢进症术后出血，使颈部迅速肿大，呼吸困难.此时应（）","opts":{"A":"立即吸氧，立即拆线止血","B":"立即拆线，消除血肿.止血","C":"立即颈部置冰袋，止血","D":"立即口服复方碘剂 1～2ml","E":"立即应用呼吸兴奋剂，止血"},"ans":"B"},{"no":333,"ch":11,"kp":119,"tp":"最值题","du":0,"mu":0,"stem":"甲状腺功能亢进症术后最危急的合并症是（）","opts":{"A":"术后呼吸困难和窒息","B":"甲状旁腺损伤","C":"喉返神经损伤","D":"喉上神经损伤","E":"甲状腺危象"},"ans":"A"},{"no":334,"ch":12,"kp":121,"tp":"最值题","du":0,"mu":0,"stem":"胸部损伤中,发生率最高的是","opts":{"A":"气胸","B":"血胸","C":"血气胸","D":"肋骨骨折","E":"胸腹联合伤"},"ans":"D"},{"no":335,"ch":12,"kp":122,"tp":"最值题","du":0,"mu":0,"stem":"肋骨骨折最易发生在","opts":{"A":"第 1-2 肋","B":"第 2-3 肋","C":"第 4-7 肋","D":"第 8-10 肋","E":"第 11-12 肋"},"ans":"C"},{"no":336,"ch":12,"kp":123,"tp":"概念题","du":0,"mu":0,"stem":"反常呼吸运动常见于","opts":{"A":"开放性气胸","B":"闭合性气胸","C":"损伤性气胸","D":"张力性气胸","E":"多根多处肋骨骨折"},"ans":"E"},{"no":337,"ch":12,"kp":122,"tp":"否定题","du":0,"mu":0,"stem":"不属于多根多处肋骨骨折的病理生理改变的是","opts":{"A":"反常呼吸运动","B":"纵膈扑动","C":"胸膜腔负压消失","D":"回心血量下降","E":"缺氧、二氧化碳潴留"},"ans":"C"},{"no":338,"ch":12,"kp":122,"tp":"最值题","du":0,"mu":0,"stem":"闭合性单处肋骨骨折最明显的症状是","opts":{"A":"呼吸改变","B":"局部疼痛","C":"排痰困难","D":"休克","E":"发热"},"ans":"B"},{"no":339,"ch":12,"kp":124,"tp":"最值题","du":0,"mu":0,"stem":"判断肋骨骨折，胸部检查最可靠的依据是","opts":{"A":"局部肿胀","B":"皮下瘀斑","C":"皮下气肿","D":"胸式呼吸消失","E":"直接和间接压痛"},"ans":"E"},{"no":340,"ch":12,"kp":124,"tp":"最值题","du":0,"mu":0,"stem":"对诊断肋骨骨折最有意义的检查是","opts":{"A":"受伤史","B":"X 线检查","C":"血气分析","D":"局部压痛","E":"合并皮下气肿"},"ans":"B"},{"no":341,"ch":12,"kp":122,"tp":"概念题","du":0,"mu":0,"stem":"闭合性单处肋骨骨折的处理重点是","opts":{"A":"骨折对线","B":"骨折对位","C":"应用抗生素","D":"功能锻炼","E":"胸廊固定"},"ans":"E"},{"no":342,"ch":12,"kp":122,"tp":"概念题","du":0,"mu":0,"stem":"多根肋骨多处骨折发生胸壁软化后，急救方法是","opts":{"A":"止痛","B":"吸氧","C":"肋骨牵引固定","D":"应用胸腔闭式引流","E":"加压包扎固定胸壁"},"ans":"E"},{"no":343,"ch":12,"kp":122,"tp":"概念题","du":0,"mu":0,"stem":"闭合性气胸气管移向（）","opts":{"A":"健侧","B":"患侧","C":"上方","D":"下方","E":"不移位"},"ans":"A"},{"no":344,"ch":12,"kp":122,"tp":"概念题","du":0,"mu":0,"stem":"一侧闭合性气胸肺萎陷在百分之多少以下无明显症状（）","opts":{"A":"5％以下","B":"15％以下","C":"20％以下","D":"30％以下","E":"40％以下"},"ans":"D"},{"no":345,"ch":12,"kp":122,"tp":"概念题","du":0,"mu":0,"stem":"开放性气胸的特点是（）","opts":{"A":"胸腔内有气体","B":"肺萎陷","C":"呼吸困难","D":"呼吸时空气经伤口自由出入","E":"纵隔移位"},"ans":"D"},{"no":346,"ch":12,"kp":122,"tp":"首选题","du":0,"mu":0,"stem":"开放性气胸急救处理首先要（）","opts":{"A":"清创缝合术","B":"胸腔闭式引流","C":"用厚敷料封闭伤口","D":"吸氧、输血、补液","E":"胸腔穿刺"},"ans":"C"},{"no":347,"ch":12,"kp":122,"tp":"概念题","du":0,"mu":0,"stem":"张力性气胸的特点是（）","opts":{"A":"呼吸时空气经伤口自由出入","B":"呼吸时气体从胸膜腔只出不入","C":"患侧胸膜腔压力进行性增加","D":"一般不挤压对侧胸膜腔和肺","E":"纵隔不会移位"},"ans":"C"},{"no":348,"ch":12,"kp":125,"tp":"首选题","du":0,"mu":0,"stem":"闭合性胸外伤后出现严重皮下气肿和极度呼吸困难首先考虑为（）","opts":{"A":"肋骨骨折","B":"肺挫伤","C":"创伤性窒息","D":"张力性气胸","E":"血胸"},"ans":"D"},{"no":349,"ch":12,"kp":122,"tp":"首选题","du":0,"mu":0,"stem":"张力性气胸的急救应首选（）","opts":{"A":"开胸探查缝合肺组织破裂口","B":"胸腔穿刺抽气和闭式引流","C":"吸氧","D":"气管切开","E":"开胸探查"},"ans":"B"},{"no":350,"ch":12,"kp":126,"tp":"概念题","du":0,"mu":0,"stem":"不可能引起纵膈移位的是","opts":{"A":"单纯性肋骨骨折","B":"张力性气胸","C":"血胸","D":"闭合性气胸","E":"开放性气胸"},"ans":"A"},{"no":351,"ch":12,"kp":127,"tp":"病例题","du":0,"mu":0,"stem":"男性 22 岁右胸刺伤 2h，创口与胸腔相通，病人极度呼吸困难，急救措施是（）","opts":{"A":"迅速封闭胸壁伤口","B":"立即手术","C":"输血、输液","D":"胸腔闭式引流","E":"吸氧"},"ans":"A"},{"no":352,"ch":12,"kp":128,"tp":"否定题","du":0,"mu":0,"stem":"关于进行性血胸，以下说法错误的是","opts":{"A":"X 线检查显示胸膜腔阴影越来越大","B":"脉快、血压持续下降","C":"经输血补液后，血压不回升","D":"Hb 反复测定呈进行性下降","E":"胸膜腔闭式引流血量 3 小时总量达 200ml"},"ans":"E"},{"no":353,"ch":12,"kp":128,"tp":"否定题","du":0,"mu":0,"stem":"关于进行性血胸的诊断，下列说法不正确的是","opts":{"A":"Hb、RBC 反复测定呈进行性下降","B":"经输血、补液，血压不回升或回升后又迅速下降","C":"脉快，血压持续下降","D":"24 小时胸腔引流量达 300ml","E":"胸穿抽不出血，X 线示胸膜腔阴影增大"},"ans":"D"},{"no":354,"ch":12,"kp":129,"tp":"病例题","du":21,"mu":0,"stem":"对血胸患者行胸腔闭式引流术的最佳引流位置是","opts":{"A":"腋前线第 4～6 肋间","B":"腋前线与腋中线之间第 4～6 肋间","C":"腋中线第 6～8 肋间","D":"腋中线与腋后线之间第 6～8 肋间","E":"腋后线第 8～10 肋间"},"ans":"D"},{"no":355,"ch":12,"kp":130,"tp":"最值题","du":0,"mu":0,"stem":"判断是否为进行性血胸，下述哪项指标最直接和客观 ( )","opts":{"A":"输血补液后血压回升效果差","B":"闭式胸膜腔引流后，引流血量连续 3 小时，每小时超过 200ml","C":"重复测定血红蛋白，红细胞计数显示持续降低","D":"血压持续下降，脉搏逐渐增快","E":"中心静脉压低，动脉压低"},"ans":"B"},{"no":356,"ch":12,"kp":129,"tp":"否定题","du":0,"mu":0,"stem":"胸腔闭式引流后的护理，下列哪项是错误的（）","opts":{"A":"病人取半卧位","B":"保持引流管通畅","C":"引流瓶不能高于病人胸腔平面","D":"观察记录引流物的量及性质","E":"引流瓶内短玻璃管与引流管相接，长玻璃管开放"},"ans":"E"},{"no":357,"ch":12,"kp":131,"tp":"概念题","du":0,"mu":0,"stem":"引流过程中，水封瓶不慎被打破应（）","opts":{"A":"立即用手捏住胸腔引流管","B":"立即通知医生","C":"立即用床旁止血钳双重夹住","D":"重新更换引流瓶","E":"给病人吸氧"},"ans":"C"},{"no":358,"ch":12,"kp":129,"tp":"否定题","du":0,"mu":0,"stem":"胸腔闭式引流管的安装，错误的是（）","opts":{"A":"长玻璃管下段进入液面下 3-4cm","B":"短玻璃管上段穿出瓶塞为度","C":"短玻璃上端与胸腔引流管相连","D":"无菌水封瓶塞要塞紧","E":"长玻璃上端与胸腔引流管相连"},"ans":"C"},{"no":359,"ch":12,"kp":131,"tp":"概念题","du":0,"mu":0,"stem":"在胸腔闭式引流装置中，连接水封瓶的长管下端应浸于水面下（）","opts":{"A":"1-2cm","B":"3-4cm","C":"5-6cm","D":"7-8cm","E":"9-10cm"},"ans":"B"},{"no":360,"ch":12,"kp":129,"tp":"概念题","du":0,"mu":0,"stem":"关于闭式胸膜腔引流术，下列哪项是正确的（）","opts":{"A":"病人取平卧位","B":"需根据体征和 x 线检查明确部位","C":"一般在腋中线和腋前线之间的 4～6 肋间","D":"引流气体常选锁骨中线第 3 肋间","E":"引流管插入胸腔内"},"ans":"B"},{"no":361,"ch":12,"kp":129,"tp":"病例题","du":21,"mu":0,"stem":"对血胸患者行胸腔闭式引流术的最佳引流位置是","opts":{"A":"腋前线第 4～6 肋间","B":"腋前线与腋中线之间第 4～6 肋间","C":"腋中线第 6～8 肋间","D":"腋中线与腋后线之间第 6～8 肋间","E":"腋后线第 8～10 肋间"},"ans":"D"},{"no":362,"ch":12,"kp":125,"tp":"病例题","du":0,"mu":0,"stem":"一胸外伤病人，呼吸极度困难，发绀出冷汗。检查：血压 65/40mmHg，右胸饱满，气 管移向左侧，叩诊鼓音，颈、胸部有广泛皮下气肿，处理应首选","opts":{"A":"胸腔穿刺排气减压","B":"立即开胸手术","C":"气管插管辅助呼吸","D":"输血、输液","E":"应用抗生素"},"ans":"A"},{"no":363,"ch":12,"kp":123,"tp":"病例题","du":0,"mu":0,"stem":"胸部外伤病人，体检：伤侧肋间隙饱满，呼吸运动减弱，气管向健侧移位，伤侧上胸 部叩诊呈鼓音，下胸浊音，听诊伤侧呼吸音消失，应考虑为","opts":{"A":"血胸","B":"气胸","C":"血气胸","D":"脓胸","E":"脓气胸"},"ans":"C"},{"no":364,"ch":12,"kp":132,"tp":"病例题","du":0,"mu":0,"stem":"患者，60 岁，行肺段切除术后 2 小时，病人自觉胸闷，呼吸急促。见水封瓶内有少量 淡红色液体，水封瓶长玻璃管内的水柱不波动，应考虑为","opts":{"A":"呼吸中枢抑制","B":"肺水肿","C":"胸腔内出血","D":"引流管阻塞","E":"开放性气胸"},"ans":"D"},{"no":365,"ch":12,"kp":125,"tp":"病例题","du":0,"mu":0,"stem":"一胸外伤病人，呼吸困难，发绀，脉搏快，体检时见胸壁有一约3cm 长的开放性伤口， 呼吸时伤口处发出嘶嘶声音，伤侧呼吸音消失，叩诊呈鼓音，首先考虑","opts":{"A":"闭合性气胸","B":"开放性气胸","C":"张力性气胸","D":"损伤性血胸","E":"机化性血胸"},"ans":"B"},{"no":366,"ch":13,"kp":133,"tp":"概念题","du":0,"mu":0,"stem":"食管癌多发生在","opts":{"A":"颈段食管","B":"胸部下段食管","C":"胸部上段食管","D":"胸部中段食管","E":"膈下食管"},"ans":"D"},{"no":367,"ch":13,"kp":133,"tp":"最值题","du":0,"mu":0,"stem":"食管癌最常见的病理类型是","opts":{"A":"髓质型","B":"蕈伞型","C":"溃疡型","D":"缩窄型","E":"腔内型"},"ans":"A"},{"no":368,"ch":13,"kp":133,"tp":"最值题","du":0,"mu":0,"stem":"食管癌最常见的转移途径为","opts":{"A":"直接扩散","B":"淋巴转移","C":"血行转移","D":"直接浸润","E":"骨转移"},"ans":"B"},{"no":369,"ch":13,"kp":133,"tp":"概念题","du":0,"mu":0,"stem":"早期食管癌的症状是","opts":{"A":"食欲减退","B":"恶心、呕吐","C":"食物停滞感或异物感","D":"进行性吞咽困难","E":"持续性胸痛或背痛"},"ans":"C"},{"no":370,"ch":13,"kp":134,"tp":"概念题","du":0,"mu":0,"stem":"食管癌进展期主要的临床表现是","opts":{"A":"进行性吞咽困难","B":"进行性消瘦","C":"进食后呕吐","D":"进食后胸骨后疼痛","E":"进食后呛咳"},"ans":"A"},{"no":371,"ch":13,"kp":135,"tp":"概念题","du":0,"mu":0,"stem":"食管癌晚期出现呛咳是由于","opts":{"A":"肋间神经受侵","B":"喉返神经受侵","C":"食管气管瘘","D":"主动脉受侵","E":"胸腔积液引起"},"ans":"C"},{"no":372,"ch":13,"kp":135,"tp":"病例题","du":0,"mu":0,"stem":"患者，男，56 岁。1 个月来持续性感觉胸胃部疼痛，入院后经胸部CT，食管内镜检查 后，确诊为食管癌晚期性。持续性胸背部痛的主要原因","opts":{"A":"癌肿部位有炎症","B":"癌肿较大","C":"有食管气管癌","D":"癌肿已侵犯食管外组织","E":"有远处血行转移"},"ans":"D"},{"no":373,"ch":13,"kp":135,"tp":"概念题","du":0,"mu":0,"stem":"简单易行的食管癌普查筛选检查方法","opts":{"A":"CT","B":"MRI","C":"食管镜","D":"食管拉网","E":"钡餐 X 线检查"},"ans":"D"},{"no":374,"ch":13,"kp":133,"tp":"概念题","du":0,"mu":0,"stem":"了解中晚期食管癌的侵犯范围，选用的检查是","opts":{"A":"B 超","B":"CT","C":"纤维食管镜","D":"放射性核素扫描","E":"食管胃钡 X 线造影"},"ans":"B"},{"no":375,"ch":13,"kp":136,"tp":"病例题","du":0,"mu":0,"stem":"患者，男性，49 岁。进食后出现胸骨后针刺样疼痛和停滞感 3 个月，饮水后可缓解， 锁骨上未扪及淋巴结。食管吞钡 X 线造影可见食管下段约 3Cm 粘膜皱襞紊乱，充盈缺损。 考虑诊断为","opts":{"A":"早期食管癌","B":"晚期食管癌","C":"食管息肉","D":"贲门失弛缓症","E":"食管憩室"},"ans":"A"},{"no":376,"ch":13,"kp":137,"tp":"病例题","du":0,"mu":0,"stem":"食管癌食管明显梗阻的病人术前减轻食管粘膜水肿的措施是","opts":{"A":"术前禁食","B":"营养支持","C":"纠正水、电解质、酸碱平衡","D":"加强口腔卫生","E":"术前 3 天为盐水洗胃"},"ans":"E"},{"no":377,"ch":13,"kp":138,"tp":"病例题","du":0,"mu":0,"stem":"患者，男，58 岁，食管癌拟行结肠代食管手术，术前口服甲硝唑的最佳时间为","opts":{"A":"术前 7 天","B":"术前 14 天","C":"术前 1 天","D":"术前 3 天","E":"术前 2 天"},"ans":"D"},{"no":378,"ch":13,"kp":138,"tp":"病例题","du":0,"mu":0,"stem":"患者，男，67 岁。因食管癌入院准备手术，患者自述目前能进食米粥之类的食物， 护士应指导患者饮食为","opts":{"A":"低热量、低蛋白、低脂肪流食","B":"高热量、高蛋白、高脂肪半流食","C":"高热量、低蛋白、高维生素半流食","D":"高热量、高蛋白、高维生素普食","E":"高热量、高蛋白、高维生素半流食"},"ans":"E"},{"no":379,"ch":13,"kp":139,"tp":"最值题","du":0,"mu":0,"stem":"食管癌切除术后,可出现的最常见和最严重的并发症是","opts":{"A":"脓胸","B":"乳糜胸","C":"吻合口瘘","D":"吻合口狭窄","E":"反流性食管炎"},"ans":"C"},{"no":380,"ch":13,"kp":140,"tp":"病例题","du":0,"mu":0,"stem":"食管癌术后鼓励患者咳嗽、深呼吸的目的是","opts":{"A":"促进伤口愈合","B":"预防肺不张","C":"保持呼吸道通畅","D":"有利于引流通畅","E":"减少术后出血"},"ans":"B"},{"no":381,"ch":13,"kp":140,"tp":"病例题","du":0,"mu":0,"stem":"关于食管癌患者术后护理措施的叙述，正确的是","opts":{"A":"术后立即取半卧位","B":"鼓励患者经口饮水，有助于保持胃管通畅","C":"拔出胃管后即可进食","D":"术后 3-5 天内严格禁饮禁食","E":"胃管一旦脱出，立即重置"},"ans":"D"},{"no":382,"ch":13,"kp":141,"tp":"病例题","du":0,"mu":0,"stem":"食管癌手术后第 8 天，患者胸闷、气急、心悸、胸腔闭式引流量较多，考虑为","opts":{"A":"吻合口瘘","B":"乳糜胸","C":"肺内感染","D":"肺不张","E":"肺栓塞"},"ans":"B"},{"no":383,"ch":13,"kp":139,"tp":"病例题","du":0,"mu":0,"stem":"男性患者,食管癌切除、食管胃吻合术后第 5 天,突然出现高热、寒战、呼吸困难、胸痛, 白细胞 20×l09L,高度怀疑发生了","opts":{"A":"肺炎、肺不张","B":"吻合口瘘","C":"吻合口狭窄","D":"乳糜胸","E":"出血"},"ans":"B"},{"no":384,"ch":14,"kp":142,"tp":"最值题","du":0,"mu":0,"stem":"乳房淋巴液输出的最主要途径是","opts":{"A":"经肋间淋巴管-胸骨旁淋巴结","B":"经胸大肌外侧缘淋巴管-腋窝淋巴结","C":"经胸大、小肌间淋巴结-锁骨下淋巴结","D":"经皮下交通淋巴管-对侧","E":"经深部淋巴网-肝脏"},"ans":"B"},{"no":385,"ch":14,"kp":143,"tp":"最值题","du":0,"mu":0,"stem":"急性乳腺炎最常见于","opts":{"A":"妊娠期妇女","B":"初产哺乳的妇女","C":"乳头凹陷的青年妇女","D":"哺乳半年后的妇女","E":"长期哺乳的妇女"},"ans":"B"},{"no":386,"ch":14,"kp":143,"tp":"概念题","du":0,"mu":0,"stem":"急性乳房炎主要致病菌是","opts":{"A":"溶血性链球菌","B":"金黄色葡萄球菌","C":"铜绿假单胞菌","D":"厌氧菌","E":"大肠杆菌"},"ans":"B"},{"no":387,"ch":14,"kp":143,"tp":"最值题","du":0,"mu":0,"stem":"急性乳房炎伴脓肿形成时，最重要的处理措施是","opts":{"A":"及时用吸乳器吸净乳汁","B":"大剂量应用抗生素","C":"局部用硫酸镁湿热敷","D":"中药治疗","E":"脓肿切开引流"},"ans":"E"},{"no":388,"ch":14,"kp":143,"tp":"最值题","du":0,"mu":0,"stem":"急性乳腺炎后期治疗的最主要措施是","opts":{"A":"外敷药物","B":"患乳停止哺乳","C":"热敷","D":"全身用抗生素","E":"切开引流"},"ans":"E"},{"no":389,"ch":14,"kp":143,"tp":"否定题","du":0,"mu":0,"stem":"关于预防急性乳腺炎，下列哪项不正确","opts":{"A":"避免乳汁淤积","B":"防止乳头破损","C":"保持乳头清洁","D":"校正乳头内陷","E":"常用抗生素"},"ans":"E"},{"no":390,"ch":14,"kp":143,"tp":"概念题","du":0,"mu":0,"stem":"预防急性乳腺炎的关键在于","opts":{"A":"防止乳房皮肤破损","B":"保持乳房皮肤清洁","C":"预防性使用抗生素","D":"避免乳汁淤积","E":"尽量采用人工喂养"},"ans":"D"},{"no":391,"ch":14,"kp":144,"tp":"病例题","du":0,"mu":0,"stem":"患者，女性，27 岁，于 7 月初顺产一健康女婴，为预防乳腺炎，护士对其健康教育中 最关键的内容是","opts":{"A":"每次哺乳之后应将剩余的乳汁吸空","B":"保持乳头清洁","C":"纠正乳头内陷","D":"多饮水","E":"注意婴儿口腔卫生"},"ans":"A"},{"no":392,"ch":14,"kp":143,"tp":"概念题","du":0,"mu":0,"stem":"关于乳腺癌的叙述正确的是","opts":{"A":"20 岁以前好发","B":"自 40 岁开始乳腺癌的发病率不断提高","C":"营养不良者发病机会增加","D":"与雌酮及雌二醇有直接关系","E":"无家族倾向"},"ans":"D"},{"no":393,"ch":14,"kp":145,"tp":"概念题","du":0,"mu":0,"stem":"与乳腺癌发生有直接关系的激素是","opts":{"A":"己烯雌酚","B":"绒毛膜促性腺激素","C":"促肾上腺皮质激素","D":"雌酮","E":"肾上腺皮质激素"},"ans":"D"},{"no":394,"ch":14,"kp":143,"tp":"最值题","du":0,"mu":0,"stem":"乳腺癌淋巴转移最常见部位为","opts":{"A":"锁骨下淋巴结","B":"患侧腋窝淋巴结","C":"患侧腹股沟淋巴结","D":"胸骨旁淋巴结","E":"腹壁淋巴结"},"ans":"B"},{"no":395,"ch":14,"kp":143,"tp":"概念题","du":0,"mu":0,"stem":"可提示早期乳腺癌的是","opts":{"A":"月经紊乱","B":"乳房周期性胀痛","C":"乳房肿痛","D":"乳房内多个肿块","E":"乳房内无痛性单个肿块"},"ans":"E"},{"no":396,"ch":14,"kp":143,"tp":"最值题","du":0,"mu":0,"stem":"乳癌最常发生的部位是","opts":{"A":"乳头及乳晕区","B":"乳房外上象限","C":"乳房外下象限","D":"乳房内上象限","E":"乳房内下象限"},"ans":"B"},{"no":397,"ch":14,"kp":146,"tp":"病例题","du":0,"mu":0,"stem":"乳腺癌患者乳头内陷、乳头抬高是由于","opts":{"A":"淋巴管堵塞","B":"乳管受侵","C":"动脉受侵","D":"静脉堵塞","E":"Cooper 韧带受侵"},"ans":"B"},{"no":398,"ch":14,"kp":143,"tp":"概念题","du":0,"mu":0,"stem":"乳腺癌早期的乳腺体征是","opts":{"A":"肿块","B":"乳头溢乳","C":"酒窝征","D":"红肿热痛","E":"乳头内陷"},"ans":"C"},{"no":399,"ch":14,"kp":147,"tp":"病例题","du":0,"mu":0,"stem":"当乳房皮内，皮下淋巴管被癌细胞阻塞时，病人乳房可出现","opts":{"A":"乳头湿疹样变","B":"炎性表现","C":"乳头凹陷","D":"皮肤橘皮样变","E":"局部皮肤凹陷"},"ans":"D"},{"no":400,"ch":14,"kp":143,"tp":"概念题","du":0,"mu":0,"stem":"乳腺囊性增生病的处理是","opts":{"A":"增生部位局部切除术","B":"全乳腺切除术","C":"常规用肾上腺皮质激素","D":"药物治疗","E":"放射治疗"},"ans":"D"},{"no":401,"ch":14,"kp":145,"tp":"最值题","du":0,"mu":0,"stem":"与乳腺纤维腺瘤发病最密切相关的因素是","opts":{"A":"雌激素作用活跃","B":"乳腺组织增生","C":"月经不规律","D":"有家族史","E":"月经初潮过早"},"ans":"A"},{"no":402,"ch":14,"kp":148,"tp":"概念题","du":0,"mu":0,"stem":"乳管内乳头状瘤的特点包括","opts":{"A":"常同时发生于双侧乳房","B":"好发于大乳管近乳头的壶腹部","C":"突出特点是疼痛,好发于月经前","D":"常可自愈,一般非手术治疗","E":"好发于绝经后妇女"},"ans":"B"},{"no":403,"ch":14,"kp":149,"tp":"首选题","du":0,"mu":0,"stem":"中年妇女乳头溢出鲜红色血性分泌物应首先考虑为","opts":{"A":"炎性乳癌","B":"乳腺囊性增生病","C":"乳管内乳头状瘤","D":"乳腺硬癌","E":"乳腺纤维腺瘤"},"ans":"C"},{"no":404,"ch":14,"kp":143,"tp":"最值题","du":0,"mu":0,"stem":"乳腺癌在病理上恶性程度最大的是","opts":{"A":"腺样囊性癌","B":"乳头湿疹样癌","C":"炎性乳腺癌","D":"导管内癌","E":"小叶原位癌"},"ans":"C"},{"no":405,"ch":14,"kp":146,"tp":"病例题","du":0,"mu":0,"stem":"乳腺癌患者乳房局部检查中，下列提示预后最差的是","opts":{"A":"乳头内缩","B":"局部皮肤凹陷","C":"乳头湿疹样改变","D":"局部皮肤呈急性炎症改变","E":"局部皮肤呈“橘皮样”改变"},"ans":"D"},{"no":406,"ch":14,"kp":143,"tp":"概念题","du":0,"mu":0,"stem":"乳腺癌的治疗原则是","opts":{"A":"手术切除","B":"以化学药物治疗为主","C":"以放射治疗为主","D":"以激素治疗为主","E":"手术切除为主,辅以综合治疗"},"ans":"E"},{"no":407,"ch":14,"kp":150,"tp":"概念题","du":0,"mu":0,"stem":"乳腺癌根治后有利于伤口愈合的护理是","opts":{"A":"早期下床活动","B":"鼓励患者咳嗽","C":"半卧位","D":"活动患肢","E":"保持皮瓣负压吸引通畅"},"ans":"E"},{"no":408,"ch":14,"kp":143,"tp":"概念题","du":0,"mu":0,"stem":"乳腺癌根治术后，为预防皮下积液及皮瓣坏死的主要措施是","opts":{"A":"半卧位","B":"加压包扎伤口","C":"引流管持续负压吸流","D":"抬高同侧上肢","E":"局部沙袋压迫"},"ans":"C"},{"no":409,"ch":14,"kp":143,"tp":"否定题","du":0,"mu":0,"stem":"关于乳腺癌术后功能锻炼的措施错误的是","opts":{"A":"术后 3 天内患肢制动，置于功能位","B":"术后 1 天手指可以主动或被动活动","C":"术后 3-5 天活动肘部","D":"术后 1 周可开始进行肩部活动","E":"术后 3 天可开始进行肩部活动"},"ans":"E"},{"no":410,"ch":14,"kp":143,"tp":"病例题","du":0,"mu":0,"stem":"关于乳腺癌术后患者出院指导，最重要的是","opts":{"A":"加强营养","B":"5 年内避免妊娠","C":"经常乳房自检","D":"参加锻炼","E":"继续功能锻炼"},"ans":"B"},{"no":411,"ch":14,"kp":143,"tp":"否定题","du":0,"mu":0,"stem":"乳房触诊检查方法错误的是","opts":{"A":"病人取坐位，两臂自然下垂","B":"手指掌面平放于乳房上触诊","C":"依次检查乳房的五个区域","D":"一次用手指抓捏检查乳房","E":"同时检查两侧腋窝淋巴"},"ans":"D"},{"no":412,"ch":14,"kp":143,"tp":"概念题","du":0,"mu":0,"stem":"乳癌根治术后，开始患侧上肢肘部功能锻炼的时间是（）","opts":{"A":"1－2 天","B":"2—3 天","C":"3～5 天","D":"1 周","E":"1 周以上"},"ans":"C"},{"no":413,"ch":14,"kp":147,"tp":"病例题","du":0,"mu":0,"stem":"乳癌病人乳房出现皮肤橘皮征的原因（）","opts":{"A":"肿块压迫","B":"肿块侵入 cooper 韧带","C":"癌细胞阻塞皮下、皮内淋巴管","D":"肿块与皮肤广泛粘连","E":"肿块并发炎症"},"ans":"C"},{"no":414,"ch":14,"kp":143,"tp":"最值题","du":0,"mu":0,"stem":"进行乳房触诊的最合适时间是()","opts":{"A":"月经前 3d","B":"月经前 1d","C":"月经期间","D":"月经周期的 7 一 10d","E":"月经期的 5—7d"},"ans":"D"},{"no":415,"ch":14,"kp":143,"tp":"最值题","du":0,"mu":0,"stem":"乳癌最易发生于乳腺的哪个部位()","opts":{"A":"内上象限","B":"外上象限","C":"内下象限","D":"外下象限","E":"乳头"},"ans":"B"},{"no":416,"ch":14,"kp":143,"tp":"概念题","du":0,"mu":0,"stem":"乳癌的早期体征是()","opts":{"A":"无痛性肿块","B":"橘皮征","C":"乳头凹陷","D":"酒窝征","E":"卫星结节"},"ans":"A"},{"no":417,"ch":14,"kp":147,"tp":"病例题","du":0,"mu":0,"stem":"乳癌病人乳房出现酒窝征的原因是()","opts":{"A":"表皮破溃","B":"周围组织或皮肤被肿块累积","C":"乳头深部癌肿侵及乳管致乳头凹陷","D":"癌肿侵入 cooper 韧带使皮肤凹陷","E":"癌肿侵及局部的哪个部位"},"ans":"D"},{"no":418,"ch":14,"kp":143,"tp":"病例题","du":0,"mu":0,"stem":"乳癌根治术后 24h 内，病人可进行()","opts":{"A":"伸指、握拳、屈腕","B":"用患肢进食","C":"用患肢梳头","D":"用患肢洗脸","E":"外展患肢"},"ans":"A"},{"no":419,"ch":14,"kp":143,"tp":"否定题","du":0,"mu":0,"stem":"下列哪项不符合炎性乳癌的临床特点()","opts":{"A":"多见于年轻女性","B":"乳房皮肤发硬","C":"乳房局部红肿明显","D":"乳房局部可扪及肿块","E":"预后极差"},"ans":"D"},{"no":420,"ch":14,"kp":143,"tp":"病例题","du":0,"mu":0,"stem":"女，50 岁.右乳房癌根治术后活动受限，护士指导其患侧肢体康复锻炼，应达到的目的 是（）","opts":{"A":"手能摸到同侧耳朵","B":"肩能平举","C":"肘能屈伸","D":"手摸到对侧肩部","E":"手经头摸到对侧耳朵"},"ans":"E"},{"no":421,"ch":14,"kp":143,"tp":"概念题","du":0,"mu":0,"stem":"乳房的正确检查方法应是（）","opts":{"A":"内上、外上、外下、内下、中央各区","B":"外上、外下、内下、内上、中央各区","C":"中央、内下、内上、外上、外下","D":"外上、内上、外下、内下、中央各区","E":"内下、内上、外下、外上、中央各区"},"ans":"B"},{"no":422,"ch":14,"kp":149,"tp":"病例题","du":0,"mu":0,"stem":"女性 40 岁，近 2 个月来间断出现左侧乳头血性溢液。局部乳房无明显红、肿、乳头时 有血性溢液增多，乳房内未扪及肿块。首先考虑的疾病是","opts":{"A":"纤维腺瘤","B":"乳腺囊性增生病","C":"乳管内乳头状瘤","D":"乳癌","E":"急性乳房炎"},"ans":"C"},{"no":423,"ch":14,"kp":149,"tp":"病例题","du":0,"mu":0,"stem":"女性 35 岁，近 1 年来右侧乳房经常出现胀痛，于月经前疼痛加重，月经期间右侧乳房 可扪及多个大小不一的结节状和片状肿块，质韧而不硬，与周围无明显粘连，并随月经周期 而变化。首先考虑的疾病是","opts":{"A":"乳癌","B":"乳房纤维腺瘤","C":"急性乳房炎","D":"乳管内乳头状瘤","E":"乳腺囊性增生病"},"ans":"E"},{"no":424,"ch":14,"kp":143,"tp":"概念题","du":0,"mu":0,"stem":"急性乳房炎的主要病因是（）","opts":{"A":"产后首次哺乳时间推迟","B":"乳汁淤积和细菌入侵","C":"过早终止哺乳","D":"每次哺乳时间太短","E":"乳汁经常溢出"},"ans":"B"},{"no":425,"ch":14,"kp":151,"tp":"否定题","du":0,"mu":0,"stem":"女性， 29 岁，产后 30d 出现右侧乳房疼痛，全身畏寒、发热、脉快。体检：右冲明 显，可扪及一压痛性硬块，同侧腋窝淋巴结肿大。下列处理措施中，不正确的是","opts":{"A":"患乳停止哺乳","B":"局部用硫酸镁溶液湿敷","C":"按医嘱应用抗菌药","D":"局部理疗","E":"局部行切开引流"},"ans":"E"},{"no":426,"ch":15,"kp":152,"tp":"概念题","du":0,"mu":0,"stem":"下列哪项是原发性腹膜炎的病因（）","opts":{"A":"胃、十二指肠急性穿孔","B":"腹腔内脏损伤","C":"急性阑尾炎穿孔","D":"病原菌经血行进入腹腔","E":"胶窄性肠梗阻"},"ans":"D"},{"no":427,"ch":15,"kp":152,"tp":"概念题","du":0,"mu":0,"stem":"以下可引起原发性腹膜炎的是","opts":{"A":"肝破裂","B":"胰腺炎","C":"绞窄性肠梗阻","D":"胆囊炎穿孔","E":"女性生殖器感染"},"ans":"E"},{"no":428,"ch":15,"kp":152,"tp":"概念题","du":0,"mu":0,"stem":"原发性腹膜炎与继发性腹膜炎的主要区别是（）","opts":{"A":"腹痛性质不同","B":"腹膜刺激征有无","C":"腹胀程度","D":"腹腔内有无原发性病变","E":"全身感染现象"},"ans":"D"},{"no":429,"ch":15,"kp":152,"tp":"最值题","du":0,"mu":0,"stem":"引起继发性腹膜炎的最常见的致菌病是（）","opts":{"A":"肺炎球菌","B":"变形杆菌","C":"大肠杆菌","D":"厌氧类杆菌","E":"链球菌"},"ans":"C"},{"no":431,"ch":15,"kp":152,"tp":"最值题","du":0,"mu":0,"stem":"急性化脓性腹膜炎的最主要症状是()","opts":{"A":"腹痛","B":"发热","C":"恶心、呕吐","D":"心慌","E":"疲乏无力"},"ans":"A"},{"no":432,"ch":15,"kp":152,"tp":"概念题","du":0,"mu":0,"stem":"继发性腹膜炎的腹痛特点是()","opts":{"A":"阵发性绞痛","B":"逐渐加重的腹痛","C":"疼痛与体位无关","D":"先发热后腹痛","E":"持续性剧烈腹痛，以原发病灶部位为显著"},"ans":"E"},{"no":433,"ch":15,"kp":152,"tp":"概念题","du":0,"mu":0,"stem":"腹膜炎的标志性体征是()","opts":{"A":"腹式呼吸减弱或","B":"压痛、反跳痛、腹肌紧张","C":"肠鸣音消失","D":"移动性浊音阳性","E":"明显腹胀"},"ans":"B"},{"no":434,"ch":15,"kp":152,"tp":"最值题","du":0,"mu":0,"stem":"腹膜炎的治疗最重要的是（）","opts":{"A":"禁食、胃肠减压","B":"抗生素的联合应用","C":"清理腹腔、吸尽腹腔脓液","D":"有效的腹腔引流","E":"腹膜炎的病灶处理"},"ans":"E"},{"no":435,"ch":15,"kp":152,"tp":"概念题","du":0,"mu":0,"stem":"急性化脓性腹膜炎手术治疗的主要目的是（）","opts":{"A":"明确诊断","B":"去除病因","C":"清洗腹腔","D":"放置引流","E":"预防腹腔脓肿的发生"},"ans":"B"},{"no":436,"ch":15,"kp":153,"tp":"概念题","du":0,"mu":0,"stem":"以下哪种体位可减少腹腔毒素的吸收（）","opts":{"A":"平卧位","B":"侧卧位","C":"俯卧位","D":"半卧位","E":"头低足高位"},"ans":"D"},{"no":437,"ch":15,"kp":152,"tp":"否定题","du":0,"mu":0,"stem":"腹膜炎术后半卧位的目的不包括","opts":{"A":"有利于脓液局限盆腔","B":"有利于改善呼吸和循环","C":"有利于恢复肠蠕动","D":"减轻中毒症状","E":"防止膈下感染"},"ans":"C"},{"no":438,"ch":15,"kp":152,"tp":"病例题","du":0,"mu":0,"stem":"男性，32 岁。急性腹膜炎手术后 l 周，体温升高至 38℃，伴腹泻、里急后重。下列检 查最有意义的是()","opts":{"A":"内镜检查","B":"腹部 X 线平片","C":"大便常规化验","D":"腹腔穿刺术","E":"直肠指检"},"ans":"E"},{"no":439,"ch":15,"kp":154,"tp":"最值题","du":0,"mu":0,"stem":"诊断盆腔脓肿最可靠的方法","opts":{"A":"直肠刺激征","B":"膀胱刺激征","C":"全身轻度中毒","D":"体温增高","E":"直肠前壁穿刺抽出脓液"},"ans":"E"},{"no":440,"ch":15,"kp":152,"tp":"最值题","du":0,"mu":0,"stem":"急性腹膜炎后最常见的残余脓肿为","opts":{"A":"盆腔脓肿","B":"膈下脓肿","C":"肝脓肿","D":"肾脓肿","E":"脾周围脓肿"},"ans":"A"},{"no":441,"ch":16,"kp":155,"tp":"最值题","du":22,"mu":0,"stem":"腹外疝最常见的疝内容物是","opts":{"A":"大网膜","B":"小肠","C":"结肠","D":"膀胱","E":"阑尾"},"ans":"B"},{"no":442,"ch":16,"kp":155,"tp":"最值题","du":0,"mu":0,"stem":"腹外疝最重要的发病原因是","opts":{"A":"慢性咳嗽","B":"长期便秘","C":"排尿困难","D":"腹壁有薄弱点或腹部缺损","E":"经常使腹腔内压力增高"},"ans":"D"},{"no":443,"ch":16,"kp":155,"tp":"最值题","du":22,"mu":0,"stem":"腹外疝最常见的疝内容物是","opts":{"A":"大网膜","B":"小肠","C":"结肠","D":"膀胱","E":"阑尾"},"ans":"B"},{"no":444,"ch":16,"kp":156,"tp":"概念题","du":0,"mu":0,"stem":"嵌顿性疝与绞窄性疝的区别是","opts":{"A":"疝囊有无压痛","B":"疝内容物能不能回纳","C":"疝内容物有无血运障碍","D":"是否有休克","E":"是否有机械性肠梗阻的表现"},"ans":"C"},{"no":445,"ch":16,"kp":155,"tp":"最值题","du":0,"mu":0,"stem":"最常见的腹外疝是","opts":{"A":"脐疝","B":"股疝","C":"切口疝","D":"腹股沟疝斜疝","E":"腹股沟直疝"},"ans":"D"},{"no":446,"ch":16,"kp":157,"tp":"否定题","du":0,"mu":0,"stem":"患者女 50 岁，腹股沟韧带内侧的下方突然出现半球形包块，疼痛、不能回纳，伴恶心 呕吐，肛门不排气。腹透：腹腔胀气，有数个液平面。该患者可能的诊断是","opts":{"A":"腹股沟斜疝","B":"腹股沟直疝","C":"股疝","D":"黏连性肠梗阻","E":"腹股沟淋巴结肿大"},"ans":"C"},{"no":447,"ch":16,"kp":155,"tp":"最值题","du":0,"mu":0,"stem":"最容易发生嵌顿的腹外疝是","opts":{"A":"切口疝","B":"斜疝","C":"直疝","D":"股疝","E":"脐疝"},"ans":"D"},{"no":448,"ch":16,"kp":158,"tp":"病例题","du":0,"mu":0,"stem":"某男，17 岁，右侧腹股沟斜疝，嵌顿 8 小时就诊，检查，右下腹包块，有明显压痛， 腹肌有明显肌紧张，反跳痛,此时最适宜的处理是","opts":{"A":"选用非手术疗法，佩带疝带","B":"择期手术治疗","C":"试行手法还纳","D":"不可还纳，应紧急手术","E":"以上处理都不对"},"ans":"D"},{"no":449,"ch":16,"kp":159,"tp":"否定题","du":0,"mu":0,"stem":"关于腹股沟直疝，下列哪一项是错误的","opts":{"A":"多见于老人","B":"疝块由直疝三角突出，不进入阴囊","C":"疝块呈半球形，基底较宽","D":"回纳疝块后压迫内环，疝块仍可出现","E":"疝囊颈位于腹壁下动脉的外侧"},"ans":"E"},{"no":450,"ch":16,"kp":159,"tp":"否定题","du":0,"mu":0,"stem":"腹股沟疝手术后护理何者错误","opts":{"A":"术后立即取半卧位","B":"一般术后 6-12 小时即可进食","C":"腹股沟手术区可用沙袋压迫","D":"用阴囊托或丁字带将阴囊托起","E":"在腘窝部放一小枕垫，使关节微屈可缓解缝合处的张力"},"ans":"A"},{"no":451,"ch":16,"kp":156,"tp":"概念题","du":0,"mu":0,"stem":"绞窄性疝与嵌顿疝的主要区别在","opts":{"A":"疝块大小","B":"疝内容物能否回纳","C":"有无肠梗阻表现","D":"疝块有无压痛","E":"疝内容物有无血运障碍"},"ans":"E"},{"no":452,"ch":16,"kp":155,"tp":"病例题","du":0,"mu":0,"stem":"多见于老年男性的腹外疝是","opts":{"A":"腹股沟斜疝","B":"股疝","C":"腹股沟直疝","D":"脐疝","E":"切口疝"},"ans":"A"},{"no":453,"ch":16,"kp":159,"tp":"否定题","du":0,"mu":0,"stem":"下列哪一项不是腹股沟斜疝的特点","opts":{"A":"疝经过腹股沟管突出","B":"可进入阴囊或大阴唇","C":"咳嗽可有冲击感","D":"疝环在腹壁下动脉的内侧","E":"还纳后压迫内环，可阻止疝突出"},"ans":"D"},{"no":454,"ch":16,"kp":159,"tp":"否定题","du":0,"mu":0,"stem":"疝术后护理哪项不妥","opts":{"A":"积极治疗便秘","B":"及时处理咳嗽","C":"阴囊勿作特殊处理","D":"切口处压砂袋","E":"术后 3 个月避免重体力劳动"},"ans":"C"},{"no":455,"ch":16,"kp":158,"tp":"病例题","du":0,"mu":0,"stem":"患者，男性，69 岁，右侧腹股沟斜疝嵌顿 2h，经手 法复位成功。留院观察重点是","opts":{"A":"疝块有无再次嵌顿","B":"呼吸，脉搏，血压","C":"腹痛，腹膜刺激征","D":"呕吐，腹胀，发热","E":"疝块部位红肿痛"},"ans":"C"},{"no":456,"ch":16,"kp":160,"tp":"病例题","du":0,"mu":1,"stem":"患者，男性，52 岁，慢性便秘多年。近半年来站立 时阴囊出现梨形肿块，平卧位时 可以消失。局部检查 发现外环扩大，手指压迫内环处，站立咳嗽，肿块不再出现。拟诊腹 外疝，准备手术治疗。该患者腹外疝属于","opts":{"A":"斜疝","B":"直疝","C":"股疝","D":"脐疝","E":"切口疝"},"ans":"A"},{"no":457,"ch":16,"kp":160,"tp":"病例题","du":0,"mu":1,"stem":"患者，男性，52 岁，慢性便秘多年。近半年来站立 时阴囊出现梨形肿块，平卧位时 可以消失。局部检查 发现外环扩大，手指压迫内环处，站立咳嗽，肿块不再出现。拟诊腹 外疝，准备手术治疗。可避免术后疝复发的术前主要处理是","opts":{"A":"备皮","B":"导尿","C":"胃肠减压","D":"治疗便秘","E":"应用抗生素"},"ans":"D"},{"no":458,"ch":16,"kp":160,"tp":"否定题","du":0,"mu":0,"stem":"患者男性，62 岁。5 年来站立、咳嗽时反复出现左侧腹股沟肿块，呈梨形．平卧可消 失，12 小时前搬家具时肿块增大．有明显疼痛．平卧和手推均不能回纳．肛门停止排便排 气。诊断为腹外疝入院治疗。该患者最合适的治疗措施是","opts":{"A":"立即手术","B":"手法复位","C":"药物止痛","D":"平卧观察","E":"抗生素治疗"},"ans":"A"},{"no":459,"ch":16,"kp":161,"tp":"否定题","du":0,"mu":0,"stem":"患者治疗后即将出院．护士给予指导．其中不正确的是","opts":{"A":"出院后 3 个月内避免重体力劳动","B":"减少和消除引起腹外疝复发的因素","C":"调整饮食习惯，保持排便通畅","D":"定期随访，疝复发时可在家中观察","E":"注意避免增加腹内压的动作，如剧烈咳嗽等"},"ans":"D"},{"no":460,"ch":16,"kp":160,"tp":"病例题","du":0,"mu":0,"stem":"男性，33 岁。腹股沟斜疝术后取仰卧位，腘窝下旁垫软枕，最主要的目的是","opts":{"A":"预防麻醉后头痛","B":"减少阴囊血肿发生机会","C":"促进肠蠕动恢复，预防肠粘连","D":"减轻切口疼痛，利于切口愈合","E":"防止疝复发"},"ans":"D"},{"no":461,"ch":17,"kp":162,"tp":"最值题","du":0,"mu":0,"stem":"腹部空腔脏器中最容易损伤的是","opts":{"A":"胆囊","B":"胃","C":"小肠","D":"结肠","E":"大肠"},"ans":"C"},{"no":462,"ch":17,"kp":163,"tp":"概念题","du":0,"mu":0,"stem":"闭合性损伤造成腹腔内出血的常见原因是","opts":{"A":"肠管破裂","B":"肠系膜损伤","C":"腹膜后血肿","D":"实质脏器破裂","E":"膀胱破裂"},"ans":"D"},{"no":463,"ch":17,"kp":164,"tp":"病例题","du":23,"mu":0,"stem":"患者男，40 岁。左上腹被电动车撞伤 5 天，当时仅有局部疼痛，未做特殊处理，现因 腹痛突然加剧入院。查体：血压 105/70mmHg，脉搏 100 次/分，左上腹压痛明显。血常规 示血红蛋白 80g/L。最可能的诊断是","opts":{"A":"胃破裂","B":"脾破裂","C":"胰腺挫伤","D":"左肾挫伤","E":"结肠坏死"},"ans":"B"},{"no":464,"ch":17,"kp":164,"tp":"病例题","du":24,"mu":0,"stem":"患者，男性，50 岁。左上腹撞伤伴腹痛 4 小时。伤后曾呕吐 1 次，为少量胃内容物， 无血液。体检：神志清，血压 100/76mmHg，脉搏 88 次/分钟，上腹部有压痛、反跳痛及肌 紧张，移动性浊音（-），腹腔穿刺（-）。腹部平片示：两侧膈下有游离气体。考虑最可能为","opts":{"A":"腹壁挫伤","B":"脾包膜下血肿","C":"胰腺损伤","D":"肝破裂","E":"腹腔内空腔器官破裂"},"ans":"E"},{"no":465,"ch":17,"kp":165,"tp":"最值题","du":0,"mu":0,"stem":"腹部实质性脏器破裂最主要的临床表现是","opts":{"A":"肠麻痹","B":"胃肠道症状","C":"全身感染症状","D":"内出血征象","E":"腹膜刺激征"},"ans":"D"},{"no":466,"ch":17,"kp":165,"tp":"最值题","du":0,"mu":0,"stem":"腹部空腔脏器破裂最主要的临床表现是","opts":{"A":"肠麻痹","B":"休克症状","C":"弥漫性腹膜炎症状","D":"内出血征象","E":"感染性休克症状"},"ans":"C"},{"no":467,"ch":17,"kp":166,"tp":"首选题","du":0,"mu":0,"stem":"肝、脾破裂首选的辅助检查措施是","opts":{"A":"B 超检查","B":"CT 检杳","C":"淀粉酶测定","D":"立位 X 线检查","E":"MRI 检查"},"ans":"A"},{"no":468,"ch":17,"kp":165,"tp":"概念题","du":0,"mu":0,"stem":"诊断腹腔内实质性脏器损伤的主要依据是","opts":{"A":"腹肌紧张","B":"膈下游离气体","C":"板状腹","D":"腹腔穿刺抽出混浊液体","E":"腹腔穿刺抽出不凝血"},"ans":"E"},{"no":469,"ch":17,"kp":164,"tp":"病例题","du":23,"mu":0,"stem":"患者男，40 岁。左上腹被电动车撞伤 5 天，当时仅有局部疼痛，未做特殊处理，现因 腹痛突然加剧入院。查体：血压 105/70mmHg，脉搏 100 次/分，左上腹压痛明显。血常规 示血红蛋白 80g/L。最可能的诊断是","opts":{"A":"胃破裂","B":"脾破裂","C":"胰腺挫伤","D":"左肾挫伤","E":"结肠坏死"},"ans":"B"},{"no":470,"ch":17,"kp":164,"tp":"病例题","du":24,"mu":0,"stem":"患者，男性，50 岁。左上腹撞伤伴腹痛 4 小时。伤后曾呕吐 1 次，为少量胃内容物， 无血液。体检：神志清，血压 100/76mmHg，脉搏 88 次/分钟，上腹部有压痛、反跳痛及肌 紧张，移动性浊音（-），腹腔穿刺（-）。腹部平片示：两侧膈下有游离气体。考虑最可能为","opts":{"A":"腹壁挫伤","B":"脾包膜下血肿","C":"胰腺损伤","D":"肝破裂","E":"腹腔内空腔器官破裂"},"ans":"E"},{"no":471,"ch":17,"kp":167,"tp":"否定题","du":0,"mu":0,"stem":"腹部损伤患者为尽早明确诊断，错误的治疗方法是","opts":{"A":"不随便搬动患者","B":"积极补充血容量","C":"剧烈疼痛时，可注射镇痛药","D":"应用广谱抗生素","E":"禁食"},"ans":"C"},{"no":472,"ch":17,"kp":165,"tp":"最值题","du":0,"mu":0,"stem":"腹部闭合性损伤时，最常见的实质性脏器损伤为()","opts":{"A":"肝","B":"脾","C":"肾","D":"胰","E":"膈"},"ans":"B"},{"no":473,"ch":17,"kp":165,"tp":"最值题","du":0,"mu":0,"stem":"判断腹腔实质性脏器与空腔脏器破裂的最主要依据是()","opts":{"A":"腹痛性质","B":"腹膜刺激征程度","C":"腹部损伤程度","D":"腹腔穿刺液的性质","E":"影像学检查结果"},"ans":"D"},{"no":474,"ch":17,"kp":165,"tp":"首选题","du":0,"mu":0,"stem":"疑有空腔脏器损伤时，首选的影像学检查方法是()","opts":{"A":"B 超","B":"CT 检查","C":"MRI 检查","D":"介入检查","E":"X 线"},"ans":"E"},{"no":475,"ch":17,"kp":165,"tp":"最值题","du":0,"mu":0,"stem":"实质性脏器损伤时最有助明确诊断的依据是()","opts":{"A":"腹膜刺激征","B":"肠鸣音亢进","C":"呕血","D":"B 超检查","E":"腹腔穿刺抽出不凝固血液"},"ans":"E"},{"no":476,"ch":17,"kp":164,"tp":"病例题","du":0,"mu":0,"stem":"男性，30 岁.上腹部外伤史.2h 后面色苍白,脉细弱 120 次/min，血压70／50mmHg.意识 清，全腹腹膜刺激征，腹腔穿刺抽出不凝血液，诊断可能是（）","opts":{"A":"胃破裂","B":"腹壁血肿","C":"肝脾破裂","D":"小肠破裂","E":"胆囊破裂"},"ans":"C"},{"no":477,"ch":17,"kp":164,"tp":"病例题","du":0,"mu":2,"stem":"男性，48 岁，餐后 l 小时，被马踢伤中上腹后，突感上腹部剧烈疼痛呈持续性刀割样， 短时间内腹痛逐渐扩至全腹，左上腹明显压痛、反跳痛、肌紧张，X 线检查示膈下有游离气 体。应首先考虑()","opts":{"A":"胃穿孔","B":"肾破裂","C":"脾破裂","D":"结肠破裂","E":"肝破裂"},"ans":"A"},{"no":478,"ch":17,"kp":164,"tp":"病例题","du":0,"mu":2,"stem":"男性，48 岁，餐后 l 小时，被马踢伤中上腹后，突感上腹部剧烈疼痛呈持续性刀割样， 短时间内腹痛逐渐扩至全腹，左上腹明显压痛、反跳痛、肌紧张，X 线检查示膈下有游离气 体。为进一步明确诊断，宜选以下何种辅助检查()","opts":{"A":"B 超","B":"实验室检查","C":"腹腔穿刺","D":"MRI 检查","E":"CT 检查"},"ans":"C"},{"no":479,"ch":17,"kp":164,"tp":"病例题","du":0,"mu":2,"stem":"男性，48 岁，餐后 l 小时，被马踢伤中上腹后，突感上腹部剧烈疼痛呈持续性刀割样， 短时间内腹痛逐渐扩至全腹，左上腹明显压痛、反跳痛、肌紧张，X 线检查示膈下有游离气 体。该病人目前最主要的护理诊断为()","opts":{"A":"体液不足","B":"焦虑","C":"体液过多","D":"疼痛","E":"躯体移动障碍"},"ans":"D"},{"no":480,"ch":17,"kp":164,"tp":"病例题","du":0,"mu":2,"stem":"男性，48 岁，餐后 l 小时，被马踢伤中上腹后，突感上腹部剧烈疼痛呈持续性刀割样， 短时间内腹痛逐渐扩至全腹，左上腹明显压痛、反跳痛、肌紧张，X 线检查示膈下有游离气 体。为缓解腹痛应首选采取以下何种卧位()","opts":{"A":"平卧位","B":"仰卧屈膝位","C":"头高脚低位","D":"头低脚高位","E":"半卧位"},"ans":"E"},{"no":481,"ch":17,"kp":164,"tp":"病例题","du":0,"mu":2,"stem":"男性，48 岁，餐后 l 小时，被马踢伤中上腹后，突感上腹部剧烈疼痛呈持续性刀割样， 短时间内腹痛逐渐扩至全腹，左上腹明显压痛、反跳痛、肌紧张，X 线检查示膈下有游离气 体。为尽快减少消化液的刺激()","opts":{"A":"禁食和胃肠减压","B":"避免随意搬动病人","C":"禁灌肠","D":"慎用止痛剂","E":"仰卧屈膝位"},"ans":"A"},{"no":482,"ch":18,"kp":168,"tp":"概念题","du":0,"mu":0,"stem":"与消化性溃疡的发生有关的病原菌是","opts":{"A":"幽门螺杆菌","B":"肺炎球菌","C":"金黄色葡萄球菌","D":"链球菌","E":"大肠埃希菌"},"ans":"A"},{"no":483,"ch":18,"kp":168,"tp":"最值题","du":0,"mu":0,"stem":"消化性溃疡最常见的并发症是","opts":{"A":"出血","B":"癌变","C":"幽门梗阻","D":"穿孔","E":"营养不良"},"ans":"A"},{"no":484,"ch":18,"kp":169,"tp":"概念题","du":0,"mu":0,"stem":"胃-十二指肠溃疡合并出血的好发部位在","opts":{"A":"胃大弯或十二指肠后壁","B":"胃小弯或十二指肠前壁","C":"胃大弯或十二指肠前壁","D":"胃小弯或十二指肠后壁","E":"胃体"},"ans":"D"},{"no":485,"ch":18,"kp":169,"tp":"概念题","du":0,"mu":0,"stem":"胃、十二指肠溃疡引起大出血的原因是","opts":{"A":"胃、十二指肠壁血管不断渗血","B":"溃疡侵及胰腺引起大出血","C":"胃窦部粘膜炎性糜烂渗血","D":"溃疡基底的动脉被侵蚀破裂","E":"胃酸作用使渗血不易凝固"},"ans":"D"},{"no":486,"ch":18,"kp":169,"tp":"概念题","du":0,"mu":0,"stem":"胃、十二指肠溃疡出血的主要症状为","opts":{"A":"头晕、恶心、呕吐","B":"大量呕血或柏油样便","C":"低血容量休克","D":"规律性腹痛突然加重并出现腹膜刺激征","E":"进食后上腹饱胀不适、嗳气、柏油样便"},"ans":"B"},{"no":487,"ch":18,"kp":169,"tp":"否定题","du":0,"mu":0,"stem":"胃、十二指肠溃疡急性大出血患者的护理不应","opts":{"A":"安静卧床休息","B":"进流质或无渣饮食","C":"输液、输血","D":"定时测量脉搏、血压","E":"做好术前常规准备"},"ans":"B"},{"no":488,"ch":18,"kp":169,"tp":"最值题","du":0,"mu":0,"stem":"胃-十二指肠溃疡穿孔最常见发生于","opts":{"A":"胃小弯","B":"十二指肠后壁","C":"胃底","D":"胃大弯","E":"十二指肠前壁"},"ans":"E"},{"no":489,"ch":18,"kp":169,"tp":"最值题","du":0,"mu":0,"stem":"胃、十二指肠溃疡急性穿孔最重要的诊断依据是","opts":{"A":"X 线检查可见膈下游离气体","B":"肝浊音界缩小","C":"上腹部刀割样剧痛","D":"腹式呼吸音减弱","E":"板状腹"},"ans":"A"},{"no":490,"ch":18,"kp":169,"tp":"否定题","du":0,"mu":0,"stem":"消化性溃疡急性穿孔的表现，下列描述错误的是","opts":{"A":"腹痛剧烈，可呈刀割样","B":"腹膜刺激征明显","C":"改变体位可减轻疼痛","D":"腹式呼吸减弱或消失","E":"肠鸣音减弱或消失"},"ans":"C"},{"no":491,"ch":18,"kp":169,"tp":"概念题","du":0,"mu":0,"stem":"溃疡病幽门梗阻的主要临床特征是","opts":{"A":"晚间或下午呕吐大量宿食","B":"阵发性腹痛","C":"持续性腹痛","D":"食量减少","E":"消瘦"},"ans":"A"},{"no":492,"ch":18,"kp":169,"tp":"概念题","du":0,"mu":0,"stem":"胃、十二指肠溃疡瘢痕性幽门梗阻引起的呕吐特点是","opts":{"A":"呕吐物以胃酸为主，不含胆汁","B":"呕吐物以胃酸为主，含胆汁","C":"呕吐物以宿食为主，不含胆汁","D":"呕吐物以宿食为主，含胆汁","E":"呕吐后腹部症状改善不明显，胃部仍不适"},"ans":"C"},{"no":493,"ch":18,"kp":169,"tp":"病例题","du":0,"mu":0,"stem":"男性，43 岁，胃十二指肠溃疡病多年，合并瘢痕性幽门梗阻，其主要的病理生理改变 是","opts":{"A":"低钾低氯性酸中毒","B":"高钾低氯性酸中毒","C":"高钾低氯性碱中毒","D":"低钾低氯性碱中毒","E":"低钾高氯性碱中毒"},"ans":"D"},{"no":494,"ch":18,"kp":169,"tp":"病例题","du":0,"mu":0,"stem":"幽门梗阻病人术前减轻胃粘膜水肿的主要措施是","opts":{"A":"术前 3 天开始每晚用温盐水洗胃","B":"术前禁食","C":"营养支持","D":"口腔护理","E":"纠正水电解质酸碱失衡"},"ans":"A"},{"no":495,"ch":18,"kp":169,"tp":"否定题","du":0,"mu":0,"stem":"关于十二指肠溃疡，以下描述哪项是错误的","opts":{"A":"腹痛多在饭后 3-4 小时发作","B":"腹痛进食后缓解","C":"上腹压痛多偏右","D":"比胃溃疡易发生癌变","E":"发病年龄比胃溃疡年轻"},"ans":"D"},{"no":496,"ch":18,"kp":170,"tp":"首选题","du":0,"mu":0,"stem":"胃溃疡首选手术方式是","opts":{"A":"毕氏Ⅱ式胃大部切除术","B":"胃空肠吻合术","C":"毕氏 I 式胃大部切除术","D":"分流术","E":"迷走神经切断术"},"ans":"C"},{"no":497,"ch":18,"kp":171,"tp":"概念题","du":0,"mu":0,"stem":"胃迷走神经切断术主要用于治疗","opts":{"A":"胃溃疡","B":"幽门梗阻","C":"胃溃疡并发穿孔","D":"十二指肠溃疡","E":"胃粘膜癌"},"ans":"D"},{"no":498,"ch":18,"kp":172,"tp":"概念题","du":0,"mu":0,"stem":"胃大部切除术后 24 小时应特别注意","opts":{"A":"切口情况","B":"腹痛情况","C":"体温变化","D":"出血情况","E":"肛门排气、排便情况"},"ans":"D"},{"no":499,"ch":18,"kp":169,"tp":"概念题","du":0,"mu":0,"stem":"胃、十二指肠溃疡手术后,十二指肠残端破裂并发症好发于","opts":{"A":"术后 1 天","B":"术后 2-3 天","C":"术后 3-6 天","D":"术后 5-7 天","E":"术后 7-10 天"},"ans":"C"},{"no":500,"ch":18,"kp":172,"tp":"最值题","du":0,"mu":0,"stem":"毕Ⅱ式胃大部切除术后近期最严重的并发症是","opts":{"A":"胃出血","B":"切口感染","C":"十二指肠残端破裂","D":"吻合口梗阻","E":"倾倒综合征"},"ans":"C"},{"no":501,"ch":18,"kp":172,"tp":"病例题","du":0,"mu":0,"stem":"患者男性，37 岁，患胃溃疡 9 年余。行毕Ⅱ式胃大部分切除术后第5 天，突发右上腹 剧痛，腹部有明显压痛、反跳痛和腹肌紧张。首先考虑并发了：","opts":{"A":"吻合口出血","B":"急性输入段梗阻","C":"倾倒综合征","D":"吻合口梗阻","E":"十二指肠残端破裂"},"ans":"E"},{"no":502,"ch":18,"kp":169,"tp":"概念题","du":0,"mu":0,"stem":"胃肠吻合口梗阻的重要临床征象是","opts":{"A":"上腹痛","B":"恶心、呕吐","C":"腹部扪不到包块","D":"呕吐物为食物,多无胆汁","E":"腹胀"},"ans":"D"},{"no":503,"ch":18,"kp":172,"tp":"病例题","du":0,"mu":0,"stem":"患者 62 岁，胃溃疡伴疤痕性幽门梗阻。行毕Ⅱ式胃大部分切除术后1 周，进食后上腹 部饱胀，恶心、呕吐，呕吐物含大量胆汁和食物，首先考虑并发了","opts":{"A":"吻合口出血","B":"急性输入段梗阻","C":"倾倒综合征","D":"急性输出段梗阻","E":"十二指肠残端破裂"},"ans":"D"},{"no":504,"ch":18,"kp":172,"tp":"病例题","du":0,"mu":0,"stem":"患者男性，46 岁，胃溃疡伴疤痕性幽门梗阻。行毕Ⅱ式胃大部分切除术后第8 天，突 发上腹部剧痛，呕吐频繁，每次量少，不含胆汁，呕吐后症状不缓解。体检：上腹部偏右有 压痛。首先考虑并发了：","opts":{"A":"吻合口梗阻","B":"急性输入段梗阻","C":"倾倒综合征","D":"急性输出段梗阻","E":"十二指肠残端破裂"},"ans":"B"},{"no":505,"ch":18,"kp":172,"tp":"概念题","du":0,"mu":0,"stem":"胃大部切除术后，进食 30 分钟出现乏力、心慌、出汗、平卧后缓解是因为","opts":{"A":"吻合口梗阻","B":"吻合口出血","C":"十二指肠残破裂","D":"倾倒综合征","E":"空肠输出段梗阻"},"ans":"D"},{"no":506,"ch":18,"kp":169,"tp":"病例题","du":0,"mu":0,"stem":"患者，男性，56 岁，消化性溃疡病史 10 年，近 3 周 来出现腹痛规律消失，且出现贫 血，体重减轻。 首先考虑的是","opts":{"A":"慢性胃炎","B":"胃溃疡活动期","C":"十二指肠溃疡活动期","D":"消化性溃疡并发癌变","E":"消化性溃疡并发幽门梗阻"},"ans":"D"},{"no":507,"ch":18,"kp":169,"tp":"病例题","du":0,"mu":0,"stem":"十二指肠溃疡患者腹痛的节律特点为","opts":{"A":"空腹时腹痛明显","B":"餐后即刻腹痛明显","C":"餐后 0．5～1 小时腹痛明显","D":"进餐时腹痛明显","E":"餐后 2 小时腹痛明显"},"ans":"A"},{"no":508,"ch":18,"kp":169,"tp":"病例题","du":0,"mu":0,"stem":"患者男性．45 岁。患十二指肠球部溃疡 5 年．今日原疼痛节律消失．变为持续上腹痛， 伴频繁呕吐隔宿酵酸性食物，最可能的并发症是","opts":{"A":"上消化道出血","B":"溃疡穿孔","C":"幽门梗阻","D":"溃疡癌变","E":"复合性溃疡"},"ans":"C"},{"no":509,"ch":18,"kp":169,"tp":"病例题","du":0,"mu":3,"stem":"患者男性，40 岁。近几天来上腹部疼痛不适反复发作．2 小时前在睡眠中突感上腹刀 割样剧痛，继之波及全腹．既往有十二指肠溃疡病史．根据临床表现、辅助检查结果．拟诊 为十二指肠穿孔。肠穿孔的重要诊断依据为","opts":{"A":"既往病史","B":"腹膜炎和腹腔积液体征","C":"B 超示腹腔液性暗区","D":"X 线示膈下游离气体","E":"患者自觉症状"},"ans":"D"},{"no":510,"ch":18,"kp":169,"tp":"否定题","du":0,"mu":3,"stem":"患者男性，40 岁。近几天来上腹部疼痛不适反复发作．2 小时前在睡眠中突感上腹刀 割样剧痛，继之波及全腹．既往有十二指肠溃疡病史．根据临床表现、辅助检查结果．拟诊 为十二指肠穿孔。该患者先试行非手术治疗．其措施不包括","opts":{"A":"禁食","B":"胃肠减压","C":"静脉补液","D":"腹腔引流","E":"应用抗生素"},"ans":"D"},{"no":511,"ch":18,"kp":169,"tp":"病例题","du":0,"mu":3,"stem":"患者男性，40 岁。近几天来上腹部疼痛不适反复发作．2 小时前在睡眠中突感上腹刀 割样剧痛，继之波及全腹．既往有十二指肠溃疡病史．根据临床表现、辅助检查结果．拟诊 为十二指肠穿孔。该患者最恰当的体位是","opts":{"A":"平卧位","B":"半卧位","C":"膝胸卧位","D":"侧卧位","E":"头低足高位"},"ans":"B"},{"no":512,"ch":18,"kp":169,"tp":"概念题","du":0,"mu":0,"stem":"胃溃疡的好发部位是","opts":{"A":"胃小弯","B":"胃大弯","C":"胃底","D":"贲门","E":"幽门"},"ans":"A"},{"no":513,"ch":18,"kp":169,"tp":"病例题","du":0,"mu":0,"stem":"患者男．38 岁。胃穿孔合并腹膜炎手术后第 7 天．体温 39 ℃．伤口无红肿．大便次 数增多．有黏澉．伴里急后重．该患者可能并发了","opts":{"A":"肠炎","B":"肠粘连","C":"盆腔脓肿","D":"膈下脓肿","E":"细菌性痢疾"},"ans":"C"},{"no":514,"ch":18,"kp":168,"tp":"最值题","du":0,"mu":0,"stem":"消化性溃疡最主要的发病因素是","opts":{"A":"十二指肠壁薄弱","B":"习惯性便秘","C":"先天畸形","D":"黏膜萎缩","E":"幽门螺杆菌感染"},"ans":"E"},{"no":515,"ch":18,"kp":169,"tp":"概念题","du":0,"mu":0,"stem":"消化性溃疡特征性的临床表现是","opts":{"A":"黄疸","B":"食欲下降","C":"恶心、呕吐","D":"泛酸、嗳气","E":"节律性和周期性上腹痛"},"ans":"E"},{"no":516,"ch":18,"kp":169,"tp":"病例题","du":0,"mu":0,"stem":"女性，63 岁。胃穿孔修补术后，为防止发生粘连性梗阻，应指导患者","opts":{"A":"早期取半卧位","B":"早期离床活动","C":"早期进食","D":"保持排便通畅","E":"多饮水"},"ans":"B"}],"rules":[{"t":"乳头","f":"乳管","not":null,"ex":null,"tier":100,"hit":4,"exN":0,"n":4,"rate":1.0,"nos":[397,402,403,422],"exNos":[],"id":1},{"t":"观察","f":"尿量","not":null,"ex":null,"tier":100,"hit":4,"exN":0,"n":4,"rate":1.0,"nos":[63,84,205,215],"exNos":[],"id":2},{"t":"使用血管","f":"血容量","not":"可使用","ex":null,"tier":100,"hit":4,"exN":0,"n":4,"rate":1.0,"nos":[76,77,78,85],"exNos":[],"id":3},{"t":"小脑幕切","td":"小脑幕切（迹）疝","f":"呼吸骤停","not":null,"ex":null,"tier":100,"hit":3,"exN":0,"n":3,"rate":1.0,"nos":[284,291,319],"exNos":[],"id":4},{"t":"血肿","f":"后加压包扎","not":null,"ex":null,"tier":100,"hit":3,"exN":0,"n":3,"rate":1.0,"nos":[288,300,316],"exNos":[],"id":5},{"t":"进行性血胸","f":"引流","not":null,"ex":null,"tier":100,"hit":3,"exN":0,"n":3,"rate":1.0,"nos":[352,353,355],"exNos":[],"id":6},{"t":"危险","f":"窒息","not":null,"ex":null,"tier":100,"hit":3,"exN":0,"n":3,"rate":1.0,"nos":[104,232,233],"exNos":[],"id":7},{"t":"脑脊液耳漏","f":"棉球","not":"少脑脊","ex":null,"tier":100,"hit":3,"exN":0,"n":3,"rate":1.0,"nos":[293,310,321],"exNos":[],"id":8},{"t":"血肿","f":"穿刺抽血","not":"感染","ex":null,"tier":100,"hit":2,"exN":0,"n":2,"rate":1.0,"nos":[288,316],"exNos":[],"id":9},{"t":"措施","f":"引流","not":null,"ex":{"t":"急救措施","f":"封闭胸壁伤口"},"tier":"ex","hit":6,"exN":1,"n":7,"rate":0.8571,"nos":[192,351,387,388,408,425,510],"exNos":[351],"id":10},{"t":"休克","f":"血容量","not":null,"ex":{"t":"胆管炎","f":"感染性休克"},"tier":"ex","hit":4,"exN":1,"n":5,"rate":0.8,"nos":[50,76,85,86,87],"exNos":[87],"id":11},{"t":"腹外疝","f":"斜疝","not":null,"ex":{"t":"嵌顿","f":"股疝"},"tier":"ex","hit":3,"exN":1,"n":4,"rate":0.75,"nos":[445,447,452,456],"exNos":[447],"id":12},{"t":"上腹","f":"脾破裂","not":null,"ex":{"t":"应首先","f":"胃穿孔"},"tier":"ex","hit":3,"exN":1,"n":4,"rate":0.75,"nos":[463,469,476,477],"exNos":[477],"id":13},{"t":"处理","f":"引流","not":null,"ex":{"t":"开放性气胸","f":"厚敷料封闭伤口"},"tier":"ex","hit":3,"exN":1,"n":4,"rate":0.75,"nos":[179,346,387,425],"exNos":[346],"id":14},{"t":"腹膜","f":"腔脓肿","not":null,"ex":{"t":"治疗的主要","f":"去除病因"},"tier":"ex","hit":3,"exN":1,"n":4,"rate":0.75,"nos":[147,435,440,513],"exNos":[435],"id":15},{"t":"急性","f":"低钾血症","not":null,"ex":{"t":"最不可能","f":"肌酐即可降至正常"},"tier":"ex","hit":3,"exN":1,"n":4,"rate":0.75,"nos":[91,92,93,94],"exNos":[94],"id":16},{"t":"的是","f":"丹毒","not":null,"ex":{"t":"皮肤出现","f":"管状淋巴管炎"},"tier":"ex","hit":3,"exN":1,"n":4,"rate":0.75,"nos":[171,172,174,176],"exNos":[176],"id":17},{"t":"上腹部","f":"腹腔","not":null,"ex":{"t":"上腹部手术","f":"脓肿"},"tier":"ex","hit":4,"exN":1,"n":5,"rate":0.8,"nos":[156,464,470,478,510],"exNos":[156],"id":18},{"t":"护理诊断","f":"潜在并发症","not":null,"ex":{"t":"手术前","f":"焦虑或恐惧"},"tier":"ex","hit":2,"exN":1,"n":3,"rate":0.6667,"nos":[128,206,217],"exNos":[128],"id":19},{"t":"致病菌","f":"葡萄球菌","fd":"金黄色葡萄球菌","not":null,"ex":{"t":"非特异性","f":"结核杆菌"},"tier":"ex","hit":2,"exN":1,"n":3,"rate":0.6667,"nos":[161,167,386],"exNos":[161],"id":20},{"t":"瞳孔散大","f":"左侧","not":null,"ex":{"t":"右侧瞳孔散大","f":"右侧颞叶疝"},"tier":"ex","hit":2,"exN":1,"n":3,"rate":0.6667,"nos":[275,294,322],"exNos":[275],"id":21},{"t":"食管癌","f":"吻合口瘘","not":null,"ex":{"t":"胸闷","f":"乳糜胸"},"tier":"ex","hit":2,"exN":1,"n":3,"rate":0.6667,"nos":[379,382,383],"exNos":[382],"id":22},{"t":"急性乳","td":"急性乳腺炎 / 急性乳房炎","f":"乳汁淤积","not":null,"ex":{"t":"哪项不正确","f":"常用抗生素"},"tier":"ex","hit":2,"exN":1,"n":3,"rate":0.6667,"nos":[389,390,424],"exNos":[389],"id":23},{"t":"破伤风","f":"过氧化氢","not":null,"ex":{"t":"更换敷料","f":"焚烧"},"tier":"ex","hit":2,"exN":1,"n":3,"rate":0.6667,"nos":[185,186,201],"exNos":[201],"id":24},{"t":"破伤风","f":"抽搐","not":null,"ex":{"t":"最早出现","f":"牙关紧闭"},"tier":"ex","hit":2,"exN":1,"n":3,"rate":0.6667,"nos":[183,188,199],"exNos":[183],"id":25},{"t":"闭合性","f":"挫伤","not":null,"ex":{"t":"皮下气肿","f":"张力性气胸"},"tier":"ex","hit":2,"exN":1,"n":3,"rate":0.6667,"nos":[203,211,348],"exNos":[348],"id":26},{"t":"休克患者","f":"末梢血运","not":null,"ex":{"t":"微循环衰竭","f":"皮肤出现瘀斑"},"tier":"ex","hit":2,"exN":1,"n":3,"rate":0.6667,"nos":[52,77,78],"exNos":[52],"id":27},{"t":"颅内压","f":"穿刺","not":null,"ex":{"t":"毛细血管通透性","f":"激素治疗"},"tier":"ex","hit":2,"exN":1,"n":3,"rate":0.6667,"nos":[281,292,320],"exNos":[281],"id":28}],"types":[{"k":"all","n":515},{"k":"病例题","n":159},{"k":"否定题","n":74},{"k":"最值题","n":73},{"k":"首选题","n":15},{"k":"概念题","n":194}],"kpCount":172,"verified":{"rules":28,"covered":91,"conflicts":0,"wrong":0},"courseName":"外科护理","courseShort":"外科"}}}.courses;
+const COURSE_ID = 'surgery';
+const KEY = 'shuati_surgery_v1';
+const TKEY = 'shuati_theme';
+let courseId = COURSE_ID;
+let DATA, QS, RULES, CH, TYPES, QMAP, CATS, HAS_RULES, HAS_SUJI;
+const LET = ['A','B','C','D','E'];
+const TYPE_LABEL = {all:'全部', '病例题':'病例题', '否定题':'否定题', '最值题':'最值题', '首选题':'首选题', '概念题':'概念记忆题'};
+function $(s){ return document.querySelector(s); }
+function esc(s){ return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+
+/* ---------- 白天/黑夜 ---------- */
+function curTheme(){ return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+let noTransTimer = null;
+function applyTheme(t, persist){
+  const root = document.documentElement;
+  root.classList.add('no-trans');
+  clearTimeout(noTransTimer);
+  noTransTimer = setTimeout(function(){ root.classList.remove('no-trans'); }, 350);
+  if (t === 'dark') root.setAttribute('data-theme', 'dark');
+  else root.removeAttribute('data-theme');
+  const dark = (t === 'dark');
+  const b = $('#themeBtn');
+  if (b) {
+    const ic = b.querySelector('.ticon'), tx = b.querySelector('.ttxt');
+    if (ic) ic.textContent = dark ? '☀️' : '🌙';
+    if (tx) tx.textContent = dark ? '白天' : '夜间';
+    b.setAttribute('aria-label', dark ? '切换到白天模式' : '切换到黑夜模式');
+    b.setAttribute('title', dark ? '现在是黑夜模式，点一下切回白天' : '现在是白天模式，点一下切到黑夜');
+  }
+  if (persist !== false) { try { localStorage.setItem(TKEY, t); } catch (e) {} }
+}
+
+/* ---------- 状态（按课程分开保存，对象引用保持不变） ---------- */
+let st = {};
+const S = { tab:'quiz', sub:'wrong', bi:0, bList:[], hint:0, rOpen:0, rq:0, rTab:'rules' };
+function loadCourse(id){
+  courseId = id;
+  DATA = ALL[COURSE_ID];
+  QS = DATA.questions; RULES = DATA.rules || []; CH = DATA.chapters || []; TYPES = DATA.types || [];
+  CATS = DATA.categories || []; HAS_SUJI = !!(DATA.suji && DATA.suji.length); HAS_RULES = RULES.length > 0 || HAS_SUJI;
+  QMAP = {}; QS.forEach(function(q){ QMAP[q.no] = q; });
+  const ns = {done:{}, wrong:{}, fav:{}, drawn:{}, bans:{}, batch:[], qi:0, mode:'seq', scope:{type:'all', ch:-1, cat:-1}, pos:0};
+  let hadBans = false;
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (raw && typeof raw === 'object') {
+      ['done','wrong','fav','drawn'].forEach(function(k){ if (raw[k] && typeof raw[k] === 'object') ns[k] = raw[k]; });
+      if (raw.bans && typeof raw.bans === 'object') { ns.bans = raw.bans; hadBans = true; }
+      if (Array.isArray(raw.batch)) ns.batch = raw.batch.filter(function(n){ return QMAP[n]; });
+      if (typeof raw.qi === 'number') ns.qi = raw.qi;
+      if (raw.mode === 'batch') ns.mode = 'batch';
+      if (raw.scope && typeof raw.scope === 'object') ns.scope = raw.scope;
+      if (typeof raw.pos === 'number') ns.pos = raw.pos;
+    }
+  } catch (e) {}
+  if (!ns.scope || typeof ns.scope !== 'object') ns.scope = {type:'all', ch:-1, cat:-1};
+  if (typeof ns.scope.cat !== 'number') ns.scope.cat = -1;
+  if (CATS.length && (ns.scope.cat < -1 || ns.scope.cat >= CATS.length)) ns.scope.cat = -1;
+  if (!TYPE_LABEL[ns.scope.type]) ns.scope.type = 'all';
+  if (typeof ns.scope.ch !== 'number' || ns.scope.ch < -1 || ns.scope.ch >= CH.length) ns.scope.ch = -1;
+  // 老版本没有 bans：把当前这组题已有的作答结果映射进 bans，升级后当前这组的显示保持不变
+  if (ns.mode === 'batch' && !hadBans) {
+    ns.batch.forEach(function(n){ if (ns.done[n] !== undefined) ns.bans[n] = ns.done[n]; });
+  }
+  Object.keys(st).forEach(function(k){ delete st[k]; });
+  Object.assign(st, ns);
+  S.tab = 'quiz'; S.sub = 'wrong'; S.bi = 0; S.bList = []; S.hint = 0; S.rOpen = 0; S.rq = 0; S.rTab = 'rules';
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+
+/* ---------- 小工具 ---------- */
+let toastTimer = null;
+function toast(msg){
+  const el = $('#toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2300);
+}
+function shuffle(a){
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function short(s, n){
+  s = String(s || '').replace(/\s+/g, ' ').trim();
+  return s.length > n ? s.slice(0, n) + '…' : s;
+}
+
+/* ---------- 范围与列表 ---------- */
+function inScope(q){
+  return (st.scope.type === 'all' || q.tp === st.scope.type) && (st.scope.ch < 0 || q.ch === st.scope.ch) && (st.scope.cat === undefined || st.scope.cat < 0 || q.cat === st.scope.cat);
+}
+function scopeQs(){ return QS.filter(inScope); }
+function viewList(){
+  if (st.mode === 'batch') {
+    const arr = st.batch.map(function(n){ return QMAP[n]; }).filter(Boolean);
+    if (arr.length) return arr;
+    st.mode = 'seq';
+  }
+  return scopeQs();
+}
+function curIdx(){ return st.mode === 'batch' ? st.qi : st.pos; }
+function setIdx(v){ if (st.mode === 'batch') st.qi = v; else st.pos = v; }
+
+/* ---------- 规则判定 ---------- */
+function optsWith(q, w){
+  const out = [];
+  for (const k of LET) { if (q.opts[k] !== undefined && q.opts[k].indexOf(w) >= 0) out.push(k); }
+  return out;
+}
+function hasT(stem, t){
+  if (!t) return false;
+  return String(t).split('\u0001').every(function(x){ return stem.indexOf(x) >= 0; });
+}
+function predict(q){
+  for (const r of RULES) {
+    if (!hasT(q.stem, r.t)) continue;
+    let ks;
+    if (r.ex && hasT(q.stem, r.ex.t)) {
+      ks = optsWith(q, r.ex.f);
+    } else {
+      ks = optsWith(q, r.f);
+      if (r.not) ks = ks.filter(function(k){ return q.opts[k].indexOf(r.not) < 0; });
+    }
+    if (ks.length === 1) return {k: ks[0], r: r};
+  }
+  return null;
+}
+function isEx(r, q){ return !!(r.ex && hasT(q.stem, r.ex.t)); }
+function ruleText(r, q){
+  if (isEx(r, q)) return '题干里有「' + (r.ex.td || r.ex.t) + '」→ 改选带「' + (r.ex.fd || r.ex.f) + '」的那个选项';
+  return '题干里有「' + (r.td || r.t) + '」→ 选带「' + (r.fd || r.f) + '」的那个选项' + (r.not ? '（带「' + r.not + '」的先划掉）' : '');
+}
+
+/* ---------- 题目卡 ---------- */
+function pagerHTML(i, len, list){
+  let ans = 0;
+  const useBans = (S.tab === 'quiz' && st.mode === 'batch');
+  list.forEach(function(q){ const pk = useBans ? st.bans[q.no] : st.done[q.no]; if (pk !== undefined && pk !== null) ans++; });
+  return '<div class="pager">'
+    + '<button class="btn" data-act="prev"' + (i === 0 ? ' disabled' : '') + '>← 上一题</button>'
+    + '<span class="pg-mid">已答 ' + ans + ' / ' + len + '</span>'
+    + '<button class="btn" data-act="next"' + (i === len - 1 ? ' disabled' : '') + '>下一题 →</button>'
+    + '</div>';
+}
+
+function questionHTML(q, i, len, mode){
+  const picked = ((mode === 'quiz' && st.mode === 'batch') ? st.bans[q.no] : st.done[q.no]) || null;
+  const fav = !!st.fav[q.no];
+  const pr = predict(q);
+  const showHint = S.hint === q.no && pr;
+  let op = '';
+  for (const k of LET) {
+    if (q.opts[k] === undefined) continue;
+    let c = 'opt';
+    if (picked) { if (k === q.ans) c += ' right'; else if (k === picked) c += ' wrong'; }
+    op += '<button class="' + c + '" data-k="' + k + '"><span class="k">' + k + '</span><span class="ot">' + esc(q.opts[k]) + '</span></button>';
+  }
+  let vd;
+  if (picked) {
+    vd = picked === q.ans
+      ? '<span class="v-ok">✓ 答对了</span>'
+      : '<span class="v-bad">✗ 答错了，正确答案是 ' + q.ans + '</span>';
+  } else {
+    vd = '<span class="v-idle">点选项作答</span>';
+  }
+  let acts = '<button class="btn sm" data-act="hint"' + ((!pr || picked) ? ' disabled' : '') + '>提示</button>'
+    + '<span class="ti rt" data-tip="只在规则能 100% 定出答案时才亮：点它直接告诉你选哪个选项，并写明用的是哪条规则。" tabindex="0">?</span>'
+    + '<button class="btn sm' + (fav ? ' fav' : '') + '" data-act="fav">' + (fav ? '★ 已收藏' : '☆ 收藏') + '</button>';
+  if (mode === 'wrong') acts += '<button class="btn sm" data-act="remove">移出</button>';
+
+  return '<div class="qcard">'
+    + '<div class="qmeta"><span class="qidx">第 <b>' + (i + 1) + '</b> / ' + len + ' 题</span>'
+    + '<span class="chip">' + esc(CH[q.ch]) + '</span>'
+    + '<span class="chip tp">' + esc(TYPE_LABEL[q.tp] || q.tp) + '</span>'
+    + '<span class="spacer"></span>'
+    + '<span class="qno">题号 ' + q.no + '</span></div>'
+    + '<div class="stem">' + esc(q.stem) + '</div>'
+    + '<div class="opts">' + op + '</div>'
+    + '<div class="qfoot"><div class="verdict">' + vd + '</div><div class="qacts">' + acts + '</div></div>'
+    + (showHint ? '<div class="hintline">提示：选 <b>' + pr.k + '</b> —— ' + esc(ruleText(pr.r, q)) + '</div>' : '')
+    + '</div>';
+}
+
+/* ---------- 刷题页 ---------- */
+function renderChips(){
+  const host = $('#typeChips');
+  host.innerHTML = TYPES.map(function(t){
+    return '<button class="tchip' + (st.scope.type === t.k ? ' on' : '') + '" data-type="' + esc(t.k) + '">'
+      + esc(TYPE_LABEL[t.k] || t.k) + '<b>' + t.n + '</b></button>';
+  }).join('');
+}
+function fillChapters(){
+  const el = $('#chSel'); if (!el) return;
+  const cnt = {};
+  QS.forEach(function(q){ cnt[q.ch] = (cnt[q.ch] || 0) + 1; });
+  el.innerHTML = '<option value="-1">全部章节</option>'
+    + CH.map(function(name, i){ return '<option value="' + i + '">' + esc(name) + '（' + (cnt[i] || 0) + '）</option>'; }).join('');
+  el.value = String(st.scope.ch);
+}
+function fillCats(){
+  const el = $('#catSel'); if (!el) return;
+  const cnt = {};
+  QS.forEach(function(q){ cnt[q.cat] = (cnt[q.cat] || 0) + 1; });
+  el.innerHTML = '<option value="-1">全部分类</option>'
+    + CATS.map(function(name, i){ return '<option value="' + i + '">' + esc(name) + '（' + (cnt[i] || 0) + '）</option>'; }).join('');
+  el.value = String(st.scope.cat < 0 ? -1 : st.scope.cat);
+}
+
+function renderQuiz(){
+  renderChips();
+  const list = viewList();
+  const host = $('#quizArea');
+  if (!list.length) {
+    host.innerHTML = '<div class="empty"><div class="empty-t">这个范围里没有题</div><div class="empty-s">换一个题型，或者把章节改成「全部章节」再试试。</div></div>';
+    return;
+  }
+  let i = curIdx();
+  if (i >= list.length) i = list.length - 1;
+  if (i < 0) i = 0;
+  setIdx(i);
+  host.innerHTML = questionHTML(list[i], i, list.length, 'quiz') + pagerHTML(i, list.length, list);
+}
+
+/* ---------- 错题集 / 收藏 ---------- */
+function syncBookList(){
+  const src = (S.sub === 'wrong') ? st.wrong : st.fav;
+  const cur = Object.keys(src).map(Number).filter(function(n){ return QMAP[n]; });
+  const set = new Set(cur);
+  S.bList = S.bList.filter(function(n){ return set.has(n); });
+  cur.forEach(function(n){ if (S.bList.indexOf(n) < 0) S.bList.push(n); });
+}
+function renderBook(){
+  syncBookList();
+  const list = S.bList.map(function(n){ return QMAP[n]; }).filter(Boolean);
+  const host = $('#bookArea');
+  if (!list.length) {
+    host.innerHTML = '<div class="empty"><div class="empty-t">' + (S.sub === 'wrong' ? '错题集是空的' : '还没有收藏的题') + '</div>'
+      + '<div class="empty-s">' + (S.sub === 'wrong' ? '刷题时答错的题会自动出现在这里，之后答对一次就自动移出。' : '刷题时点题目底部的「☆ 收藏」就会收到这里。') + '</div></div>';
+    return;
+  }
+  if (S.bi >= list.length) S.bi = list.length - 1;
+  if (S.bi < 0) S.bi = 0;
+  host.innerHTML = questionHTML(list[S.bi], S.bi, list.length, S.sub) + pagerHTML(S.bi, list.length, list);
+}
+
+/* ---------- 规则页（可展开抽屉） ---------- */
+function qdetail(q, r){
+  let opts = '';
+  for (const k of LET) {
+    if (q.opts[k] === undefined) continue;
+    opts += '<div class="dopt' + (k === q.ans ? ' right' : '') + '"><span class="k">' + k + '</span><span>' + esc(q.opts[k]) + '</span></div>';
+  }
+  let branch;
+  if (isEx(r, q)) branch = '这题走的是「例外」：题干里有「' + esc(r.ex.td || r.ex.t) + '」→ 选带「' + esc(r.ex.fd || r.ex.f) + '」的那个选项。';
+  else branch = '这题走的是主规则：题干里有「' + esc(r.td || r.t) + '」→ 选带「' + esc(r.fd || r.f) + '」的那个选项。';
+  return '<div class="qd">'
+    + '<div class="qd-h">第 ' + q.no + ' 题 <span class="qd-ans">正确答案 ' + q.ans + '</span></div>'
+    + '<div class="qd-stem">' + esc(q.stem) + '</div>'
+    + '<div class="qd-opts">' + opts + '</div>'
+    + '<div class="qd-branch">' + branch + '</div>'
+    + '</div>';
+}
+
+function rcard(r){
+  const td = r.td || r.t, fd = r.fd || r.f;
+  const full = (r.hit === r.n);
+  const open = (S.rOpen === r.id && S.rTab === 'rules');
+  const rate = full
+    ? '<span class="rate ok">' + r.hit + '/' + r.n + ' · 100%</span>'
+    : '<span class="rate warn">命中 ' + r.hit + '/' + r.n + ' · ' + Math.round(r.rate * 100) + '%</span>';
+
+  let html = '<div class="rin">';
+  if (r.plain) {
+    html += '<div class="rplain" style="display:block;line-height:1.7">' + esc(r.plain).replace(/\n/g, '<br>') + rate + '</div>';
+  } else {
+    html += '<div class="rplain"><span class="ptag">题干里看到</span><b class="pword">「' + esc(td) + '」</b>'
+      + '<span class="arr">→</span><b class="pword pick">就选带「' + esc(fd) + '」的那个选项</b>' + rate + '</div>';
+  }
+  if (r.not) html += '<div class="rnot">带「' + esc(r.not) + '」的选项先划掉，别选它。</div>';
+  if (r.ex) {
+    html += '<div class="rex"><div class="rex-h">没对上的 ' + r.exN + ' 题怎么办：</div>'
+      + '<div class="rex-b">题干里出现「' + esc(r.ex.td || r.ex.t) + '」的时候，上面这条先别用，<b>改选带「' + esc(r.ex.fd || r.ex.f) + '」的那个选项</b>（' + r.exN + '/' + r.exN + '，也是准的）</div></div>';
+  }
+  html += '<div class="rfoot"><span class="rq-tip">' + (open ? '收起 ▴' : '点开看这条规则对上的 ' + r.n + ' 道题 ▾') + '</span></div>';
+  html += '</div>';
+
+  if (open) {
+    const list = r.nos.map(function(n){ return QMAP[n]; }).filter(Boolean);
+    html += '<div class="rdrawer">';
+    html += '<div class="rqhint">这条规则对上的题（点题号看题目）：</div><div class="rqlist">';
+    list.forEach(function(q){
+      html += '<button class="rq' + (S.rq === q.no ? ' on' : '') + '" data-rq="' + q.no + '">'
+        + '<span class="rqn">' + q.no + '</span>'
+        + '<span class="rqt">' + esc(short(q.stem, 30)) + '</span>'
+        + (isEx(r, q) ? '<span class="rqb">例外</span>' : '')
+        + '</button>';
+    });
+    html += '</div>';
+    const dq = S.rq ? QMAP[S.rq] : null;
+    if (dq && r.nos.indexOf(S.rq) >= 0) html += qdetail(dq, r);
+    else html += '<div class="rqhint2">点上面任意一个题号，题目、选项和答案会显示在下面。</div>';
+    html += '</div>';
+  }
+  return '<div class="rcard' + (open ? ' open' : '') + '" data-rhead="' + r.id + '">' + html + '</div>';
+}
+
+function renderSujiRules(){
+  const SUJI = DATA.suji || [];
+  const totalPat = SUJI.reduce(function(a, s){ return a + (s.patterns ? s.patterns.length : 0); }, 0);
+  const totalQ = SUJI.reduce(function(a, s){ return a + (s.questions ? s.questions.length : 0); }, 0);
+  $('#ruleN').textContent = SUJI.length;
+  $('#veriBadge').textContent = '收录 ' + totalPat + ' 条规律 · ' + totalQ + ' 道题';
+  $('#ruleList').innerHTML = SUJI.map(function(sec, idx){
+    const id = idx + 1;
+    const open = (S.rOpen === id && S.rTab === 'rules');
+    const np = (sec.patterns || []).length, nq = (sec.questions || []).length;
+    let h = '<div class="rcard' + (open ? ' open' : '') + '" data-rhead="' + id + '"><div class="rin">';
+    h += '<div class="rplain" style="display:block;line-height:1.7"><b>「' + esc(sec.name) + '」</b> · ' + np + ' 条规律 · ' + nq + ' 道题<span class="rate ok">' + (np ? '规律速记' : '题目速记') + '</span></div>';
+    h += '<div class="rfoot"><span class="rq-tip">' + (open ? '收起 ▴' : '点开看这 ' + nq + ' 道题和 ' + np + ' 条规律 ▾') + '</span></div></div>';
+    if (open) {
+      h += '<div class="rdrawer">';
+      if (np) {
+        h += '<div class="rqhint">规律（左边这种问法 → 右边这个答案）：</div><div class="suji-pats">';
+        sec.patterns.forEach(function(p){
+          h += '<div class="suji-pat"><span class="sp-q">' + esc(p.q) + '</span><span class="sp-a">' + esc(p.a) + '</span></div>';
+        });
+        h += '</div>';
+      }
+      if (nq) {
+        h += '<div class="rqhint">题目速记（题号 · 题干 → 答案）：</div><div class="suji-qs">';
+        sec.questions.forEach(function(q){
+          h += '<div class="suji-q"><span class="rqn">' + esc(q.id) + '</span><span class="sqt">' + esc(q.q) + '</span>' + (q.a ? '<span class="sqa">' + esc(q.a) + '</span>' : '') + '</div>';
+        });
+        h += '</div>';
+      }
+      h += '</div>';
+    }
+    return h + '</div>';
+  }).join('');
+}
+function renderRules(){
+  if (HAS_SUJI) { renderSujiRules(); return; }
+  const a = RULES.filter(function(r){ return r.tier === 100; });
+  const b = RULES.filter(function(r){ return r.tier === 'ex'; });
+  $('#ruleN').textContent = RULES.length;
+  const v = DATA.verified || {};
+  $('#veriBadge').textContent = '✓ 已交叉验证：互不矛盾，能定出 ' + (v.covered || 0) + ' 题';
+  $('#ruleList').innerHTML = '<div class="rg-h">一看到就这么选 · 100% 确定<span class="rg-n">' + a.length + ' 条</span></div>' + a.map(rcard).join('')
+    + '<div class="rg-h">多数对，没对上的也写好了怎么选<span class="rg-n">' + b.length + ' 条</span></div>' + b.map(rcard).join('');
+}
+
+/* ---------- 数量与界面 ---------- */
+function updateCounts(){
+  const list = scopeQs();
+  let dc = 0;
+  list.forEach(function(q){ if (st.drawn[q.no]) dc++; });
+  const total = list.length;
+  let txt = '当前范围 <b>' + total + '</b> 题 · 已抽过 <b>' + dc + '</b> · 还能抽 <b>' + (total - dc) + '</b>';
+  if (st.mode === 'batch') txt += ' · 本组 <b>' + st.batch.length + '</b> 题';
+  $('#poolInfo').innerHTML = txt;
+
+  const wc = Object.keys(st.wrong).length, fc = Object.keys(st.fav).length;
+  $('#cWrong').textContent = wc;
+  $('#cFav').textContent = fc;
+  $('#bookInfo').textContent = (S.sub === 'wrong' ? '错题 ' : '收藏 ') + (S.sub === 'wrong' ? wc : fc) + ' 题';
+  const bd = $('#bookCount');
+  if (wc + fc > 0) { bd.textContent = wc + fc; bd.style.display = ''; } else { bd.style.display = 'none'; }
+  const rb = $('#redoBatch');
+  if (rb) rb.style.display = (st.mode === 'batch') ? '' : 'none';
+}
+
+function syncUI(){
+  document.querySelectorAll('.tab').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === S.tab); });
+  document.querySelectorAll('.seg-btn').forEach(function(b){ b.classList.toggle('on', b.dataset.sub === S.sub); });
+  $('#p-quiz').classList.toggle('hide', S.tab !== 'quiz');
+  $('#p-rules').classList.toggle('hide', S.tab !== 'rules');
+  $('#p-book').classList.toggle('hide', S.tab !== 'book');
+}
+
+function refresh(){
+  syncUI();
+  if (S.tab === 'quiz') { renderQuiz(); updateCounts(); }
+  else if (S.tab === 'book') { renderBook(); updateCounts(); }
+  else { renderRules(); updateCounts(); }
+}
+
+/* ---------- 抽题 ---------- */
+function draw(k){
+  const inSc = scopeQs();
+  const pool = inSc.filter(function(q){ return !st.drawn[q.no]; });
+  if (!pool.length) {
+    toast(inSc.length ? '这个范围里的题都抽过了，点「重置抽题记录」可以重新抽' : '这个范围里没有题');
+    return;
+  }
+  const take = Math.min(k, pool.length);
+
+  const chMap = new Map();
+  pool.forEach(function(q){
+    if (!chMap.has(q.ch)) chMap.set(q.ch, new Map());
+    const m = chMap.get(q.ch);
+    if (!m.has(q.kp)) m.set(q.kp, []);
+    m.get(q.kp).push(q);
+  });
+  let chs = [];
+  chMap.forEach(function(m){
+    const buckets = [];
+    m.forEach(function(arr){ buckets.push(shuffle(arr.slice())); });
+    chs.push(shuffle(buckets));
+  });
+
+  const picked = [], usedD = new Set(), usedM = new Set();
+  let guard = 0;
+  while (picked.length < take && chs.length && guard++ < 3000) {
+    shuffle(chs);
+    let progressed = false;
+    for (const buckets of chs) {
+      if (picked.length >= take) break;
+      for (let bi = 0; bi < buckets.length; bi++) {
+        const arr = buckets[bi];
+        let hitIdx = -1;
+        for (let j = arr.length - 1; j >= 0; j--) {
+          const q = arr[j];
+          const dk = q.du ? 'd' + q.du : 'n' + q.no;
+          const mk = q.mu ? 'm' + q.mu : 'n' + q.no;
+          if (!usedD.has(dk) && !usedM.has(mk)) { hitIdx = j; break; }
+        }
+        if (hitIdx >= 0) {
+          const q = arr.splice(hitIdx, 1)[0];
+          picked.push(q);
+          usedD.add(q.du ? 'd' + q.du : 'n' + q.no);
+          usedM.add(q.mu ? 'm' + q.mu : 'n' + q.no);
+          buckets.push(buckets.splice(bi, 1)[0]);
+          progressed = true;
+          break;
+        }
+      }
+    }
+    chs = chs.filter(function(b){ return b.some(function(a){ return a.length; }); });
+    if (!progressed) break;
+  }
+  if (picked.length < take) {
+    const rest = shuffle(pool.filter(function(q){ return picked.indexOf(q) < 0; }));
+    while (picked.length < take && rest.length) picked.push(rest.pop());
+  }
+
+  const nos = picked.map(function(q){ return q.no; });
+  nos.forEach(function(n){ st.drawn[n] = 1; });
+  st.batch = nos; st.bans = {}; st.qi = 0; st.mode = 'batch'; S.hint = 0;
+  save(); refresh();
+  toast('已抽 ' + nos.length + ' 题' + (nos.length < k ? '（这个范围剩下的不够 ' + k + ' 题）' : ''));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------- 确认弹框（重置抽题记录 / 清空本组 都要先问一句） ---------- */
+let modalCb = null;
+function modalOpen(){ return $('#modal').classList.contains('show'); }
+function closeModal(){ $('#modal').classList.remove('show'); modalCb = null; }
+function askConfirm(opt){
+  $('#mIcon').textContent = opt.icon || '⚠️';
+  $('#mTitle').textContent = opt.title || '确认操作';
+  $('#mMsg').textContent = opt.msg || '';
+  $('#mOk').textContent = opt.okText || '确认';
+  $('#mCancel').textContent = opt.cancelText || '取消';
+  modalCb = opt.onOk || null;
+  $('#modal').classList.add('show');
+  setTimeout(function(){ try { $('#mCancel').focus(); } catch (e) {} }, 30);
+}
+function resetDrawNow(){
+  st.drawn = {};
+  save(); refresh();
+  toast('已重置，抽过的题可以重新抽了');
+}
+function resetDraw(){
+  const n = Object.keys(st.drawn).length;
+  const msg = (n > 0
+    ? '现在已经有 ' + n + ' 道题被抽过了。\n点「确认重置」后会清空“抽过哪些题”的记录：这些题重新可以被抽到，下次抽题会从全部题里重新抽。'
+    : '现在还没有抽过题，记录本来就是空的；点「确认重置」也不会有变化。')
+    + '\n\n不会动：错题集、收藏夹、已答题目的对错。';
+  askConfirm({
+    icon: '⚠️', title: '要重置抽题记录吗？', msg: msg,
+    okText: '确认重置', cancelText: '取消',
+    onOk: resetDrawNow
+  });
+}
+
+function redoBatch(){
+  if (st.mode === 'batch') {
+    if (!st.batch.length) { toast('还没抽题'); return; }
+    st.bans = {};
+    st.qi = 0; S.hint = 0; save(); refresh();
+    toast('本组已清回没做过，可以重做了');
+  } else {
+    const list = scopeQs();
+    if (!list.length) return;
+    list.forEach(function(q){ delete st.done[q.no]; });
+    st.pos = 0; S.hint = 0; save(); refresh();
+    toast('这个范围已清回没做过，可以重做了');
+  }
+}
+
+/* ---------- 作答 ---------- */
+function curCtx(){
+  if (S.tab === 'quiz') {
+    return {
+      list: viewList(), i: curIdx(), mode: 'quiz',
+      setI: function(v){ setIdx(v); }
+    };
+  }
+  if (S.tab === 'book') {
+    return {
+      list: S.bList.map(function(n){ return QMAP[n]; }).filter(Boolean),
+      i: S.bi, mode: S.sub,
+      setI: function(v){ S.bi = v; }
+    };
+  }
+  return { list: [], i: 0, mode: '', setI: function(){} };
+}
+
+function choose(q, k, mode){
+  const ok = (k === q.ans);
+  st.done[q.no] = k;
+  if (mode !== 'wrong' && mode !== 'fav' && st.mode === 'batch') st.bans[q.no] = k;
+  if (ok) { if (st.wrong[q.no]) delete st.wrong[q.no]; }
+  else { st.wrong[q.no] = 1; }
+  save();
+  if (ok && mode === 'wrong') toast('答对了，已从错题集移出');
+  else if (!ok) toast('答错了，已加入错题集');
+  refresh();
+}
+
+function handleAct(act){
+  const ctx = curCtx();
+  const q = ctx.list[ctx.i];
+  if (!q) return;
+  if (act === 'prev') { if (ctx.i > 0) { ctx.setI(ctx.i - 1); S.hint = 0; save(); refresh(); } }
+  else if (act === 'next') { if (ctx.i < ctx.list.length - 1) { ctx.setI(ctx.i + 1); S.hint = 0; save(); refresh(); } }
+  else if (act === 'hint') { if (predict(q)) { S.hint = q.no; refresh(); } }
+  else if (act === 'fav') {
+    if (st.fav[q.no]) { delete st.fav[q.no]; toast('已取消收藏'); }
+    else { st.fav[q.no] = 1; toast('已收藏，可在「错题集 → 收藏」里刷'); }
+    save(); refresh();
+  }
+  else if (act === 'remove') {
+    if (ctx.mode === 'wrong' && st.wrong[q.no]) { delete st.wrong[q.no]; save(); toast('已移出错题集'); refresh(); }
+  }
+}
+
+/* ---------- 事件 ---------- */
+document.addEventListener('click', function(e){
+  const el = e.target;
+  if (!el || !el.closest) return;
+
+  /* 确认弹框打开时，只认框里的按钮：确认=执行，取消/点遮罩=关闭，其它点击不影响页面 */
+  if (modalOpen()) {
+    if (el.closest('#mOk')) {
+      const fn = modalCb; closeModal();
+      if (fn) { try { fn(); } catch (err) {} }
+      return;
+    }
+    if (el.closest('#mCancel') || !el.closest('.dialog')) { closeModal(); return; }
+    return;
+  }
+
+  /* 白天/黑夜切换 */
+  if (el.closest('#themeBtn')) {
+    const next = curTheme() === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    toast(next === 'dark' ? '已切到黑夜模式' : '已切到白天模式');
+    return;
+  }
+
+  /* 提示小问号：点一下开/关（手机上气泡固定在底部，不会出屏幕） */
+  const tiEl = el.closest('.ti');
+  if (tiEl) {
+    const wasOpen = tiEl.classList.contains('open');
+    document.querySelectorAll('.ti.open').forEach(function(x){ x.classList.remove('open'); });
+    if (!wasOpen) tiEl.classList.add('open');
+    return;
+  }
+  document.querySelectorAll('.ti.open').forEach(function(x){ x.classList.remove('open'); });
+
+  const tabEl = el.closest('.tab');
+  if (tabEl) { S.tab = tabEl.dataset.tab; if (S.tab === 'rules' && S.rTab !== 'rules') { S.rTab = 'rules'; S.rOpen = 0; S.rq = 0; } refresh(); return; }
+
+  const segEl = el.closest('.seg-btn');
+  if (segEl) {
+    if (S.sub !== segEl.dataset.sub) { S.sub = segEl.dataset.sub; S.bList = []; S.bi = 0; }
+    refresh(); return;
+  }
+
+  const drawEl = el.closest('[data-draw]');
+  if (drawEl) { draw(+drawEl.dataset.draw); return; }
+
+  if (el.closest('#resetDraw')) { resetDraw(); return; }
+  if (el.closest('#redoBatch')) { redoBatch(); return; }
+
+  const typeEl = el.closest('[data-type]');
+  if (typeEl) {
+    const k = typeEl.dataset.type;
+    if (st.scope.type !== k || st.mode !== 'seq') {
+      st.scope.type = k; st.mode = 'seq'; st.pos = 0; S.hint = 0; save(); refresh();
+    }
+    return;
+  }
+
+  if (el.closest('#bShuffle')) { shuffle(S.bList); S.bi = 0; refresh(); return; }
+
+  if (el.closest('#bClear')) {
+    const isW = (S.sub === 'wrong');
+    const n = isW ? Object.keys(st.wrong).length : Object.keys(st.fav).length;
+    if (!n) { toast('本来就是空的'); return; }
+    askConfirm({
+      icon: '⚠️',
+      title: isW ? '要清空全部错题吗？' : '要取消全部收藏吗？',
+      msg: (isW ? '现在错题集里有 ' + n + ' 道题。\n点「确认清空」后，这 ' + n + ' 道错题会从错题集里全部移除，没有撤销按钮。'
+                : '现在收藏夹里有 ' + n + ' 道题。\n点「确认清空」后，这 ' + n + ' 道题会全部取消收藏，没有撤销按钮。')
+           + '\n\n不会动：抽题记录、已答题目的对错、' + (isW ? '收藏夹' : '错题集') + '。',
+      okText: '确认清空', cancelText: '取消',
+      onOk: function(){
+        if (isW) st.wrong = {}; else st.fav = {};
+        S.bList = []; S.bi = 0; save(); refresh(); toast('已清空');
+      }
+    });
+    return;
+  }
+
+  /* 规则抽屉：先判断题号（在卡片里面），再判整张卡片 */
+  const rqEl = el.closest('[data-rq]');
+  if (rqEl) {
+    const no = +rqEl.dataset.rq;
+    S.rq = (S.rq === no) ? 0 : no;
+    renderRules();
+    return;
+  }
+  const rheadEl = el.closest('[data-rhead]');
+  if (rheadEl) {
+    const id = +rheadEl.dataset.rhead;
+    S.rOpen = (S.rOpen === id) ? 0 : id;
+    S.rq = 0;
+    renderRules();
+    return;
+  }
+
+  const optEl = el.closest('.opt');
+  if (optEl) {
+    const ctx = curCtx();
+    const q = ctx.list[ctx.i];
+    if (q) choose(q, optEl.dataset.k, ctx.mode);
+    return;
+  }
+
+  const actEl = el.closest('[data-act]');
+  if (actEl) { handleAct(actEl.dataset.act); return; }
+});
+
+document.addEventListener('change', function(e){
+  if (e.target && e.target.id === 'catSel') {
+    st.scope.cat = +e.target.value; st.mode = 'seq'; st.pos = 0; S.hint = 0;
+    save(); refresh();
+  }
+  if (e.target && e.target.id === 'chSel') {
+    st.scope.ch = +e.target.value; st.mode = 'seq'; st.pos = 0; S.hint = 0;
+    save(); refresh();
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if (modalOpen()) {
+    if (e.key === 'Escape') { e.preventDefault(); closeModal(); }
+    return;
+  }
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (S.tab === 'rules') return;
+  const ctx = curCtx();
+  if (!ctx.list.length) return;
+  if (e.key === 'ArrowLeft') {
+    if (ctx.i > 0) { ctx.setI(ctx.i - 1); S.hint = 0; save(); refresh(); }
+  } else if (e.key === 'ArrowRight') {
+    if (ctx.i < ctx.list.length - 1) { ctx.setI(ctx.i + 1); S.hint = 0; save(); refresh(); }
+  } else if (/^[1-5]$/.test(e.key)) {
+    const q = ctx.list[ctx.i], k = LET[+e.key - 1];
+    if (q && q.opts[k] !== undefined) choose(q, k, ctx.mode);
+  }
+});
+
+/* ---------- 启动 ---------- */
+applyTheme(curTheme(), false);
+loadCourse(courseId);
+fillChapters();
+fillCats();
+if (HAS_RULES) renderRules();
+refresh();
+
+/* 自测钩子 */
+if (typeof window !== 'undefined') {
+  window.__qbank = { getCourse: function(){ return courseId; }, loadCourse: loadCourse, save: save, getDATA: function(){ return DATA; },
+    get QS(){ return QS; }, get RULES(){ return RULES; }, get CH(){ return CH; }, get st(){ return st; }, get S(){ return S; },
+    draw: draw, resetDraw: resetDraw, resetDrawNow: resetDrawNow, askConfirm: askConfirm, closeModal: closeModal, modalOpen: modalOpen, redoBatch: redoBatch, choose: choose, predict: predict, refresh: refresh, renderRules: renderRules, renderQuiz: renderQuiz, questionHTML: questionHTML, qdetail: qdetail, rc: rcard, applyTheme: applyTheme, curTheme: curTheme, scopeQs: scopeQs, viewList: viewList, curCtx: curCtx, handleAct: handleAct };
+}
+})();
+</script>
+</body>
+</html>

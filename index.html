@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>刷题总站</title>
+<style>
+:root{
+  --bg:#f3f5fa; --card:#ffffff; --ink:#1b2333; --sub:#5f6a7e; --line:#e3e7f1;
+  --brand:#4c5fd7; --brand-bg:#eef1ff; --brand-ink:#2b3a9e; --glow:#e8ecff;
+}
+@media (prefers-color-scheme: dark) {
+  :root{ --bg:#0e1320; --card:#161d2d; --ink:#e8ecf7; --sub:#95a1bc; --line:#283047;
+    --brand:#7d8dfa; --brand-bg:#1c2548; --brand-ink:#c3ccff; --glow:#1a2342; }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:radial-gradient(1000px 360px at 50% -100px,var(--glow) 0,rgba(255,255,255,0) 70%),var(--bg);
+  color:var(--ink);line-height:1.65;min-height:100vh;padding:44px 18px 80px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto}
+.head{margin-bottom:30px}
+.head h1{font-size:30px;letter-spacing:.5px;display:flex;align-items:center;gap:10px}
+.head h1 i{width:11px;height:11px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 5px var(--brand-bg);display:inline-block}
+.head p{color:var(--sub);font-size:14px;margin-top:8px}
+.head .stat{margin-top:14px;display:inline-flex;gap:8px;flex-wrap:wrap}
+.head .stat span{font-size:12px;background:var(--brand-bg);color:var(--brand-ink);border-radius:999px;padding:3px 11px;font-weight:600}
+.level{margin-bottom:34px}
+.level-hd{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.level-hd h2{font-size:20px}
+.level-hd span{font-size:13px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:18px 18px 16px;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s,box-shadow .15s;
+  box-shadow:0 2px 10px rgba(25,35,70,.04)}
+.card:hover{transform:translateY(-3px);border-color:var(--brand);box-shadow:0 8px 24px rgba(60,80,190,.13)}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
+.ico{width:36px;height:36px;border-radius:10px;background:var(--brand-bg);color:var(--brand-ink);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+.cnt{font-size:12px;color:var(--sub)}
+.pill{font-size:11px;background:var(--brand-bg);color:var(--brand-ink);border-radius:999px;padding:1px 7px;margin-left:4px}
+.card h3{font-size:17px;margin-bottom:4px}
+.card p{font-size:13px;color:var(--sub);line-height:1.55}
+.go{margin-top:12px;font-size:13px;font-weight:700;color:var(--brand)}
+.foot{margin-top:10px;text-align:center;color:var(--sub);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <h1><i></i>刷题总站</h1>
+    <p>所有刷题 / 考试网站的唯一入口。每个科目独立一页，记录各自保存。点卡片进入，进去后点「← 更多科目」回到这里。</p>
+    <div class="stat"><span>共 10 个站点</span><span>共 3546 题</span><span>25 级 2 站</span><span>24 级 8 站</span></div>
+  </header>
+
+  <section class="level">
+    <div class="level-hd"><h2>25 级</h2><span>新模板 · 外科 / 妇产科</span></div>
+    <div class="grid">
+      <a class="card" href="surgery/index.html">
+        <div class="card-top"><span class="ico">外</span><span class="cnt">515 题 </span></div>
+        <h3>外科</h3>
+        <p>外科护理 515 题 · 抽题 / 错题集 / 收藏 / 规则速查</p>
+        <span class="go">进入刷题 →</span>
+      </a>
+      <a class="card" href="obgyn/index.html">
+        <div class="card-top"><span class="ico">妇</span><span class="cnt">237 题 </span></div>
+        <h3>妇产科</h3>
+        <p>妇产科护理 237 题 · 抽题 / 错题集 / 收藏 / 规则速查</p>
+        <span class="go">进入刷题 →</span>
+      </a>
+    </div>
+  </section>
+  <section class="level">
+    <div class="level-hd"><h2>24 级</h2><span>护理四科 · 药理学 · 生物化学 · 生理学 · 健康评估</span></div>
+    <div class="grid">
+      <a class="card" href="nursing-surgery/index.html">
+        <div class="card-top"><span class="ico">外</span><span class="cnt">530 题 <span class="pill">含规律速记</span></span></div>
+        <h3>外科护理</h3>
+        <p>外科护理 530 题 · 规则页收录 436 题规律速记</p>
+        <span class="go">进入刷题 →</span>
+      </a>
+      <a class="card" href="nursing-infectious/index.html">
+        <div class="card-top"><span class="ico">传</span><span class="cnt">453 题 </span></div>
+        <h3>传染病护理</h3>
+        <p>传染病护理 453 题 · 分卷练习</p>
+        <span class="go">进入刷题 →</span>
+      </a>
+      <a class="card" href="nursing-pediatrics/index.html">
+        <div class="card-top"><span class="ico">儿</span><span class="cnt">263 题 </span></div>
+        <h3>儿科护理</h3>
+        <p>儿科护理 263 题 · 分卷练习</p>
+        <span class="go">进入刷题 →</span>
+      </a>
+      <a class="card" href="nursing-emergency/index.html">
+        <div class="card-top"><span class="ico">急</span><span class="cnt">292 题 </span></div>
+        <h3>急危重症护理</h3>
+        <p>急危重症护理 292 题 · 分卷练习</p>
+        <span class="go">进入刷题 →</span>
+      </a>
+      <a class="card" href="pharmacology/index.html">
+        <div class="card-top"><span class="ico">药</span><span class="cnt">574 题 <span class="pill">8 个分类</span></span></div>
+        <h3>药理学</h3>
+        <p>药理学 574 题 · 8 大分类可选</p>
+        <span class="go">进入刷题 →</span>
+      </a>
+      <a class="card" href="biochemistry/index.html">
+        <div class="card-top"><span class="ico">生</span><span class="cnt">432 题 <span class="pill">2 个分类</span></span></div>
+        <h3>生物化学</h3>
+        <p>生物化学 382 题 + 期末模拟卷 · 分类选择</p>
+        <span class="go">进入刷题 →</span>
+      </a>
+      <a class="card" href="physiology/index.html">
+        <div class="card-top"><span class="ico">生</span><span class="cnt">150 题 <span class="pill">3 个分类</span></span></div>
+        <h3>生理学</h3>
+        <p>生理学 3 套卷 150 题 · 按卷别和章节分类</p>
+        <span class="go">进入刷题 →</span>
+      </a>
+      <a class="card" href="health-assessment/index.html">
+        <div class="card-top"><span class="ico">健</span><span class="cnt">100 题 </span></div>
+        <h3>健康评估</h3>
+        <p>健康评估 100 题 · 按章节练习</p>
+        <span class="go">进入刷题 →</span>
+      </a>
+    </div>
+  </section>
+  <div class="foot">只收录刷题 / 考试类站点</div>
+</div>
+</body>
+</html>
