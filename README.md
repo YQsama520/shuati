@@ -1,6 +1,6 @@
 # 刷题总站 · shuati
 
-> 多科目刷题平台：10 个独立科目站、3,524 道题，纯前端静态站点，打开即用。
+> 多科目刷题平台：10 个独立科目站、3,523 道题，纯前端静态站点，打开即用。
 
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-online-4c5fd7?style=flat-square&logo=githubpages&logoColor=white)](https://yqsama520.github.io/shuati/)
 [![HTML / CSS / JS](https://img.shields.io/badge/HTML-CSS%20%2F%20JavaScript-e34f26?style=flat-square&logo=html5&logoColor=white)](#)
@@ -10,19 +10,7 @@
 
 ## 简介
 
-shuati 是一个多科目刷题平台，包含 1 个总站和 10 个科目子站，共 3,524 道题。全部页面为单文件纯静态 HTML，不依赖框架、后端或构建工具；每个科目独立页面、独立进度，适配手机与桌面，支持夜间模式。
-
-## 界面预览
-
-| 总站首页 | 刷题界面 |
-| --- | --- |
-| ![总站首页](docs/screenshots/home.png) | ![刷题界面](docs/screenshots/quiz.png) |
-| **分类筛选（药理学）** | **规则速查（规律速记）** |
-| ![分类筛选](docs/screenshots/category.png) | ![规则速查](docs/screenshots/rules.png) |
-
-| 移动端 |
-| --- |
-| <img src="docs/screenshots/mobile.png" width="300" alt="移动端"> |
+shuati 是一个多科目刷题平台，包含 1 个总站和 10 个科目子站，共 3,523 道题。全部页面为单文件纯静态 HTML，不依赖框架、后端或构建工具；每个科目独立页面、独立进度，适配手机与桌面，支持夜间模式。
 
 ## 功能特性
 
@@ -48,7 +36,7 @@ shuati 是一个多科目刷题平台，包含 1 个总站和 10 个科目子站
 | --- | --- | --- | --- |
 | 25 级 | [外科](https://yqsama520.github.io/shuati/surgery/) | 494 | 规则速查 28 条 |
 | 25 级 | [妇产科](https://yqsama520.github.io/shuati/obgyn/) | 236 | 规则速查 70 条 |
-| 24 级 | [外科护理](https://yqsama520.github.io/shuati/nursing-surgery/) | 530 | 规律速记 12 章 · 95 条 · 417 题 |
+| 24 级 | [外科护理](https://yqsama520.github.io/shuati/nursing-surgery/) | 529 | 规律速记 12 章 · 95 条 · 417 题 |
 | 24 级 | [传染病护理](https://yqsama520.github.io/shuati/nursing-infectious/) | 453 | 分卷章节 |
 | 24 级 | [儿科护理](https://yqsama520.github.io/shuati/nursing-pediatrics/) | 263 | 分卷章节 |
 | 24 级 | [急危重症护理](https://yqsama520.github.io/shuati/nursing-emergency/) | 292 | 分卷章节 |
@@ -57,7 +45,7 @@ shuati 是一个多科目刷题平台，包含 1 个总站和 10 个科目子站
 | 24 级 | [生理学](https://yqsama520.github.io/shuati/physiology/) | 150 | 3 套卷 + 13 个章节 |
 | 24 级 | [健康评估](https://yqsama520.github.io/shuati/health-assessment/) | 100 | 19 个章节 |
 
-合计 10 个子站、3,524 题。
+合计 10 个子站、3,523 题。
 
 ## 目录结构
 
@@ -74,7 +62,6 @@ shuati/
 ├── biochemistry/           # 生物化学
 ├── physiology/             # 生理学
 ├── health-assessment/      # 健康评估
-├── docs/screenshots/       # 界面预览图
 ├── .nojekyll
 ├── LICENSE
 └── README.md
